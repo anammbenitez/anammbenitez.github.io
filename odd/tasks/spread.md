@@ -62,3 +62,4 @@ Reviewer verdict: `.impeccable/review/verdict.md`. Apply: (1) mobile navigation,
 - L6: "que el hero tenga mas presencia, pero tampoco sea gigante. Que tenga sensacion de espacio y no tanto texto junto, pero mantenga la linea por la que va la pagina" (screenshot of the title band after T6 started).
 - L7: "Añade más margenes/padding entre secciones, así es visualmente más limpio"
 - L8: finish review = fix (see Revision 5).
+- L9: "Las secciones tienen un número como de indice, me parece que sobra, quitalos." Done: the section numerals (and the numbered-row scheme) are removed; sections are identified by their named header band; `num` prop dropped from Pair/Edition.

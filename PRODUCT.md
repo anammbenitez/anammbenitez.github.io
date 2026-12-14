@@ -28,7 +28,7 @@ Static Astro 7 + React site, bilingual (`/` ES, `/en/` EN), view shareable via `
 ## Brand Commitments
 - Concept (user-confirmed, binding for the redesign): one island, two worlds. Frontend = the island by daylight, backend = the same island underground (a lava tube / CLI). The worlds must read as siblings.
 - Name: Ana María Marrero Benítez. Canarias identity.
-- Layout (user-confirmed, replaces the earlier view toggle): ONE page, each numbered section is a row with two always-visible columns: left = the short story, right = the technical evidence. There is no Frontend/Backend toggle (the user found it fragmented the information). On mobile the columns stack and the evidence collapses behind a per-section disclosure.
+- Layout (user-confirmed, replaces the earlier view toggle): ONE page, each section is a row with two always-visible columns: left = the short story, right = the technical evidence. There is no Frontend/Backend toggle (the user found it fragmented the information). On mobile the columns stack and the evidence collapses behind a per-section disclosure.
 - Both columns share one coherent light style (the critical-edition reading page); the evidence column is distinguished by type roles, density, a raised tint and a hairline gutter, not by a dark ground.
 - Palette is NOT binding any more (user, replacement round): the earlier user palette (lavender-blush, bubblegum-pink, coffee-bean, graphite, pearl-aqua) and the island/sun concept may be dropped.
 - The current built look (aqua poster with red sun + terminal CLI + ReactBits extras) was rejected by the user ("no me gusta nada": colours, layout, overall feel, animations). It is an anti-reference, not a base.
