@@ -3,7 +3,6 @@ name: Ana María Marrero Benítez, critical edition
 description: One page set as a critical edition. Each numbered row pairs the short story on the left with the evidence that proves it on the right.
 colors:
   page: "#fbfbf9"
-  page-raised: "#f1f1ec"
   ink: "#1a1a1a"
   ink-muted: "#4d5560"
   rubric: "#b0261e"
@@ -107,7 +106,6 @@ spacing:
   header-h: "4rem"
   page-pad: "clamp(1.25rem, 5vw, 4rem)"
   row-gap-mobile: "3.5rem"
-  row-gap-desktop: "4.5rem"
   column-width: "40rem"
   target-min: "2.75rem"
 components:
@@ -120,9 +118,8 @@ components:
     textColor: "{colors.ink}"
     padding: "1.75rem 0"
   pane-evidence:
-    backgroundColor: "{colors.page-raised}"
     textColor: "{colors.ink}"
-    padding: "1.75rem 0 1.75rem 2.5rem"
+    padding: "1.75rem 0 6.25rem 2.5rem"
   button-primary:
     backgroundColor: "{colors.ink}"
     textColor: "{colors.page}"
@@ -162,14 +159,14 @@ components:
 
 **Creative North Star: "The Critical Edition"**
 
-One page set as a critical edition of Ana María. Six numbered rows (intro, experience, projects, stack, education, contact) each pair a short story with the evidence that backs it. The story is the reading text; the evidence is the apparatus, the notes that prove the claim. Both live on the same light page and share one token set: the evidence is set apart by type role (Hanken Grotesk instead of Garamond), density, a raised tint and a hairline gutter, never by a different ground. There is no toggle, no dark mode and no per-view theming.
+One page set as a critical edition of Ana María. Six numbered rows (intro, experience, projects, stack, education, contact) each pair a short story with the evidence that backs it. The story is the reading text; the evidence is the apparatus, the notes that prove the claim. Both live on the same light page and share one token set: the evidence is set apart by type role (Hanken Grotesk instead of Garamond), density and a hairline gutter, never by a different ground. There is no toggle, no dark mode and no per-view theming.
 
-Every row opens with a header band: a rubric numeral and the section name in Garamond at 32px, ruled underneath. Below it, from 64rem, the left column carries the story and the right column the evidence on a `bg-raised` tint. On mobile the columns stack and the evidence folds behind a CSS-only disclosure. The title page spans both columns for the name, role, location and a solid-ink "Contacto" button; its first paragraph carries a rubric drop initial.
+Every row opens with a header band: a rubric numeral and the section name in Garamond at 32px, ruled underneath. Below it, from 64rem, the left column carries the story and the right column the evidence with no background of its own. On mobile the columns stack and the evidence folds behind a CSS-only disclosure. The title page spans both columns for the name, role, location and a solid-ink "Contacto" button; its first paragraph carries a rubric drop initial.
 
 Rejected and absent from the build: the earlier aqua poster and terminal look, ReactBits-style extras, cards, shadows, gradients, rounded surfaces, any second colour scheme.
 
 **Key Characteristics:**
-- One light ground, one token set; two roles (story, evidence) told apart by type, tint and a hairline.
+- One light ground, one token set; two roles (story, evidence) told apart by type, density and a hairline.
 - Structure comes from hairline rules, the header band and whitespace between rows, never from boxes.
 - Rubric red marks numerals, the drop initial, the selection and the current language underline.
 - Slate is the annotator: roles, periods, tagline, links, terms and the focus ring.
@@ -187,7 +184,7 @@ A restrained edition palette: paper, ink, one red for numbering, one slate for e
 
 ### Neutral
 - **Page** (#fbfbf9): the ground (`bg-bg`).
-- **Page Raised** (#f1f1ec): the evidence pane tint (`bg-raised`).
+- **Page Raised** (#f1f1ec): `--bg-raised` / `bg-raised` is still defined in `src/styles/global.css` but unused; no surface is tinted.
 - **Ink** (#1a1a1a): text, the row top rule and the primary button (`text-fg`, `border-fg`, `bg-fg`).
 - **Ink Muted** (#4d5560): labels, header links, inactive language (`text-muted`); also the border of the evidence-side email buttons (`border-muted`).
 - **Hairline** (#d6d6cf): header band bottom rule, list dividers, the evidence gutter (`border-rule`, `divide-rule`).
@@ -221,9 +218,9 @@ Garamond is the voice of the story; Hanken is the voice of the evidence, labels 
 
 ## Layout
 
-One page of six rows. Each row is a full-width section with a top rule in ink (the first has none) and a hairline-ruled header band. From 64rem (lg) a 4-column grid, `minmax(page-pad,1fr) / 40rem / 40rem / minmax(page-pad,1fr)`, places the story in column 2 and the evidence in column 3; the evidence pane runs to the right edge of the page with a tint and a left hairline. The numeral hangs in the left margin (`right-full`) so text shares one left inset. Below 64rem the panes stack with the page padding as the inset.
+One page of six rows. Each row is a full-width section with a top rule in ink (the first has none) and a hairline-ruled header band. From 64rem (lg) a 4-column grid, `minmax(page-pad,1fr) / 40rem / 40rem / minmax(page-pad,1fr)`, places the story in column 2 and the evidence in column 3; the evidence pane runs to the right edge of the page with no tint, set apart by a continuous 1px left hairline (`border-l border-rule`) that runs unbroken from a row's header rule down to the next row's ink rule. The numeral hangs in the left margin (`right-full`) so text shares one left inset. Below 64rem the panes stack with the page padding as the inset.
 
-Rhythm: space goes between rows, 3.5rem (56px) on mobile and 4.5rem (72px) from 64rem, equal above every row; inside a row the header band is 1rem to 1.25rem padded and panes 1.75rem (desktop). The title band is exempt and roomier (2.5rem top, 2rem bottom on mobile; 5rem and 3.5rem on desktop, panes 3.5rem). Story measure is 40rem (inner max 40rem, with a right gutter of 3rem and 4rem from xl); evidence is 40rem with a 2.5rem (3.5rem xl) left pad.
+Rhythm: on mobile space goes between rows (3.5rem, 56px, `mt-14`); from 64rem there is no margin between rows: the bottom whitespace (6.25rem, 100px, `lg:pb-25`) is padding inside the panes so the gutter line stays continuous and no blank strip is left under a column. Inside a row the header band is 1rem to 1.25rem padded and panes 1.75rem (desktop). The title band is exempt and roomier (2.5rem top, 2rem bottom on mobile; 5rem and 3.5rem on desktop, panes 3.5rem). Story measure is 40rem (inner max 40rem, with a right gutter of 3rem and 4rem from xl); evidence is 40rem with a 2.5rem (3.5rem xl) left pad.
 
 Mobile evidence disclosure: a hidden checkbox plus a 44px label ("Ver detalle técnico", `copy.ui.detail`) with an authored SVG chevron that rotates 180° when open; the evidence stays in the DOM and works without JS. From 64rem the control is hidden and the evidence always shows.
 
@@ -231,7 +228,7 @@ Shared: header 4rem and fixed, page padding `clamp(1.25rem, 5vw, 4rem)`, header 
 
 ## Elevation & Depth
 
-Flat. No shadows. Depth is one tonal step (`bg-raised` against the page) plus hairline rules; the fixed header (`z-50`) has a bottom hairline.
+Flat. No shadows. Depth is hairline rules only: no tinted or grey column backgrounds; the fixed header (`z-50`) has a bottom hairline.
 
 ## Shapes
 
@@ -245,7 +242,7 @@ Square. Buttons have 0 radius and 1px borders. No pills, no cards, no circles, n
 
 **Story pane.** Garamond reading text with entry titles, slate meta lines, hairline-divided lists and `dl` rows with an 8rem uppercase label column.
 
-**Evidence pane.** `bg-raised`, left hairline on desktop. Hanken apparatus rows: `divide-y` lists, slate terms in `dl` rows (6rem or 8rem term column from 30rem), no boxes.
+**Evidence pane.** No background (same ground as the story), a continuous 1px left hairline on desktop from the header rule to the next row's ink rule, and 6.25rem of bottom padding inside the pane (not a margin between rows). Hanken apparatus rows: `divide-y` lists, slate terms in `dl` rows (6rem or 8rem term column from 30rem), no boxes.
 
 **Title page.** The name in Title size on one line, the role in tracked muted caps, the location in slate, then the ink "Contacto" button; the story column continues with the slate italic standfirst and the paragraph with a rubric drop initial (3.6em, floated).
 
@@ -253,7 +250,7 @@ Square. Buttons have 0 radius and 1px borders. No pills, no cards, no circles, n
 
 **Email reveal.** The address is not in the HTML; a button reveals it, then a mailto link and Copy (polite `sr-only` status). In the contact evidence both buttons are 44px, 1px muted border, transparent, filling ink on hover.
 
-**Disclosure (mobile).** CSS-only, 44px label with a chevron; focus ring on the hidden checkbox shows on the label.
+**Disclosure (mobile).** The evidence pane has a top hairline (`border-t border-rule`) and no tint. CSS-only, 44px label with a chevron; focus ring on the hidden checkbox shows on the label.
 
 **Links.** Slate, underlined, 44px minimum hit area, hover goes to ink.
 
@@ -263,10 +260,10 @@ Square. Buttons have 0 radius and 1px borders. No pills, no cards, no circles, n
 
 ### Do:
 - **Do** number the six rows consecutively (1 to 6) with the same `id` and `data-section` key.
-- **Do** keep one light token set and use only the semantic utilities (`bg-bg`, `bg-raised`, `text-fg`, `text-muted`, `text-accent`, `text-accent-2`, `border-rule`).
-- **Do** tell story from evidence by type (Garamond versus Hanken), density, the `bg-raised` tint and the hairline gutter.
+- **Do** keep one light token set and use only the semantic utilities (`bg-bg`, `text-fg`, `text-muted`, `text-accent`, `text-accent-2`, `border-rule`).
+- **Do** tell story from evidence by type (Garamond versus Hanken), density and the hairline gutter.
 - **Do** give each row a header band with the numeral and the section name at 32px.
-- **Do** put the space between rows (3.5rem mobile, 4.5rem desktop) and keep contents inside rows compact.
+- **Do** put the space between rows on mobile only (3.5rem); on desktop the spacing is padding inside the panes (6.25rem at the bottom) so the gutter line is continuous, and keep contents inside rows compact.
 - **Do** keep labels at 13px or larger, targets at least 44px (`min-h-11`), the focus ring 3px slate with 3px offset.
 - **Do** keep the evidence readable without JS (the disclosure is a CSS checkbox).
 - **Do** give the title page one solid-ink "Contacto" button (`min-h-12`).
@@ -274,6 +271,7 @@ Square. Buttons have 0 radius and 1px borders. No pills, no cards, no circles, n
 ### Don't:
 - **Don't** use red for anything other than numerals, the drop initial, the selection and the language underline.
 - **Don't** add a dark ground, a view toggle, `data-mode`/`data-focus`/`data-pane` theming or per-pane tokens.
+- **Don't** add tinted or grey column backgrounds, or leave a blank strip under a column (row spacing is padding inside the panes).
 - **Don't** add cards, shadows, gradients, rounded containers, monospace or a terminal costume.
 - **Don't** reintroduce the aqua poster look or ReactBits-style extras.
 - **Don't** publish the email address in HTML.
