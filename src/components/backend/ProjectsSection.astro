@@ -13,125 +13,28 @@ const project = copy.projects.find((p) => p.id === 'bandlebox')!;
 ---
 
 <Section id="projects" title={copy.sections.projects} command="ls -l projects/">
-  <article class="project">
-    <header class="row">
-      <h3>
-        <a href={links.bandlebox} target="_blank" rel="noopener noreferrer">{project.name}</a>
+  <article class="max-w-[84ch]">
+    <header class="flex flex-wrap items-baseline gap-x-[3ch] border-b border-line pb-1">
+      <h3 class="flex-auto text-[length:clamp(1.25rem,1rem+1vw,1.75rem)] font-extrabold tracking-[-0.01em]">
+        <a
+          class="inline-flex min-h-11 items-center text-accent-3 underline after:text-muted after:content-['/']"
+          href={links.bandlebox} target="_blank" rel="noopener noreferrer">{project.name}</a>
       </h3>
-      <p class="kind">{project.kind}</p>
-      <p class="status">{project.status}</p>
+      <p class="text-accent">{project.kind}</p>
+      <p class="text-muted">{project.status}</p>
     </header>
-    <p class="url">{displayUrl(links.bandlebox)}</p>
-    <div class="readme">
-      <p class="summary">{project.summary.backend}</p>
-      <ul class="checks">
-        {project.highlights.backend.map((line) => <li>{line}</li>)}
+    <p class="mt-2 text-muted [overflow-wrap:anywhere]">{displayUrl(links.bandlebox)}</p>
+    <div class="mt-6">
+      <p class="max-w-[68ch]">{project.summary.backend}</p>
+      <ul class="mt-6 grid max-w-[68ch] gap-3">
+        {project.highlights.backend.map((line) => <li class="relative pl-[3ch] before:absolute before:left-0 before:font-bold before:text-accent-3 before:content-['+']">{line}</li>)}
       </ul>
-      <dl class="stack">
-        <dt>stack</dt>
-        <dd>
-          {bandleboxStack.backend.map((tech) => <span class="tech">{tech}</span>)}
+      <dl class="mt-6 grid grid-cols-[max-content_minmax(0,1fr)] gap-x-[3ch] border-t border-line pt-3">
+        <dt class="text-accent-3">stack</dt>
+        <dd class="min-w-0">
+          {bandleboxStack.backend.map((tech) => <span class="text-accent not-last:after:whitespace-pre-wrap not-last:after:text-muted not-last:after:content-['_·_']">{tech}</span>)}
         </dd>
       </dl>
     </div>
   </article>
 </Section>
-
-<style>
-  .project {
-    max-width: 84ch;
-  }
-
-  .row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    column-gap: 3ch;
-    padding-bottom: var(--space-1);
-    border-bottom: 1px solid var(--line);
-  }
-
-  h3 {
-    flex: 1 1 auto;
-    font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem);
-    font-weight: 800;
-    letter-spacing: -0.01em;
-  }
-
-  h3 a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 2.75rem;
-    color: var(--accent-3);
-  }
-
-  h3 a::after {
-    content: '/';
-    color: var(--fg-muted);
-  }
-
-  .kind {
-    color: var(--accent);
-  }
-
-  .status {
-    color: var(--fg-muted);
-  }
-
-  .url {
-    margin-top: var(--space-2);
-    color: var(--fg-muted);
-    overflow-wrap: anywhere;
-  }
-
-  .readme {
-    margin-top: var(--space-5);
-  }
-
-  .summary {
-    max-width: 68ch;
-  }
-
-  .checks {
-    display: grid;
-    gap: var(--space-3);
-    max-width: 68ch;
-    margin-top: var(--space-5);
-  }
-
-  .checks li {
-    position: relative;
-    padding-left: 3ch;
-  }
-
-  .checks li::before {
-    content: '+';
-    position: absolute;
-    left: 0;
-    color: var(--accent-3);
-    font-weight: 700;
-  }
-
-  .stack {
-    display: grid;
-    grid-template-columns: max-content minmax(0, 1fr);
-    column-gap: 3ch;
-    margin-top: var(--space-5);
-    padding-top: var(--space-3);
-    border-top: 1px solid var(--line);
-  }
-
-  dt {
-    color: var(--accent-3);
-  }
-
-  .tech {
-    color: var(--accent);
-  }
-
-  .tech:not(:last-child)::after {
-    content: ' · ';
-    white-space: pre-wrap;
-    color: var(--fg-muted);
-  }
-</style>

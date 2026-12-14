@@ -11,45 +11,14 @@ interface Props {
 const { id, title, command } = Astro.props;
 ---
 
-<section id={id} aria-labelledby={`${id}-title`}>
-  <header class="gutter">
-    <h2 id={`${id}-title`} class="comment"><span aria-hidden="true"># </span>{title}</h2>
+<section
+  id={id}
+  aria-labelledby={`${id}-title`}
+  class="grid grid-cols-[minmax(0,1fr)] gap-y-6 border-t border-line py-12 min-[60rem]:grid-cols-[minmax(0,30ch)_minmax(0,1fr)] min-[60rem]:gap-x-[6ch] min-[60rem]:py-18"
+>
+  <header class="min-[60rem]:sticky min-[60rem]:top-[calc(var(--header-h)+1.5rem)] min-[60rem]:self-start">
+    <h2 id={`${id}-title`} class="text-[1em] font-normal text-muted"><span aria-hidden="true"># </span>{title}</h2>
     <Prompt command={command} />
   </header>
-  <div class="output"><slot /></div>
+  <div class="min-w-0"><slot /></div>
 </section>
-
-<style>
-  section {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    row-gap: var(--space-5);
-    padding-block: var(--space-7);
-    border-top: 1px solid var(--line);
-  }
-
-  .comment {
-    color: var(--fg-muted);
-    font-size: 1em;
-    font-weight: 400;
-  }
-
-  .output {
-    min-width: 0;
-  }
-
-  @media (min-width: 60rem) {
-    section {
-      grid-template-columns: minmax(0, 30ch) minmax(0, 1fr);
-      column-gap: 6ch;
-      padding-block: var(--space-8);
-    }
-
-    /* The command rides in the left margin while its output scrolls past. */
-    .gutter {
-      position: sticky;
-      top: calc(var(--header-h) + var(--space-5));
-      align-self: start;
-    }
-  }
-</style>

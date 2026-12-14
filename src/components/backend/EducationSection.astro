@@ -17,34 +17,40 @@ const trees = [
   { dir: toDirName(sections.education), credentials: byId(['dam', 'bachillerato']), languages: false },
   { dir: toDirName(sections.other), credentials: byId(['anatomia', 'filosofia']), languages: true },
 ];
+const dirClass = 'font-bold text-accent-3';
+const node = (last: boolean) =>
+  [
+    "relative pb-3 pl-[5ch] before:absolute before:top-0 before:left-[1ch] before:border-l before:border-line before:content-[''] after:absolute after:top-[0.8em] after:left-[1ch] after:w-[3ch] after:border-t after:border-line after:content-['']",
+    last ? 'before:h-[0.8em]' : 'before:bottom-0',
+  ].join(' ');
 const command = `tree ${trees.map((t) => `${t.dir}/`).join(' ')}`;
 ---
 
 <Section id="education" title={`${sections.education} · ${sections.other}`} command={command}>
-  <div class="trees">
+  <div class="grid max-w-[110ch] gap-8 min-[64rem]:grid-cols-2 min-[64rem]:gap-x-[4ch]">
     {
       trees.map((tree) => (
-        <div class="tree">
-          <p class="dir">{tree.dir}/</p>
+        <div>
+          <p class={`mb-2 border-b border-line pb-2 ${dirClass}`}>{tree.dir}/</p>
           <ul>
             {tree.credentials.map((c, i) => (
-              <li class="node" data-last={i === tree.credentials.length - 1 && !tree.languages}>
-                <p class="title">{c.title}</p>
-                <p class="meta">
-                  <span class="institution">{c.institution}</span>
-                  <span class="period">{c.period}</span>
-                  {c.note && <span class="note">{c.note}</span>}
+              <li class={node(i === tree.credentials.length - 1 && !tree.languages)}>
+                <p class="max-w-[52ch] font-bold text-balance">{c.title}</p>
+                <p class="flex flex-wrap gap-x-[2ch] text-muted">
+                  <span class="text-accent">{c.institution}</span>
+                  <span>{c.period}</span>
+                  {c.note && <span class="text-accent-2">{c.note}</span>}
                 </p>
               </li>
             ))}
             {tree.languages && (
-              <li class="node" data-last="true">
-                <p class="dir">{toDirName(sections.languages)}/</p>
-                <ul class="langs">
+              <li class={node(true)}>
+                <p class={dirClass}>{toDirName(sections.languages)}/</p>
+                <ul class="mt-1 grid">
                   {copy.languages.map((l) => (
-                    <li>
-                      <span class="lang">{l.label}</span>
-                      <span class="level">{l.level}</span>
+                    <li class="grid grid-cols-[12ch_auto] gap-x-[2ch]">
+                      <span class="text-fg">{l.label}</span>
+                      <span class="text-accent">{l.level}</span>
                     </li>
                   ))}
                 </ul>
@@ -56,99 +62,3 @@ const command = `tree ${trees.map((t) => `${t.dir}/`).join(' ')}`;
     }
   </div>
 </Section>
-
-<style>
-  .trees {
-    display: grid;
-    gap: var(--space-6);
-    max-width: 110ch;
-  }
-
-  @media (min-width: 64rem) {
-    .trees {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      column-gap: 4ch;
-    }
-  }
-
-  .dir {
-    color: var(--accent-3);
-    font-weight: 700;
-  }
-
-  .tree > .dir {
-    padding-bottom: var(--space-2);
-    margin-bottom: var(--space-2);
-    border-bottom: 1px solid var(--line);
-  }
-
-  .node {
-    position: relative;
-    padding-left: 5ch;
-    padding-bottom: var(--space-3);
-  }
-
-  /* Box-drawing guide: vertical rule + horizontal branch, drawn with borders. */
-  .node::before {
-    content: '';
-    position: absolute;
-    left: 1ch;
-    top: 0;
-    bottom: 0;
-    border-left: 1px solid var(--line);
-  }
-
-  .node[data-last='true']::before {
-    bottom: auto;
-    height: 0.8em;
-  }
-
-  .node::after {
-    content: '';
-    position: absolute;
-    left: 1ch;
-    top: 0.8em;
-    width: 3ch;
-    border-top: 1px solid var(--line);
-  }
-
-  .title {
-    font-weight: 700;
-    max-width: 52ch;
-    text-wrap: balance;
-  }
-
-  .meta {
-    display: flex;
-    flex-wrap: wrap;
-    column-gap: 2ch;
-    color: var(--fg-muted);
-  }
-
-  .institution {
-    color: var(--accent);
-  }
-
-  .note {
-    color: var(--accent-2);
-  }
-
-  .langs {
-    display: grid;
-    margin-top: var(--space-1);
-  }
-
-  .langs li {
-    display: grid;
-    grid-template-columns: 12ch auto;
-    column-gap: 2ch;
-  }
-
-  .lang {
-    color: var(--fg);
-  }
-
-  .level {
-    color: var(--accent);
-  }
-</style>

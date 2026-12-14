@@ -8,39 +8,10 @@ interface Props {
 const { program, args } = splitCommand(Astro.props.command);
 ---
 
-<p class="prompt">
-  <span class="ps1" aria-hidden="true">$</span>
-  <span class="cmd">
-    <span class="program">{program}</span>
-    {args && <span class="args"> {args}</span>}
+<p class="mt-2 flex gap-x-[1ch] border-y border-line py-2 [overflow-wrap:anywhere]">
+  <span class="font-bold text-accent-2" aria-hidden="true">$</span>
+  <span class="min-w-0">
+    <span class="font-bold text-accent">{program}</span>
+    {args && <span class="text-fg"> {args}</span>}
   </span>
 </p>
-
-<style>
-  .prompt {
-    display: flex;
-    column-gap: 1ch;
-    margin-top: var(--space-2);
-    padding-block: var(--space-2);
-    border-block: 1px solid var(--line);
-    overflow-wrap: anywhere;
-  }
-
-  .ps1 {
-    color: var(--accent-2);
-    font-weight: 700;
-  }
-
-  .cmd {
-    min-width: 0;
-  }
-
-  .program {
-    color: var(--accent);
-    font-weight: 700;
-  }
-
-  .args {
-    color: var(--fg);
-  }
-</style>

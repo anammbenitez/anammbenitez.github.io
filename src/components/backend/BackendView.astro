@@ -16,8 +16,11 @@ interface Props {
 const { copy, locale } = Astro.props;
 ---
 
-<div data-view="backend">
-  <main class="session">
+<div
+  data-view="backend"
+  class="min-h-dvh bg-bg font-mono text-[length:clamp(0.9375rem,0.88rem+0.25vw,1.0625rem)] leading-[1.65] text-fg [font-variant-ligatures:none] in-data-[mode=frontend]:hidden"
+>
+  <main class="mx-auto w-[min(100%,150ch)] px-(--page-pad) pt-[calc(var(--header-h)+1rem)] pb-[calc(2.75rem+4.5rem)]">
     <WhoamiSection copy={copy} />
     <StackSection copy={copy} />
     <ExperienceSection copy={copy} />
@@ -27,21 +30,3 @@ const { copy, locale } = Astro.props;
   </main>
   <StatusLine copy={copy} locale={locale} />
 </div>
-
-<style>
-  [data-view='backend'] {
-    min-height: 100dvh;
-    background: var(--bg);
-    color: var(--fg);
-    font-family: var(--font-mono);
-    font-size: clamp(0.9375rem, 0.88rem + 0.25vw, 1.0625rem);
-    line-height: 1.65;
-    font-variant-ligatures: none;
-  }
-
-  .session {
-    width: min(100%, 150ch);
-    margin-inline: auto;
-    padding: calc(var(--header-h) + var(--space-4)) var(--page-pad) calc(2.75rem + var(--space-8));
-  }
-</style>

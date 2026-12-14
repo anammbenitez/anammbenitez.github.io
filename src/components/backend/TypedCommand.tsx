@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import styles from './TypedCommand.module.css';
 
 interface Props {
   /** Full command, e.g. "whoami". The server renders it complete. */
@@ -44,9 +43,9 @@ export default function TypedCommand({ command }: Props) {
   return (
     <>
       <span className="sr-only">{command}</span>
-      <span aria-hidden="true" className={styles.text}>
+      <span aria-hidden="true" className="font-bold text-accent">
         {command.slice(0, typed)}
-        {typing && <span className={styles.caret} />}
+        {typing && <span className="ml-px inline-block h-[1.1em] w-[1ch] bg-fg align-text-bottom" />}
       </span>
     </>
   );
