@@ -2,9 +2,8 @@
 import type { Copy } from '@/content';
 import { encodedEmail, links } from '@/content/facts';
 import EmailReveal from '@/components/shared/EmailReveal';
-import SectionHeading from './SectionHeading.astro';
-import Wave from './Wave.astro';
-import Magnet from '@/components/reactbits/Magnet';
+import Section from './Section.astro';
+import Row from './Row.astro';
 
 interface Props {
   copy: Copy;
@@ -17,39 +16,28 @@ const labels = {
   copied: copy.ui.emailCopied,
   email: copy.ui.emailLabel,
 };
-// A light pull toward the pointer; Magnet turns itself off for touch and reduced motion.
-const pull = { innerClassName: 'flex', magnetStrength: 6, maxOffset: 8, padding: 40 };
-const link =
-  'inline-flex min-h-11 items-center rounded-ui border-2 border-fg px-6 font-display font-bold text-fg no-underline transition-colors duration-200 ease-out hover:bg-fg hover:text-bubblegum-pink-400';
 const button =
-  'min-h-11 cursor-pointer rounded-ui border-2 border-fg bg-fg px-6 font-ui text-base font-bold text-lavender-blush-50 transition-colors duration-200 ease-out hover:bg-lavender-blush-200 hover:text-fg';
+  'min-h-12 cursor-pointer border border-fg px-6 font-ui text-base font-semibold transition-colors duration-150';
 const emailClasses = {
-  reveal: button,
-  copy: button,
-  address: 'font-ui text-lg font-bold text-fg [overflow-wrap:anywhere]',
+  reveal: `${button} bg-fg text-bg hover:border-accent-2 hover:bg-accent-2`,
+  revealed: 'flex flex-wrap items-center gap-4',
+  address: 'font-ui text-lg font-semibold text-fg underline [overflow-wrap:anywhere]',
+  copy: `${button} bg-transparent text-fg hover:bg-fg hover:text-bg`,
 };
+const link =
+  'inline-flex min-h-11 items-center font-semibold text-accent-2 underline decoration-1 transition-colors duration-150 hover:text-fg';
 ---
 
-<section class="border-t-2 border-fg bg-bubblegum-pink-400" aria-labelledby="contact-title">
-  <div class="relative -mt-8 h-8"><Wave /></div>
-  <div class="grid justify-items-start gap-6 px-(--page-pad) py-(--section-y)">
-    <SectionHeading id="contact-title" text={copy.sections.contact} />
-    <p
-      class="max-w-[18ch] font-display text-[clamp(2.25rem,6vw,4.5rem)] leading-none font-extrabold tracking-[-0.03em] text-balance [font-variation-settings:'wdth'_90,'opsz'_72]"
-    >
+<Section id="fe-contact" section="contact" num={5} label={copy.sections.contact}>
+  <Row>
+    <p class="max-w-[20ch] font-text text-[clamp(2.25rem,5.5vw,4rem)] leading-[1.05] font-medium text-balance">
       {copy.contact.lead.frontend}
     </p>
-    <div class="flex flex-wrap items-center gap-3">
-      <Magnet client:visible {...pull}>
-        <EmailReveal client:visible encoded={encodedEmail} labels={labels} classes={emailClasses} />
-      </Magnet>
-      <Magnet client:visible {...pull}>
-        <a class={link} href={links.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
-      </Magnet>
-      <Magnet client:visible {...pull}>
-        <a class={link} href={links.github} target="_blank" rel="noopener noreferrer">GitHub</a>
-      </Magnet>
-    </div>
-    <p class="max-w-[52ch] text-lg font-medium">{copy.contact.note}</p>
-  </div>
-</section>
+    <div class="mt-8"><EmailReveal client:load encoded={encodedEmail} labels={labels} classes={emailClasses} /></div>
+    <p class="mt-8 max-w-[62ch] font-text text-[clamp(1.25rem,1.8vw,1.5rem)] leading-[1.55]">{copy.contact.note}</p>
+    <ul slot="notes" role="list" class="grid">
+      <li><a class={link} href={links.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+      <li><a class={link} href={links.github} target="_blank" rel="noopener noreferrer">GitHub</a></li>
+    </ul>
+  </Row>
+</Section>

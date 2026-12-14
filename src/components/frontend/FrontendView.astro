@@ -1,12 +1,10 @@
 ---
 import type { Copy, Locale } from '@/content';
-import Hero from './Hero.astro';
+import Intro from './Intro.astro';
 import Projects from './Projects.astro';
-import Experience from './Experience.astro';
 import Stack from './Stack.astro';
 import Credentials from './Credentials.astro';
 import Contact from './Contact.astro';
-import CurvedLoop from '@/components/reactbits/CurvedLoop';
 
 interface Props {
   copy: Copy;
@@ -14,34 +12,12 @@ interface Props {
 }
 
 const { copy } = Astro.props;
-const tagline = copy.lens.frontend.tagline;
 ---
 
-<!-- One vertical rhythm for every section: generous above the heading, tighter below it. -->
-<div
-  data-view="frontend"
-  class="in-data-[mode=backend]:hidden [--heading-gap:clamp(1.5rem,3vw,2.5rem)] [--section-y:clamp(4.5rem,9vw,7.5rem)]"
->
-  <main>
-    <Hero copy={copy} />
+<div data-view="frontend" class="bg-bg in-data-[mode=backend]:hidden">
+  <main class="mx-auto max-w-6xl px-(--page-pad) pt-(--header-h) pb-24">
+    <Intro copy={copy} />
     <Projects copy={copy} />
-    <Experience copy={copy} />
-    <!-- Poster divider: decorative repeat of the tagline (real text lives in the hero). -->
-    <div class="overflow-hidden border-y-2 border-fg bg-bubblegum-pink-400 text-fg" aria-hidden="true">
-      <CurvedLoop
-        client:visible
-        decorative
-        interactive={false}
-        marqueeText={tagline}
-        separator="·"
-        shape="wave"
-        curveAmount={60}
-        fontSize={80}
-        fontWeight={800}
-        speed={1.2}
-        className="font-display"
-      />
-    </div>
     <Stack copy={copy} />
     <Credentials copy={copy} />
     <Contact copy={copy} />

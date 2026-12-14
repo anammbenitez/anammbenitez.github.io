@@ -1,103 +1,42 @@
 ---
 import type { Copy } from '@/content';
 import { bandleboxStack, links } from '@/content/facts';
-import SectionHeading from './SectionHeading.astro';
-import Petals from './Petals.astro';
+import Section from './Section.astro';
+import Row from './Row.astro';
 
 interface Props {
   copy: Copy;
 }
 
 const { copy } = Astro.props;
-const project = copy.projects[0]!;
-const summary = project.summary.frontend;
-const highlights = project.highlights.frontend;
-// Marker shapes for the three highlights: round, leaf, leaf mirrored.
-const marker = [
-  'before:rounded-full before:bg-bubblegum-pink-500',
-  'before:rounded-[50%_50%_50%_0] before:bg-coffee-bean-400',
-  'before:rounded-[0_50%_50%_50%] before:bg-lavender-blush-200',
-];
+const project = copy.projects.find((p) => p.id === 'bandlebox')!;
 ---
 
-<section id="projects" class="grid gap-(--heading-gap) pt-(--section-y)" aria-labelledby="projects-title">
-  <div class="px-(--page-pad)">
-    <SectionHeading id="projects-title" text={copy.sections.projects} />
-  </div>
-
-  <!-- BandleBox is the page's hero composition: a full-bleed Atlantic band printed over the sun ground. -->
-  <article
-    class="relative grid grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] items-center gap-x-18 gap-y-12 overflow-hidden border-y-2 border-fg bg-pearl-aqua-500 px-(--page-pad) py-18 max-[56rem]:grid-cols-[minmax(0,1fr)] max-[56rem]:py-12"
-  >
-    <div
-      class="absolute top-1/2 -right-24 aspect-square w-[clamp(20rem,42vw,44rem)] -translate-y-1/2 rounded-full border-2 border-fg bg-bubblegum-pink-500 max-[56rem]:top-auto max-[56rem]:-bottom-24 max-[56rem]:translate-y-0"
-      aria-hidden="true"
-    >
-    </div>
-    <div class="relative grid justify-items-start gap-6">
-      <div class="relative max-w-full">
-        <h3
-          class="font-display text-[clamp(3rem,13.5vw,6rem)] leading-[0.95] font-extrabold tracking-[-0.04em] [overflow-wrap:anywhere] [font-variation-settings:'wdth'_100,'opsz'_96]"
-        >
-          {project.name}
-        </h3>
-        <div class="absolute -top-9 -right-14 aspect-square w-[clamp(3.5rem,8vw,5.5rem)] rotate-14"><Petals /></div>
-      </div>
-      <p class="rounded-ui border-2 border-fg bg-bg px-4 py-1 font-display text-[1.0625rem] font-bold">
-        {project.kind}
-      </p>
-      <p
-        class="max-w-[36ch] font-display text-[clamp(1.375rem,2.4vw,1.875rem)] leading-[1.22] font-semibold text-pretty"
-      >
-        {summary}
-      </p>
-      <ul role="list" class="flex flex-wrap gap-2">
-        {
-          bandleboxStack.frontend.map((tech) => (
-            <li class="rounded-ui border-2 border-fg px-4 py-1 text-base font-bold transition-colors duration-200 ease-out hover:bg-fg hover:text-pearl-aqua-500">
-              {tech}
-            </li>
-          ))
-        }
-      </ul>
-      <a
-        class="group/repo inline-flex min-h-13 items-center rounded-ui border-2 border-fg bg-fg px-8 font-display text-[1.1875rem] font-bold text-bg no-underline transition-[background-color,color] duration-250 ease-out hover:bg-bubblegum-pink-400 hover:text-fg"
-        href={links.bandlebox}
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        {project.status}
-        <span class="sr-only"> · {project.name}</span>
-        <svg
-          class="ml-3 size-3 transition-[translate] duration-250 ease-out group-hover/repo:translate-[3px_-3px]"
-          viewBox="0 0 12 12"
-          fill="none"
-          aria-hidden="true"
-          focusable="false"
-        >
-          <path d="M2 2h8v8M10 2 2 10" class="stroke-current stroke-2"></path>
-        </svg>
-      </a>
-    </div>
-    <ul
-      role="list"
-      class="relative grid gap-8 rounded-[2rem] border-2 border-fg bg-graphite-950 p-12 text-lavender-blush-100 max-[56rem]:p-6"
-    >
+<Section id="fe-projects" section="projects" num={2} label={copy.sections.projects}>
+  <Row>
+    <h3 class="font-text text-[clamp(2.25rem,5vw,3.5rem)] leading-none font-medium tracking-[-0.01em]">{project.name}</h3>
+    <p class="mt-5 max-w-[62ch] font-text text-[clamp(1.25rem,1.8vw,1.5rem)] leading-[1.55]">
+      {project.summary.frontend}
+    </p>
+    <ul role="list" class="mt-6 max-w-[62ch] divide-y divide-rule border-y border-rule">
       {
-        highlights.map((line, index) => (
-          <li
-            class:list={[
-              "relative pl-14 text-[clamp(1.125rem,1.7vw,1.375rem)] leading-[1.4] before:absolute before:left-0 before:size-9 before:content-['']",
-              index === 0
-                ? 'before:top-[0.1rem]'
-                : 'border-t border-graphite-700 pt-8 before:top-[calc(2rem+0.1rem)]',
-              marker[index % 3],
-            ]}
-          >
-            {line}
-          </li>
+        project.highlights.frontend.map((item) => (
+          <li class="py-3 font-text text-[clamp(1.25rem,1.8vw,1.5rem)] leading-[1.5]">{item}</li>
         ))
       }
     </ul>
-  </article>
-</section>
+    <a
+      class="mt-8 inline-flex min-h-12 items-center border border-fg bg-fg px-6 font-ui text-base font-semibold text-bg no-underline transition-colors duration-150 hover:border-accent-2 hover:bg-accent-2"
+      href={links.bandlebox}
+      target="_blank"
+      rel="noopener noreferrer">{project.name} · GitHub</a
+    >
+    <Fragment slot="notes">
+      <p>{project.kind}</p>
+      <p class="mt-1">{project.status}</p>
+      <ul role="list" class="mt-3 grid gap-0.5">
+        {bandleboxStack.frontend.map((tag) => <li>{tag}</li>)}
+      </ul>
+    </Fragment>
+  </Row>
+</Section>
