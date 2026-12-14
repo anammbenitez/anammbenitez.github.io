@@ -1,6 +1,6 @@
 ---
 name: Ana María Marrero Benítez, critical edition
-description: One page set as a critical edition. Each numbered row pairs the short story on the left with the evidence that proves it on the right.
+description: One page set as a critical edition. Each row pairs the short story on the left with the evidence that proves it on the right.
 colors:
   page: "#fbfbf9"
   ink: "#1a1a1a"
@@ -22,12 +22,6 @@ typography:
     fontWeight: 500
     lineHeight: 1
     letterSpacing: "-0.01em"
-  numeral:
-    fontFamily: "EB Garamond Variable, Iowan Old Style, Georgia, serif"
-    fontSize: "2rem"
-    fontWeight: 400
-    lineHeight: 1
-    fontFeature: "'onum'"
   entry-title:
     fontFamily: "EB Garamond Variable, Iowan Old Style, Georgia, serif"
     fontSize: "1.5rem"
@@ -159,25 +153,26 @@ components:
 
 **Creative North Star: "The Critical Edition"**
 
-One page set as a critical edition of Ana María. Six numbered rows (intro, experience, projects, stack, education, contact) each pair a short story with the evidence that backs it. The story is the reading text; the evidence is the apparatus, the notes that prove the claim. Both live on the same light page and share one token set: the evidence is set apart by type role (Hanken Grotesk instead of Garamond), density and a hairline gutter, never by a different ground. There is no toggle, no dark mode and no per-view theming.
+One page set as a critical edition of Ana María. Six unnumbered rows (intro, experience, projects, stack, education, contact) each pair a short story with the evidence that backs it. The story is the reading text; the evidence is the apparatus, the notes that prove the claim. Both live on the same light page and share one token set: the evidence is set apart by type role (Hanken Grotesk instead of Garamond), density and a hairline gutter, never by a different ground. There is no toggle, no dark mode and no per-view theming.
 
-Every row opens with a header band: a rubric numeral and the section name in Garamond at 32px, ruled underneath. Below it, from 64rem, the left column carries the story and the right column the evidence with no background of its own. On mobile the columns stack and the evidence folds behind a CSS-only disclosure. The title page spans both columns for the name, role, location and a solid-ink "Contacto" button; its first paragraph carries a rubric drop initial.
+Every row opens with a header band: the section name alone in Garamond at 32px, ruled underneath; no numeral or index marks the rows. Below it, from 64rem, the left column carries the story and the right column the evidence with no background of its own. On mobile the columns stack and the evidence folds behind a CSS-only disclosure. The title page spans both columns for the name, role, location and a solid-ink "Contacto" button; its first paragraph carries a rubric drop initial.
 
 Rejected and absent from the build: the earlier aqua poster and terminal look, ReactBits-style extras, cards, shadows, gradients, rounded surfaces, any second colour scheme.
 
 **Key Characteristics:**
 - One light ground, one token set; two roles (story, evidence) told apart by type, density and a hairline.
 - Structure comes from hairline rules, the header band and whitespace between rows, never from boxes.
-- Rubric red marks numerals, the drop initial, the selection and the current language underline.
+- Rubric red marks the drop initial, the selection and the current language underline.
+- One left inset: header mark, title-page name, section names and body all start at the same x.
 - Slate is the annotator: roles, periods, tagline, links, terms and the focus ring.
 - Motion is limited to 150ms colour and chevron transitions and smooth scroll gated by `prefers-reduced-motion`.
 
 ## Colors
 
-A restrained edition palette: paper, ink, one red for numbering, one slate for everything that annotates. One set lives on `:root` and is consumed through semantic utilities only.
+A restrained edition palette: paper, ink, one red for the drop initial, one slate for everything that annotates. One set lives on `:root` and is consumed through semantic utilities only.
 
 ### Primary
-- **Rubric** (#b0261e): section numerals (`text-accent`), the drop initial, the selection background, the current-language underline. Never body text, never buttons.
+- **Rubric** (#b0261e): the drop initial (`text-accent`, its only text use), the selection background, the current-language underline. Never body text, never buttons.
 
 ### Secondary
 - **Margin Slate** (#3b5573): tagline, roles and periods, evidence terms and links (`text-accent-2`), primary-button hover fill, the focus ring.
@@ -191,9 +186,8 @@ A restrained edition palette: paper, ink, one red for numbering, one slate for e
 - **Line** (#1a1a1a, `border-line`): declared; only the EmailReveal default uses it, which the contact pane overrides.
 
 ### Named Rules
-**The Rubric Rule.** Red is for numerals, the drop initial, the selection and the current-language underline, and nothing else.
+**The Rubric Rule.** Red is for the drop initial, the selection and the current-language underline, and nothing else.
 **The One Annotator Rule.** Everything that is a note, role, link or term is slate; nothing else takes that colour.
-**The Earned Numeral Exception.** The numerals are the one large decorative-looking device allowed: they carry the edition voice and the section order (1 to 6, consecutive), hanging in the left margin on desktop. They stay at the section-name size (32px) and never act as a background or ornament.
 
 ## Typography
 
@@ -204,7 +198,7 @@ Garamond is the voice of the story; Hanken is the voice of the evidence, labels 
 
 ### Hierarchy
 - **Title** (500, clamp 2.75rem to 5.25rem = 84px at 1400px+, 0.95, -0.02em, `text-balance`): the name on the title page, one line on desktop.
-- **Section name** (500, 2rem, 1, -0.01em): the header band of rows 2 to 6. **Numeral** (400, 2rem, oldstyle figures, rubric) sits beside it.
+- **Section name** (500, 2rem, 1, -0.01em): the header band of rows 2 to 6.
 - **Entry title** (500, 1.5rem, tight): company and project names, the DAM title. **Minor entry title** (500, 1.25rem, 1.15): "otros títulos".
 - **Contact lead** (500, clamp 1.5 to 1.75rem, 1.15, max 22ch).
 - **Standfirst** (italic, clamp 1.375 to 1.5rem, 1.25, slate): the story tagline. The evidence tagline is the same italic slate at 1.375rem.
@@ -218,7 +212,7 @@ Garamond is the voice of the story; Hanken is the voice of the evidence, labels 
 
 ## Layout
 
-One page of six rows. Each row is a full-width section with a top rule in ink (the first has none) and a hairline-ruled header band. From 64rem (lg) a 4-column grid, `minmax(page-pad,1fr) / 40rem / 40rem / minmax(page-pad,1fr)`, places the story in column 2 and the evidence in column 3; the evidence pane runs to the right edge of the page with no tint, set apart by a continuous 1px left hairline (`border-l border-rule`) that runs unbroken from a row's header rule down to the next row's ink rule. The numeral hangs in the left margin (`right-full`) so text shares one left inset. Below 64rem the panes stack with the page padding as the inset.
+One page of six rows. Each row is a full-width section with a top rule in ink (the first has none) and a hairline-ruled header band. From 64rem (lg) a 4-column grid, `minmax(page-pad,1fr) / 40rem / 40rem / minmax(page-pad,1fr)`, places the story in column 2 and the evidence in column 3; the evidence pane runs to the right edge of the page with no tint, set apart by a continuous 1px left hairline (`border-l border-rule`) that runs unbroken from a row's header rule down to the next row's ink rule. Header mark, title-page name, section names and body share one left inset (80px at 1440). Below 64rem the panes stack with the page padding as the inset.
 
 Rhythm: on mobile space goes between rows (3.5rem, 56px, `mt-14`); from 64rem there is no margin between rows: the bottom whitespace (6.25rem, 100px, `lg:pb-25`) is padding inside the panes so the gutter line stays continuous and no blank strip is left under a column. Inside a row the header band is 1rem to 1.25rem padded and panes 1.75rem (desktop). The title band is exempt and roomier (2.5rem top, 2rem bottom on mobile; 5rem and 3.5rem on desktop, panes 3.5rem). Story measure is 40rem (inner max 40rem, with a right gutter of 3rem and 4rem from xl); evidence is 40rem with a 2.5rem (3.5rem xl) left pad.
 
@@ -238,7 +232,7 @@ Square. Buttons have 0 radius and 1px borders. No pills, no cards, no circles, n
 
 **Header.** Fixed, 4rem, ground colour, bottom hairline. Left: AMB monogram (hidden under 26rem). Section links in Hanken 14px muted (hover ink) from 64rem. Right: on mobile a "Contacto" link, always the ES / EN switch (current one ink with a 2px rubric underline).
 
-**Section header band.** Hairline-ruled bottom; rubric numeral plus the section name at 32px Garamond. On desktop the numeral hangs in the left margin.
+**Section header band.** Hairline-ruled bottom; just the section name at 32px Garamond, no numeral.
 
 **Story pane.** Garamond reading text with entry titles, slate meta lines, hairline-divided lists and `dl` rows with an 8rem uppercase label column.
 
@@ -259,17 +253,18 @@ Square. Buttons have 0 radius and 1px borders. No pills, no cards, no circles, n
 ## Do's and Don'ts
 
 ### Do:
-- **Do** number the six rows consecutively (1 to 6) with the same `id` and `data-section` key.
+- **Do** keep the six rows in order (intro, experience, projects, stack, education, contact), unnumbered, with the same `id` and `data-section` key.
 - **Do** keep one light token set and use only the semantic utilities (`bg-bg`, `text-fg`, `text-muted`, `text-accent`, `text-accent-2`, `border-rule`).
 - **Do** tell story from evidence by type (Garamond versus Hanken), density and the hairline gutter.
-- **Do** give each row a header band with the numeral and the section name at 32px.
+- **Do** give each row a header band with the section name at 32px.
 - **Do** put the space between rows on mobile only (3.5rem); on desktop the spacing is padding inside the panes (6.25rem at the bottom) so the gutter line is continuous, and keep contents inside rows compact.
 - **Do** keep labels at 13px or larger, targets at least 44px (`min-h-11`), the focus ring 3px slate with 3px offset.
 - **Do** keep the evidence readable without JS (the disclosure is a CSS checkbox).
 - **Do** give the title page one solid-ink "Contacto" button (`min-h-12`).
 
 ### Don't:
-- **Don't** use red for anything other than numerals, the drop initial, the selection and the language underline.
+- **Don't** use red for anything other than the drop initial, the selection and the language underline.
+- **Don't** add section numbers or index numerals.
 - **Don't** add a dark ground, a view toggle, `data-mode`/`data-focus`/`data-pane` theming or per-pane tokens.
 - **Don't** add tinted or grey column backgrounds, or leave a blank strip under a column (row spacing is padding inside the panes).
 - **Don't** add cards, shadows, gradients, rounded containers, monospace or a terminal costume.
@@ -278,6 +273,5 @@ Square. Buttons have 0 radius and 1px borders. No pills, no cards, no circles, n
 
 ## Open questions
 - Palette direction was left open by the user; the current values are the build's, not a confirmed brand palette.
-- Whether the numerals at 32px (equal to the section name) are the right weight against the 84px title is not confirmed with the user.
 - Drift carried by the build: labels are uppercase with tracking, not true small caps; `--ease-out` is declared in the theme but unused; `--color-line` is only reached by the EmailReveal default, which the contact pane overrides; the language switch uses 0.08em tracking against 0.12em for labels; the meta, evidence and reading sizes are many close steps (1rem, 1.125rem, 1.25rem) that could be consolidated.
 - Creative North Star name and the anti-reference list are inferred from the surface brief and the build, not confirmed with the user.

@@ -119,10 +119,6 @@
         "displayName": "Section Name",
         "purpose": "Header band of each row, 32px."
       },
-      "numeral": {
-        "displayName": "Numeral",
-        "purpose": "Oldstyle rubric numeral carrying the edition voice and section order."
-      },
       "entry-title": {
         "displayName": "Entry Title",
         "purpose": "Company, project and lead credential names."
@@ -251,9 +247,9 @@
       "name": "Section Header Band",
       "kind": "custom",
       "refersTo": "section-header",
-      "description": "Rubric numeral plus the section name at 32px over a hairline.",
-      "html": "<div class=\"ds-fe\"><div class=\"ds-band\"><span class=\"ds-num\">2</span><h2 class=\"ds-name\">Experiencia</h2></div></div>",
-      "css": ".ds-fe{background:#fbfbf9;color:#1a1a1a;font-family:'Hanken Grotesk Variable','Helvetica Neue',Arial,sans-serif;padding:24px}.ds-fe *{box-sizing:border-box}.ds-band{display:flex;align-items:baseline;gap:16px;padding:20px 0;border-bottom:1px solid #d6d6cf}.ds-num{font-family:'EB Garamond Variable','Iowan Old Style',Georgia,serif;font-size:32px;line-height:1;color:#b0261e;font-variant-numeric:oldstyle-nums}.ds-name{margin:0;font-family:'EB Garamond Variable','Iowan Old Style',Georgia,serif;font-size:32px;line-height:1;font-weight:500;letter-spacing:-.01em}"
+      "description": "The section name alone at 32px over a hairline; no numeral.",
+      "html": "<div class=\"ds-fe\"><div class=\"ds-band\"><h2 class=\"ds-name\">Experiencia</h2></div></div>",
+      "css": ".ds-fe{background:#fbfbf9;color:#1a1a1a;font-family:'Hanken Grotesk Variable','Helvetica Neue',Arial,sans-serif;padding:24px}.ds-fe *{box-sizing:border-box}.ds-band{display:flex;align-items:baseline;gap:16px;padding:20px 0;border-bottom:1px solid #d6d6cf}.ds-name{margin:0;font-family:'EB Garamond Variable','Iowan Old Style',Georgia,serif;font-size:32px;line-height:1;font-weight:500;letter-spacing:-.01em}"
     },
     {
       "name": "Evidence Pane",
@@ -298,36 +294,32 @@
   ],
   "narrative": {
     "northStar": "The Critical Edition",
-    "overview": "One page set as a critical edition of Ana María. Six numbered rows (intro, experience, projects, stack, education, contact) each pair a short story with the evidence that backs it. The story is the reading text; the evidence is the apparatus, the notes that prove the claim. Both live on the same light page and share one token set: the evidence is set apart by type role (Hanken Grotesk instead of Garamond), density, and a hairline gutter, never by a different ground. There is no toggle, no dark mode and no per-view theming.\n\nEvery row opens with a header band: a rubric numeral and the section name in Garamond at 32px, ruled underneath. Below it, from 64rem, the left column carries the story and the right column the evidence with no background of its own. On mobile the columns stack and the evidence folds behind a CSS-only disclosure. The title page spans both columns for the name, role, location and a solid-ink \"Contacto\" button; its first paragraph carries a rubric drop initial.\n\nRejected and absent from the build: the earlier aqua poster and terminal look, ReactBits-style extras, cards, shadows, gradients, rounded surfaces, any second colour scheme.",
+    "overview": "One page set as a critical edition of Ana María. Six unnumbered rows (intro, experience, projects, stack, education, contact) each pair a short story with the evidence that backs it. The story is the reading text; the evidence is the apparatus, the notes that prove the claim. Both live on the same light page and share one token set: the evidence is set apart by type role (Hanken Grotesk instead of Garamond), density, and a hairline gutter, never by a different ground. There is no toggle, no dark mode and no per-view theming.\n\nEvery row opens with a header band: the section name alone in Garamond at 32px, ruled underneath; no numeral or index marks the rows. Below it, from 64rem, the left column carries the story and the right column the evidence with no background of its own. On mobile the columns stack and the evidence folds behind a CSS-only disclosure. The title page spans both columns for the name, role, location and a solid-ink \"Contacto\" button; its first paragraph carries a rubric drop initial.\n\nRejected and absent from the build: the earlier aqua poster and terminal look, ReactBits-style extras, cards, shadows, gradients, rounded surfaces, any second colour scheme.",
     "keyCharacteristics": [
       "One light ground, one token set; two roles (story, evidence) told apart by type, density and a hairline.",
       "Structure comes from hairline rules, the header band and whitespace between rows, never from boxes.",
-      "Rubric red marks numerals, the drop initial, the selection and the current language underline.",
+      "Rubric red marks the drop initial, the selection and the current language underline.",
+      "One left inset: header mark, title-page name, section names and body all start at the same x.",
       "Slate is the annotator: roles, periods, tagline, links, terms and the focus ring.",
       "Motion is limited to 150ms colour and chevron transitions and smooth scroll gated by `prefers-reduced-motion`."
     ],
     "rules": [
       {
         "name": "The Rubric Rule",
-        "body": "Red is for numerals, the drop initial, the selection and the current-language underline, and nothing else.",
+        "body": "Red is for the drop initial, the selection and the current-language underline, and nothing else.",
         "section": "colors"
       },
       {
         "name": "The One Annotator Rule",
         "body": "Everything that is a note, role, link or term is slate; nothing else takes that colour.",
         "section": "colors"
-      },
-      {
-        "name": "The Earned Numeral Exception",
-        "body": "The numerals are the one large decorative-looking device allowed: they carry the edition voice and the section order (1 to 6, consecutive), hanging in the left margin on desktop. They stay at the section-name size (32px) and never act as a background or ornament.",
-        "section": "colors"
       }
     ],
     "dos": [
-      "**Do** number the six rows consecutively (1 to 6) with the same `id` and `data-section` key.",
+      "**Do** keep the six rows in order (intro, experience, projects, stack, education, contact), unnumbered, with the same `id` and `data-section` key.",
       "**Do** keep one light token set and use only the semantic utilities (`bg-bg`, `text-fg`, `text-muted`, `text-accent`, `text-accent-2`, `border-rule`).",
       "**Do** tell story from evidence by type (Garamond versus Hanken), density and the hairline gutter.",
-      "**Do** give each row a header band with the numeral and the section name at 32px.",
+      "**Do** give each row a header band with the section name at 32px.",
       "**Do** put the space between rows on mobile only (3.5rem); on desktop the spacing is padding inside the panes (6.25rem at the bottom) so the gutter line is continuous, and keep contents inside rows compact.",
       "**Do** keep labels at 13px or larger, targets at least 44px (`min-h-11`), the focus ring 3px slate with 3px offset.",
       "**Do** keep the evidence readable without JS (the disclosure is a CSS checkbox).",
@@ -335,7 +327,8 @@
     ],
     "donts": [
       "**Don't** add tinted or grey column backgrounds, or leave a blank strip under a column (row spacing is padding inside the panes).",
-      "**Don't** use red for anything other than numerals, the drop initial, the selection and the language underline.",
+      "**Don't** add section numbers or index numerals.",
+      "**Don't** use red for anything other than the drop initial, the selection and the language underline.",
       "**Don't** add a dark ground, a view toggle, `data-mode`/`data-focus`/`data-pane` theming or per-pane tokens.",
       "**Don't** add cards, shadows, gradients, rounded containers, monospace or a terminal costume.",
       "**Don't** reintroduce the aqua poster look or ReactBits-style extras.",
