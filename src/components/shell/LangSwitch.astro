@@ -10,11 +10,11 @@ interface Props {
 const { current, label } = Astro.props;
 ---
 
-<nav class="flex gap-1 font-ui text-sm font-bold" aria-label={label}>
+<nav class="flex gap-1 font-ui text-sm font-semibold tracking-[0.08em]" aria-label={label}>
   {
     locales.map((locale) => (
       <a
-        class="grid min-h-10 min-w-10 place-items-center rounded-ui text-muted no-underline hover:text-fg aria-[current=page]:text-fg aria-[current=page]:underline aria-[current=page]:decoration-2"
+        class="grid min-h-11 min-w-9 place-items-center sm:min-w-10 text-muted no-underline hover:text-fg aria-[current=page]:text-fg aria-[current=page]:underline aria-[current=page]:decoration-accent aria-[current=page]:decoration-2"
         href={homeUrl(locale)}
         hreflang={locale}
         lang={locale}

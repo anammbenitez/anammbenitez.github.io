@@ -13,14 +13,14 @@ const { ui } = copy;
 ---
 
 <header
-  class="fixed inset-x-0 top-0 z-50 flex h-(--header-h) items-center justify-between gap-4 bg-bg/90 px-(--page-pad) backdrop-blur-[10px]"
+  class="fixed inset-x-0 top-0 z-50 flex h-(--header-h) items-center justify-between gap-4 border-b border-rule bg-bg px-(--page-pad)"
 >
   <a
-    class="font-ui text-base font-extrabold tracking-[0.08em] no-underline"
+    class="inline-flex min-h-11 items-center font-text text-xl font-medium tracking-[0.14em] no-underline max-[26rem]:hidden"
     href="#top"
     aria-label={`AMB · ${copy.name}`}>AMB</a
   >
-  <div class="flex items-center gap-3">
+  <div class="flex items-center gap-2 sm:gap-4">
     <ModeToggle client:load labels={{ group: ui.modeGroup, frontend: ui.frontend, backend: ui.backend }} />
     <LangSwitch current={locale} label={ui.langGroup} />
   </div>

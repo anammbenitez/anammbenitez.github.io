@@ -9,11 +9,11 @@ interface Props {
 }
 
 const BUTTON =
-  'min-h-11 cursor-pointer rounded-ui border-2 border-fg bg-transparent px-6 font-ui text-base font-bold text-fg hover:bg-fg hover:text-bg';
+  'min-h-11 cursor-pointer border border-line bg-transparent px-5 font-ui text-base font-semibold text-fg hover:bg-fg hover:text-bg';
 const DEFAULT_CLASSES = {
   reveal: BUTTON,
   revealed: 'inline-flex flex-wrap items-center gap-3',
-  address: 'font-ui text-lg font-bold [overflow-wrap:anywhere]',
+  address: 'font-ui text-lg font-semibold [overflow-wrap:anywhere]',
   copy: BUTTON,
 };
 
