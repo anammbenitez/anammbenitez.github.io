@@ -15,6 +15,7 @@ export const en: Copy = {
     revealEmail: 'Show email',
     copyEmail: 'Copy',
     emailCopied: 'Copied',
+    detail: 'View technical detail',
     emailLabel: 'Email',
   },
   name: 'Ana María Marrero Benítez',

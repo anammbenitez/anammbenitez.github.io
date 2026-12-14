@@ -46,6 +46,7 @@ export interface Copy {
     revealEmail: string;
     copyEmail: string;
     emailCopied: string;
+    detail: string;
     emailLabel: string;
   };
   name: string;

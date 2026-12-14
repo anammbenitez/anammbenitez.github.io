@@ -1,0 +1,52 @@
+---
+import type { Copy } from '@/content';
+import Pair from './Pair.astro';
+import StoryTitle from '@/components/story/Title.astro';
+import StoryIntro from '@/components/story/Intro.astro';
+import StoryExperience from '@/components/story/Experience.astro';
+import StoryProjects from '@/components/story/Projects.astro';
+import StoryStack from '@/components/story/Stack.astro';
+import StoryEducation from '@/components/story/Education.astro';
+import StoryContact from '@/components/story/Contact.astro';
+import EvidenceIntro from '@/components/evidence/Intro.astro';
+import EvidenceExperience from '@/components/evidence/Experience.astro';
+import EvidenceProjects from '@/components/evidence/Projects.astro';
+import EvidenceStack from '@/components/evidence/Stack.astro';
+import EvidenceEducation from '@/components/evidence/Education.astro';
+import EvidenceContact from '@/components/evidence/Contact.astro';
+
+interface Props {
+  copy: Copy;
+}
+
+const { copy } = Astro.props;
+const { sections } = copy;
+---
+
+<main class="pt-(--header-h)">
+  <Pair copy={copy} section="intro" num={1}>
+    <StoryTitle slot="head" copy={copy} />
+    <StoryIntro slot="story" copy={copy} />
+    <EvidenceIntro slot="evidence" copy={copy} />
+  </Pair>
+  <Pair copy={copy} section="experience" num={2} label={sections.experience}>
+    <StoryExperience slot="story" copy={copy} />
+    <EvidenceExperience slot="evidence" copy={copy} />
+  </Pair>
+  <Pair copy={copy} section="projects" num={3} label={sections.projects}>
+    <StoryProjects slot="story" copy={copy} />
+    <EvidenceProjects slot="evidence" copy={copy} />
+  </Pair>
+  <Pair copy={copy} section="stack" num={4} label={sections.skills}>
+    <StoryStack slot="story" copy={copy} />
+    <EvidenceStack slot="evidence" copy={copy} />
+  </Pair>
+  <Pair copy={copy} section="education" num={5} label={sections.education}>
+    <StoryEducation slot="story" copy={copy} />
+    <EvidenceEducation slot="evidence" copy={copy} />
+  </Pair>
+  <Pair copy={copy} section="contact" num={6} label={sections.contact}>
+    <StoryContact slot="story" copy={copy} />
+    <EvidenceContact slot="evidence" copy={copy} />
+  </Pair>
+</main>

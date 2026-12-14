@@ -2,14 +2,11 @@
 @import '@fontsource-variable/eb-garamond/wght-italic.css';
 @import '@fontsource-variable/hanken-grotesk';
 @import 'tailwindcss';
-@import './frontend.css';
-@import './backend.css';
 
 /*
- * One critical edition, two layers.
- * Frontend = the reading text (white page, ink, rubric red, slate marginalia).
- * Backend  = the apparatus beneath it (the same edition on an ink ground).
- * Components use only the semantic utilities below; colours switch by `data-mode`.
+ * One critical edition on one light page: ink, rubric red, slate marginalia.
+ * Story and evidence share these tokens; the evidence is set apart by type, density and a raised tint.
+ * Components use only the semantic utilities below.
  */
 @theme inline {
   --color-*: initial;
@@ -26,8 +23,7 @@
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-:root,
-[data-mode='frontend'] {
+:root {
   --bg: #fbfbf9;
   --bg-raised: #f1f1ec;
   --fg: #1a1a1a;
@@ -37,18 +33,6 @@
   --line: #1a1a1a;
   --rule: #d6d6cf;
   color-scheme: light;
-}
-
-[data-mode='backend'] {
-  --bg: #14171c;
-  --bg-raised: #1b1f26;
-  --fg: #e7e5de;
-  --fg-muted: #a3a8b0;
-  --accent: #e0594f;
-  --accent-2: #8fb0d4;
-  --line: #3a4150;
-  --rule: #2a3039;
-  color-scheme: dark;
 }
 
 :root {
@@ -84,10 +68,4 @@
   :focus-visible {
     @apply outline-[3px] outline-offset-[3px] outline-accent-2;
   }
-}
-
-/* Mode switch: a quick crossfade (see lib/mode.ts). */
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation-duration: 0.25s;
 }

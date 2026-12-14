@@ -1,7 +1,6 @@
 ---
 import '@/styles/global.css';
 import type { Locale } from '@/content';
-import { DEFAULT_MODE, MODE_QUERY_PARAM, MODE_STORAGE_KEY, MODES } from '@/lib/mode';
 
 interface Props {
   locale: Locale;
@@ -13,7 +12,7 @@ const { locale, title, description } = Astro.props;
 ---
 
 <!doctype html>
-<html lang={locale} data-mode={DEFAULT_MODE}>
+<html lang={locale}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -25,23 +24,6 @@ const { locale, title, description } = Astro.props;
     <meta property="og:locale" content={locale === 'es' ? 'es_ES' : 'en_GB'} />
     <meta name="theme-color" content="#fbfbf9" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <!--
-      Runs before first paint so a returning visitor (or a shared ?mode=backend link)
-      never sees the wrong world flash. Mirrors lib/mode.ts: query param > storage > default.
-    -->
-    <script
-      is:inline
-      define:vars={{ MODES, MODE_STORAGE_KEY, MODE_QUERY_PARAM }}
-    >
-      try {
-        var fromQuery = new URLSearchParams(location.search).get(MODE_QUERY_PARAM);
-        var stored = localStorage.getItem(MODE_STORAGE_KEY);
-        var mode = [fromQuery, stored].find(function (m) {
-          return MODES.indexOf(m) !== -1;
-        });
-        if (mode) document.documentElement.dataset.mode = mode;
-      } catch (e) {}
-    </script>
     {
       import.meta.env.DEV && (
         <script>import 'react-devtools-cdt-mcp/register';</script>

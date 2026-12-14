@@ -1,0 +1,15 @@
+---
+import type { Copy } from '@/content';
+
+interface Props {
+  copy: Copy;
+}
+
+const { copy } = Astro.props;
+---
+
+<footer class="border-t border-fg px-(--page-pad) py-8 lg:px-[max(var(--page-pad),calc((100%-80rem)/2))] lg:py-10">
+  <p class="font-ui text-[0.8125rem] leading-[1.5] font-semibold tracking-[0.12em] text-muted uppercase">
+    {copy.name} · {copy.location}
+  </p>
+</footer>

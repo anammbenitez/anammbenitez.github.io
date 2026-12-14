@@ -2,8 +2,8 @@
 import Base from '@/layouts/Base.astro';
 import { getCopy, type Locale } from '@/content';
 import SiteHeader from '@/components/shell/SiteHeader.astro';
-import FrontendView from '@/components/frontend/FrontendView.astro';
-import BackendView from '@/components/backend/BackendView.astro';
+import SiteFooter from '@/components/shell/SiteFooter.astro';
+import Edition from '@/components/edition/Edition.astro';
 
 interface Props {
   locale: Locale;
@@ -15,14 +15,14 @@ const copy = getCopy(locale);
 
 <Base locale={locale} title={copy.meta.title} description={copy.meta.description}>
   <a
-    class="fixed left-3 top-3 z-[100] -translate-y-[200%] bg-fg px-4 py-2 text-bg focus:translate-y-0"
+    class="fixed left-3 top-3 z-[100] -translate-y-[200%] bg-fg px-4 py-3 text-bg focus:translate-y-0"
     href="#main"
   >{copy.ui.skipToContent}</a>
   <SiteHeader copy={copy} locale={locale} />
   <div id="top">
     <div id="main" tabindex="-1">
-      <FrontendView copy={copy} locale={locale} />
-      <BackendView copy={copy} locale={locale} />
+      <Edition copy={copy} />
     </div>
   </div>
+  <SiteFooter copy={copy} />
 </Base>

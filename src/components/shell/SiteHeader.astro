@@ -1,7 +1,6 @@
 ---
 import type { Copy, Locale } from '@/content';
 import LangSwitch from './LangSwitch.astro';
-import ModeToggle from './ModeToggle';
 
 interface Props {
   copy: Copy;
@@ -9,19 +8,35 @@ interface Props {
 }
 
 const { copy, locale } = Astro.props;
-const { ui } = copy;
+const { ui, sections } = copy;
+const links = [
+  { href: '#experience', label: sections.experience },
+  { href: '#projects', label: sections.projects },
+  { href: '#stack', label: sections.skills },
+  { href: '#education', label: sections.education },
+  { href: '#contact', label: sections.contact },
+];
 ---
 
 <header
-  class="fixed inset-x-0 top-0 z-50 flex h-(--header-h) items-center justify-between gap-4 border-b border-rule bg-bg px-(--page-pad)"
+  class="fixed inset-x-0 top-0 z-50 flex h-(--header-h) items-center justify-between gap-4 border-b border-rule bg-bg px-(--page-pad) lg:px-[max(var(--page-pad),calc((100%-80rem)/2))]"
 >
   <a
     class="inline-flex min-h-11 items-center font-text text-xl font-medium tracking-[0.14em] no-underline max-[26rem]:hidden"
     href="#top"
     aria-label={`AMB · ${copy.name}`}>AMB</a
   >
-  <div class="flex items-center gap-2 sm:gap-4">
-    <ModeToggle client:load labels={{ group: ui.modeGroup, frontend: ui.frontend, backend: ui.backend }} />
+  <nav class="flex gap-1 font-ui text-sm font-semibold max-lg:hidden xl:gap-3">
+    {
+      links.map((link) => (
+        <a class="inline-flex min-h-11 items-center px-2 text-muted no-underline hover:text-fg" href={link.href}>
+          {link.label}
+        </a>
+      ))
+    }
+  </nav>
+  <div class="ml-auto flex items-center gap-2 sm:gap-4">
+    <a class="inline-flex min-h-11 items-center px-2 font-ui text-sm font-semibold text-muted no-underline hover:text-fg lg:hidden" href="#contact">{sections.contact}</a>
     <LangSwitch current={locale} label={ui.langGroup} />
   </div>
 </header>
