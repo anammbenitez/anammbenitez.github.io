@@ -16,6 +16,7 @@ const { current, label } = Astro.props;
       <a
         class="grid min-h-11 min-w-9 place-items-center sm:min-w-10 text-muted no-underline hover:text-fg aria-[current=page]:text-fg aria-[current=page]:underline aria-[current=page]:decoration-accent aria-[current=page]:decoration-2"
         href={homeUrl(locale)}
+        data-lang-link
         hreflang={locale}
         lang={locale}
         aria-current={locale === current ? 'page' : undefined}
@@ -25,3 +26,8 @@ const { current, label } = Astro.props;
     ))
   }
 </nav>
+
+<script>
+  import { initLangSwap } from '@/lib/lang-swap';
+  initLangSwap();
+</script>
