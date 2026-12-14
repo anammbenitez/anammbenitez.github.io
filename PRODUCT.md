@@ -23,12 +23,13 @@ Static Astro 7 + React site, bilingual (`/` ES, `/en/` EN), view shareable via `
 - Email is never plain in HTML: stored reversed and base64, revealed on click. No phone.
 - Content must be readable without JS and under prefers-reduced-motion.
 - No invented claims, dates, numbers, testimonials or projects. BandleBox is the star project; Bitbox internship is the experience entry. RecetariumApp omitted on purpose.
-- Stack installed: Astro, React, GSAP, motion, ReactBits components (SplitText, ScrollVelocity, CircularText). No new dependencies without need.
+- Stack installed: Astro 7, React, Tailwind CSS 4 (@tailwindcss/vite), GSAP, motion, ReactBits components (SplitText, ScrollVelocity, CircularText). All styling is Tailwind utilities; the only non-utility CSS is `src/styles/global.css` (theme, tokens, base) and `@theme` keyframes in `frontend.css` / `backend.css`.
 
 ## Brand Commitments
 - Concept (user-confirmed, binding for the redesign): one island, two worlds. Frontend = the island by daylight, backend = the same island underground (a lava tube / CLI). The worlds must read as siblings.
 - Name: Ana María Marrero Benítez. Canarias identity.
-- Colours, fonts and layout of the incumbent are NOT confirmed as binding; they are open to replacement as long as the concept holds.
+- Palette (user-provided, binding): lavender-blush, bubblegum-pink, coffee-bean, graphite, pearl-aqua, shades 50-950 (see `src/styles/global.css`). Roles: aqua = Atlantic, pink = lava sun, graphite = basalt, lavender-blush = sand, coffee-bean = volcanic earth.
+- Fonts and layout are not binding as long as the concept holds.
 
 ## Evidence on Hand
 Real content in `src/content/*.ts`; links to GitHub (anammbenitez), LinkedIn, BandleBox repo. No screenshots of BandleBox, no testimonials, no photo of her in the repo. Do not fabricate any.

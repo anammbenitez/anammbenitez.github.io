@@ -1,3 +1,5 @@
+> Superseded in part: the island palette named below was replaced by the user's palette (see odd/tasks/tailwind-palette.md); styling is Tailwind-only.
+
 # Portfolio design direction (contract for T3 and T4)
 
 One island, two worlds. Raw palette (see `src/styles/tokens.css`): sol (sun yellow), lava, bougainvillea, atlantic, basalt, sand.

@@ -30,7 +30,7 @@ src/
     frontend/     editorial view
     backend/      CLI view
     reactbits/    React Bits components (installed via the shadcn registry)
-  styles/         tokens.css (both worlds), global.css
+  styles/         global.css (Tailwind entry: palette, semantic tokens, base), frontend.css + backend.css (@theme keyframes only)
 odd/              feature spec, tasks and design contract
 ```
 
