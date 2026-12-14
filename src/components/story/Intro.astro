@@ -1,0 +1,19 @@
+---
+import type { Copy } from '@/content';
+
+interface Props {
+  copy: Copy;
+}
+
+const { copy } = Astro.props;
+const lens = copy.lens.frontend;
+---
+
+<p class="mb-4 font-text text-[clamp(1.375rem,2vw,1.5rem)] leading-[1.25] text-accent-2 italic">
+  {lens.tagline}
+</p>
+<p
+  class="font-text text-[clamp(1.125rem,1.5vw,1.25rem)] leading-[1.7] max-w-[54ch] first-letter:float-left first-letter:mr-1.5 first-letter:font-text first-letter:text-[3.6em] first-letter:leading-[0.94] first-letter:text-accent"
+>
+  {lens.intro}
+</p>

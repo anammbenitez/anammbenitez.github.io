@@ -1,0 +1,26 @@
+---
+import type { Copy } from '@/content';
+import { bandleboxStack } from '@/content/facts';
+
+interface Props {
+  copy: Copy;
+}
+
+const { copy } = Astro.props;
+const project = copy.projects.find((p) => p.id === 'bandlebox')!;
+---
+
+<h3 class="font-text text-2xl leading-tight font-medium">{project.name}</h3>
+<p class="mt-2 font-ui text-[0.9375rem] leading-[1.5] text-accent-2">
+  {project.kind}
+  <span class="block">{project.status}</span>
+</p>
+<p class="mt-4 font-text text-[clamp(1.125rem,1.5vw,1.25rem)] leading-[1.5]">{project.summary.frontend}</p>
+<ul role="list" class="mt-4 divide-y divide-rule border-y border-rule">
+  {
+    project.highlights.frontend.map((item) => (
+      <li class="py-2 font-text text-[clamp(1.125rem,1.5vw,1.25rem)] leading-[1.4]">{item}</li>
+    ))
+  }
+</ul>
+<p class="mt-4 font-ui text-[0.9375rem] leading-[1.5] text-accent-2">{bandleboxStack.frontend.join(' · ')}</p>
