@@ -1,24 +1,20 @@
 ---
-import Prompt from './Prompt.astro';
-
 interface Props {
-  id: string;
-  /** Heading text from copy.sections, rendered as a shell comment. */
+  /** Shared reference number of the paragraph this section comments (same scheme as the frontend). */
+  n: number;
+  section: 'intro' | 'projects' | 'experience' | 'stack' | 'education' | 'contact';
   title: string;
-  command: string;
+  class?: string;
 }
 
-const { id, title, command } = Astro.props;
+const { n, section, title, class: className = '' } = Astro.props;
+const id = `be-${section}`;
 ---
 
-<section
-  id={id}
-  aria-labelledby={`${id}-title`}
-  class="grid grid-cols-[minmax(0,1fr)] gap-y-6 border-t border-line py-12 min-[60rem]:grid-cols-[minmax(0,30ch)_minmax(0,1fr)] min-[60rem]:gap-x-[6ch] min-[60rem]:py-18"
->
-  <header class="min-[60rem]:sticky min-[60rem]:top-[calc(var(--header-h)+1.5rem)] min-[60rem]:self-start">
-    <h2 id={`${id}-title`} class="text-[1em] font-normal text-muted"><span aria-hidden="true"># </span>{title}</h2>
-    <Prompt command={command} />
-  </header>
-  <div class="min-w-0"><slot /></div>
+<section id={id} data-section={section} aria-labelledby={`${id}-title`} class={`min-w-0 border-t border-rule pt-4 ${className}`}>
+  <h2 id={`${id}-title`} class="flex items-baseline gap-3 text-[0.8125rem] tracking-wide text-muted uppercase">
+    <span class="text-xl leading-none font-bold text-accent tabular-nums [font-variant-caps:normal]">{n}</span>
+    <span>{title}</span>
+  </h2>
+  <div class="mt-4"><slot /></div>
 </section>

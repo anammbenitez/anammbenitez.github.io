@@ -1,64 +1,50 @@
 ---
 import type { Copy } from '@/content';
 import Section from './Section.astro';
-import { toDirName } from './format';
 
 interface Props {
   copy: Copy;
 }
 
 const { copy } = Astro.props;
-const { sections } = copy;
-
-const byId = (ids: string[]) =>
-  ids.map((id) => copy.education.find((c) => c.id === id)).filter((c) => c !== undefined);
-
-const trees = [
-  { dir: toDirName(sections.education), credentials: byId(['dam', 'bachillerato']), languages: false },
-  { dir: toDirName(sections.other), credentials: byId(['anatomia', 'filosofia']), languages: true },
-];
-const dirClass = 'font-bold text-accent-3';
-const node = (last: boolean) =>
-  [
-    "relative pb-3 pl-[5ch] before:absolute before:top-0 before:left-[1ch] before:border-l before:border-line before:content-[''] after:absolute after:top-[0.8em] after:left-[1ch] after:w-[3ch] after:border-t after:border-line after:content-['']",
-    last ? 'before:h-[0.8em]' : 'before:bottom-0',
-  ].join(' ');
-const command = `tree ${trees.map((t) => `${t.dir}/`).join(' ')}`;
+const groups = [
+  { label: copy.sections.education, ids: ['dam', 'bachillerato'] },
+  { label: copy.sections.other, ids: ['anatomia', 'filosofia'] },
+].map((g) => ({
+  label: g.label,
+  credentials: g.ids.map((id) => copy.education.find((c) => c.id === id)).filter((c) => c !== undefined),
+}));
 ---
 
-<Section id="education" title={`${sections.education} · ${sections.other}`} command={command}>
-  <div class="grid max-w-[110ch] gap-8 min-[64rem]:grid-cols-2 min-[64rem]:gap-x-[4ch]">
+<Section n={5} section="education" title={copy.sections.education}>
+  <div class="grid gap-6">
     {
-      trees.map((tree) => (
+      groups.map((g) => (
         <div>
-          <p class={`mb-2 border-b border-line pb-2 ${dirClass}`}>{tree.dir}/</p>
-          <ul>
-            {tree.credentials.map((c, i) => (
-              <li class={node(i === tree.credentials.length - 1 && !tree.languages)}>
-                <p class="max-w-[52ch] font-bold text-balance">{c.title}</p>
-                <p class="flex flex-wrap gap-x-[2ch] text-muted">
-                  <span class="text-accent">{c.institution}</span>
-                  <span>{c.period}</span>
-                  {c.note && <span class="text-accent-2">{c.note}</span>}
-                </p>
+          <h3 class="font-bold text-accent-2">{g.label}</h3>
+          <ul class="mt-1 divide-y divide-rule border-y border-rule">
+            {g.credentials.map((c) => (
+              <li class="py-2">
+                <p class="font-bold">{c.title}</p>
+                <p class="text-muted tabular-nums">{c.institution} · {c.period}{c.note ? ` · ${c.note}` : ''}</p>
               </li>
             ))}
-            {tree.languages && (
-              <li class={node(true)}>
-                <p class={dirClass}>{toDirName(sections.languages)}/</p>
-                <ul class="mt-1 grid">
-                  {copy.languages.map((l) => (
-                    <li class="grid grid-cols-[12ch_auto] gap-x-[2ch]">
-                      <span class="text-fg">{l.label}</span>
-                      <span class="text-accent">{l.level}</span>
-                    </li>
-                  ))}
-                </ul>
-              </li>
-            )}
           </ul>
         </div>
       ))
     }
+    <div>
+      <h3 class="font-bold text-accent-2">{copy.sections.languages}</h3>
+      <ul class="mt-1 divide-y divide-rule border-y border-rule">
+        {
+          copy.languages.map((l) => (
+            <li class="flex flex-wrap justify-between gap-x-4 py-2">
+              <span>{l.label}</span>
+              <span class="tabular-nums">{l.level}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
   </div>
 </Section>
