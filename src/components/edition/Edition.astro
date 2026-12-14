@@ -24,28 +24,28 @@ const { sections } = copy;
 ---
 
 <main class="pt-(--header-h)">
-  <Pair copy={copy} section="intro" num={1}>
+  <Pair copy={copy} section="intro">
     <StoryTitle slot="head" copy={copy} />
     <StoryIntro slot="story" copy={copy} />
     <EvidenceIntro slot="evidence" copy={copy} />
   </Pair>
-  <Pair copy={copy} section="experience" num={2} label={sections.experience}>
+  <Pair copy={copy} section="experience" label={sections.experience}>
     <StoryExperience slot="story" copy={copy} />
     <EvidenceExperience slot="evidence" copy={copy} />
   </Pair>
-  <Pair copy={copy} section="projects" num={3} label={sections.projects}>
+  <Pair copy={copy} section="projects" label={sections.projects}>
     <StoryProjects slot="story" copy={copy} />
     <EvidenceProjects slot="evidence" copy={copy} />
   </Pair>
-  <Pair copy={copy} section="stack" num={4} label={sections.skills}>
+  <Pair copy={copy} section="stack" label={sections.skills}>
     <StoryStack slot="story" copy={copy} />
     <EvidenceStack slot="evidence" copy={copy} />
   </Pair>
-  <Pair copy={copy} section="education" num={5} label={sections.education}>
+  <Pair copy={copy} section="education" label={sections.education}>
     <StoryEducation slot="story" copy={copy} />
     <EvidenceEducation slot="evidence" copy={copy} />
   </Pair>
-  <Pair copy={copy} section="contact" num={6} label={sections.contact}>
+  <Pair copy={copy} section="contact" label={sections.contact}>
     <StoryContact slot="story" copy={copy} />
     <EvidenceContact slot="evidence" copy={copy} />
   </Pair>

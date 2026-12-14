@@ -5,13 +5,11 @@ interface Props {
   copy: Copy;
   /** Row key: also the element id and `data-section`. */
   section: 'intro' | 'experience' | 'projects' | 'stack' | 'education' | 'contact';
-  /** Section number, 1-6 consecutive. */
-  num: number;
   /** Section name in the header band; omitted for the intro (its `head` slot holds the title). */
   label?: string;
 }
 
-const { copy, section, num, label } = Astro.props;
+const { copy, section, label } = Astro.props;
 const headingId = `${section}-h`;
 const toggleId = `${section}-detail`;
 const hero = !label;
@@ -26,8 +24,7 @@ const hero = !label;
 >
   <div class="lg:grid lg:grid-cols-[minmax(var(--page-pad),1fr)_minmax(0,40rem)_minmax(0,40rem)_minmax(var(--page-pad),1fr)]">
     <div class:list={["border-b border-rule px-(--page-pad) lg:col-[1/5] lg:grid lg:grid-cols-subgrid lg:px-0", hero ? "pt-10 pb-8 lg:pt-20 lg:pb-14" : "py-4 lg:py-5"]}>
-      <div class:list={["flex gap-4 lg:relative lg:col-[2/4]", hero ? "items-start" : "items-baseline"]}>
-        <span class:list={["font-text text-[2rem] leading-none text-accent [font-variant-numeric:oldstyle-nums] lg:absolute lg:top-0 lg:right-full lg:mr-4", hero && "mt-[0.35em] sm:mt-[0.3em]"]}>{num}</span>
+      <div class:list={["flex lg:col-[2/4]", hero ? "items-start" : "items-baseline"]}>
         {
           label ? (
             <h2 id={headingId} class="font-text text-[2rem] leading-none font-medium tracking-[-0.01em] text-fg">
