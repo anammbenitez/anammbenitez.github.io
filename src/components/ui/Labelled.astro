@@ -1,0 +1,20 @@
+---
+/**
+ * Labelled: inline slate label followed by its value, wrapping on narrow panes.
+ * Props: `label`; `class` for spacing.
+ * Slot: the value.
+ */
+import { labelText } from './classes';
+
+interface Props {
+  label: string;
+  class?: string;
+}
+
+const { label, class: className } = Astro.props;
+---
+
+<p class:list={['flex flex-wrap items-baseline gap-x-4 gap-y-1 font-ui text-base', className]}>
+  <span class={labelText}>{label}</span>
+  <span><slot /></span>
+</p>

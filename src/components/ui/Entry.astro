@@ -1,0 +1,48 @@
+---
+/**
+ * Entry: a titled record with meta lines and an optional body.
+ * Props: `title`; `tone`: `story` (heading + slate meta, default) or `evidence` (Garamond title + muted meta);
+ * `minor` (story only: `h4` instead of `h3`); `lines`: meta lines, the first inline, the rest on their own line, each a list joined by " · " (see `InlineList` for `{ num }` items);
+ * `note`: italic aside after the lines.
+ * Slot: body content after the meta.
+ */
+import Heading from './Heading.astro';
+import Meta from './Meta.astro';
+import MetaLine from './MetaLine.astro';
+import InlineList from './InlineList.astro';
+import type { InlineItem } from './classes';
+import Paragraph from './Paragraph.astro';
+
+interface Props {
+  title: string;
+  tone?: 'story' | 'evidence';
+  minor?: boolean;
+  lines?: InlineItem[][];
+  note?: string;
+}
+
+const { title, tone = 'story', minor, lines = [], note } = Astro.props;
+const [first = [], ...rest] = lines;
+---
+
+{
+  tone === 'evidence' ? (
+    <Paragraph variant="title">{title}</Paragraph>
+  ) : (
+    <Heading level={minor ? 4 : 3} variant={minor ? 'minor' : 'entry'}>{title}</Heading>
+  )
+}
+{
+  lines.length > 0 && (
+    <Meta tone={tone} class={tone === 'story' ? (minor ? 'mt-1' : 'mt-2') : undefined}>
+      <InlineList items={first} />
+      {rest.map((line) => (
+        <MetaLine>
+          <InlineList items={line} />
+        </MetaLine>
+      ))}
+      {note && <MetaLine note>{note}</MetaLine>}
+    </Meta>
+  )
+}
+<slot />

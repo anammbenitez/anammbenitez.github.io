@@ -1,0 +1,29 @@
+---
+/**
+ * InlineList: items joined into one run of text.
+ * Props: `items` (empty entries are dropped; `{ num: string }` renders that item with tabular numerals);
+ * `separator`: `dot` (" · ", default) or `comma` (", ").
+ */
+import type { InlineItem } from './classes';
+
+interface Props {
+  items: InlineItem[];
+  separator?: 'dot' | 'comma';
+}
+
+const { items, separator = 'dot' } = Astro.props;
+const glue = separator === 'dot' ? ' · ' : ', ';
+// Adjacent text (items and separators) is merged into one text node so line shaping matches a hand-written string.
+const nodes: (string | { num: string })[] = [];
+items
+  .filter((item) => item !== undefined && item !== '')
+  .forEach((item, i) => {
+    const text = i > 0 ? glue : '';
+    const last = nodes.at(-1);
+    if (text) typeof last === 'string' ? (nodes[nodes.length - 1] = last + text) : nodes.push(text);
+    if (typeof item === 'string' && typeof nodes.at(-1) === 'string') nodes[nodes.length - 1] += item;
+    else nodes.push(item!);
+  });
+---
+
+{nodes.map((node) => (typeof node === 'string' ? node : <span class="tabular-nums">{node.num}</span>))}

@@ -1,0 +1,17 @@
+---
+/**
+ * RuleRow: `RuleList` item with a label on the left and a tabular value on the right.
+ * Props: `label`, `value`.
+ */
+interface Props {
+  label: string;
+  value: string;
+}
+
+const { label, value } = Astro.props;
+---
+
+<li class="flex flex-wrap justify-between gap-x-4 py-3 text-lg">
+  <span>{label}</span>
+  <span class="tabular-nums">{value}</span>
+</li>

@@ -1,0 +1,21 @@
+---
+/**
+ * RuleList: hairline-ruled list. Pair with `RuleItem` or `RuleRow`.
+ * Props: `tone`: `story` (Garamond reading type) or `evidence` (UI type); `class` for spacing; other `ul` attributes pass through.
+ * Slot: the items.
+ */
+import type { HTMLAttributes } from 'astro/types';
+import { readingTight } from './classes';
+
+interface Props extends HTMLAttributes<'ul'> {
+  tone: 'story' | 'evidence';
+}
+
+const { tone, class: className, ...rest } = Astro.props;
+const styles = {
+  story: readingTight,
+  evidence: 'font-ui text-base leading-relaxed',
+};
+---
+
+<ul class:list={['divide-y divide-rule border-y border-rule', styles[tone], className]} {...rest}><slot /></ul>

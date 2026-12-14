@@ -1,5 +1,9 @@
 ---
 import type { Copy } from '@/content';
+import Heading from '@/components/ui/Heading.astro';
+import Paragraph from '@/components/ui/Paragraph.astro';
+import Meta from '@/components/ui/Meta.astro';
+import Button from '@/components/ui/Button.astro';
 
 interface Props {
   copy: Copy;
@@ -8,14 +12,7 @@ interface Props {
 const { copy } = Astro.props;
 ---
 
-<h1
-  class="font-text text-[clamp(2.75rem,6vw,5.25rem)] leading-[0.95] font-medium tracking-[-0.02em] text-balance text-fg [overflow-wrap:anywhere]"
->
-  {copy.name}
-</h1>
-<p class="mt-6 font-ui text-base leading-[1.5] font-medium text-muted lg:mt-8">{copy.role}</p>
-<p class="mt-2 font-ui text-[0.9375rem] leading-[1.5] text-accent-2">{copy.location}</p>
-<a
-  class="mt-8 inline-flex min-h-12 items-center border border-fg bg-fg px-6 font-ui text-base font-semibold text-bg no-underline transition-colors duration-150 hover:border-accent-2 hover:bg-accent-2 focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-accent-2"
-  href="#contact">{copy.sections.contact}</a
->
+<Heading level={1} variant="display">{copy.name}</Heading>
+<Paragraph variant="role" class="mt-6 lg:mt-8">{copy.role}</Paragraph>
+<Meta class="mt-2">{copy.location}</Meta>
+<Button class="mt-8" href="#contact">{copy.sections.contact}</Button>

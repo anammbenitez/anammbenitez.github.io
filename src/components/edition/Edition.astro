@@ -20,33 +20,34 @@ interface Props {
 }
 
 const { copy } = Astro.props;
-const { sections } = copy;
+
+/** Ordered rows of the edition. `label` is the key of the section name in `copy.sections`; the intro has none and uses `head` instead. */
+type Row = {
+  key: string;
+  label?: keyof Copy['sections'];
+  head?: typeof StoryTitle;
+  story: typeof StoryIntro;
+  evidence: typeof EvidenceIntro;
+};
+
+const rows: Row[] = [
+  { key: 'intro', head: StoryTitle, story: StoryIntro, evidence: EvidenceIntro },
+  { key: 'experience', label: 'experience', story: StoryExperience, evidence: EvidenceExperience },
+  { key: 'projects', label: 'projects', story: StoryProjects, evidence: EvidenceProjects },
+  { key: 'stack', label: 'skills', story: StoryStack, evidence: EvidenceStack },
+  { key: 'education', label: 'education', story: StoryEducation, evidence: EvidenceEducation },
+  { key: 'contact', label: 'contact', story: StoryContact, evidence: EvidenceContact },
+];
 ---
 
 <main class="pt-(--header-h)">
-  <Pair copy={copy} section="intro">
-    <StoryTitle slot="head" copy={copy} />
-    <StoryIntro slot="story" copy={copy} />
-    <EvidenceIntro slot="evidence" copy={copy} />
-  </Pair>
-  <Pair copy={copy} section="experience" label={sections.experience}>
-    <StoryExperience slot="story" copy={copy} />
-    <EvidenceExperience slot="evidence" copy={copy} />
-  </Pair>
-  <Pair copy={copy} section="projects" label={sections.projects}>
-    <StoryProjects slot="story" copy={copy} />
-    <EvidenceProjects slot="evidence" copy={copy} />
-  </Pair>
-  <Pair copy={copy} section="stack" label={sections.skills}>
-    <StoryStack slot="story" copy={copy} />
-    <EvidenceStack slot="evidence" copy={copy} />
-  </Pair>
-  <Pair copy={copy} section="education" label={sections.education}>
-    <StoryEducation slot="story" copy={copy} />
-    <EvidenceEducation slot="evidence" copy={copy} />
-  </Pair>
-  <Pair copy={copy} section="contact" label={sections.contact}>
-    <StoryContact slot="story" copy={copy} />
-    <EvidenceContact slot="evidence" copy={copy} />
-  </Pair>
+  {
+    rows.map(({ key, label, head: Head, story: Story, evidence: Evidence }) => (
+      <Pair copy={copy} section={key} label={label && copy.sections[label]}>
+        {Head && <Head slot="head" copy={copy} />}
+        <Story slot="story" copy={copy} />
+        <Evidence slot="evidence" copy={copy} />
+      </Pair>
+    ))
+  }
 </main>

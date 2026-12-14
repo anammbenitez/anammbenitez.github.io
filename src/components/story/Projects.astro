@@ -1,6 +1,12 @@
 ---
 import type { Copy } from '@/content';
 import { bandleboxStack } from '@/content/facts';
+import Entry from '@/components/ui/Entry.astro';
+import Paragraph from '@/components/ui/Paragraph.astro';
+import RuleList from '@/components/ui/RuleList.astro';
+import RuleItem from '@/components/ui/RuleItem.astro';
+import Meta from '@/components/ui/Meta.astro';
+import InlineList from '@/components/ui/InlineList.astro';
 
 interface Props {
   copy: Copy;
@@ -10,17 +16,10 @@ const { copy } = Astro.props;
 const project = copy.projects.find((p) => p.id === 'bandlebox')!;
 ---
 
-<h3 class="font-text text-2xl leading-tight font-medium">{project.name}</h3>
-<p class="mt-2 font-ui text-[0.9375rem] leading-[1.5] text-accent-2">
-  {project.kind}
-  <span class="block">{project.status}</span>
-</p>
-<p class="mt-4 font-text text-[clamp(1.125rem,1.5vw,1.25rem)] leading-[1.5]">{project.summary.frontend}</p>
-<ul role="list" class="mt-4 divide-y divide-rule border-y border-rule">
-  {
-    project.highlights.frontend.map((item) => (
-      <li class="py-2 font-text text-[clamp(1.125rem,1.5vw,1.25rem)] leading-[1.4]">{item}</li>
-    ))
-  }
-</ul>
-<p class="mt-4 font-ui text-[0.9375rem] leading-[1.5] text-accent-2">{bandleboxStack.frontend.join(' · ')}</p>
+<Entry title={project.name} lines={[[project.kind], [project.status]]}>
+  <Paragraph variant="reading" class="mt-4">{project.summary.frontend}</Paragraph>
+</Entry>
+<RuleList tone="story" role="list" class="mt-4">
+  {project.highlights.frontend.map((item) => <RuleItem>{item}</RuleItem>)}
+</RuleList>
+<Meta class="mt-4"><InlineList items={bandleboxStack.frontend} /></Meta>

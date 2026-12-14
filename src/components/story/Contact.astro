@@ -1,5 +1,6 @@
 ---
 import type { Copy } from '@/content';
+import Paragraph from '@/components/ui/Paragraph.astro';
 
 interface Props {
   copy: Copy;
@@ -8,7 +9,5 @@ interface Props {
 const { copy } = Astro.props;
 ---
 
-<p class="max-w-[22ch] font-text text-[clamp(1.5rem,2.4vw,1.75rem)] leading-[1.15] font-medium text-balance">
-  {copy.contact.lead.frontend}
-</p>
-<p class="mt-4 font-text text-[clamp(1.125rem,1.5vw,1.25rem)] leading-[1.5]">{copy.contact.note}</p>
+<Paragraph variant="pull">{copy.contact.lead.frontend}</Paragraph>
+<Paragraph variant="reading" class="mt-4">{copy.contact.note}</Paragraph>

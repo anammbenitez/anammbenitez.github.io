@@ -1,5 +1,7 @@
 ---
 import type { Copy } from '@/content';
+import RuleList from '@/components/ui/RuleList.astro';
+import RuleItem from '@/components/ui/RuleItem.astro';
 
 interface Props {
   copy: Copy;
@@ -8,6 +10,6 @@ interface Props {
 const job = Astro.props.copy.jobs[0]!;
 ---
 
-<ul class="divide-y divide-rule border-y border-rule font-ui text-base leading-relaxed">
-  {job.bullets.map((bullet) => <li class="py-2">{bullet}</li>)}
-</ul>
+<RuleList tone="evidence">
+  {job.bullets.map((bullet) => <RuleItem>{bullet}</RuleItem>)}
+</RuleList>

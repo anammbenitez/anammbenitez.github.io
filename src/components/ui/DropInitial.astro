@@ -1,0 +1,13 @@
+---
+/**
+ * DropInitial: reading paragraph whose first letter is a floated rubric initial.
+ * Slot: the text.
+ */
+import { reading } from './classes';
+---
+
+<p
+  class={`${reading} leading-[1.7] max-w-[54ch] first-letter:float-left first-letter:mr-1.5 first-letter:font-text first-letter:text-[3.6em] first-letter:leading-[0.94] first-letter:text-accent`}
+>
+  <slot />
+</p>

@@ -1,0 +1,38 @@
+---
+/**
+ * SectionHeader: ruled band at the top of a row, aligned to the two-column grid.
+ * Props: `hero` (taller band for the title row, whose content comes from the slot);
+ * `label` + `headingId` (row name rendered as `h2`; omit for the hero).
+ * Slot: header content when there is no `label`.
+ */
+import Heading from './Heading.astro';
+
+interface Props {
+  hero?: boolean;
+  label?: string;
+  headingId?: string;
+}
+
+const { hero, label, headingId } = Astro.props;
+---
+
+<div
+  class:list={[
+    'border-b border-rule px-(--page-pad) lg:col-[1/5] lg:grid lg:grid-cols-subgrid lg:px-0',
+    hero ? 'pt-10 pb-8 lg:pt-20 lg:pb-14' : 'py-4 lg:py-5',
+  ]}
+>
+  <div class:list={['flex lg:col-[2/4]', hero ? 'items-start' : 'items-baseline']}>
+    {
+      label ? (
+        <Heading level={2} variant="section" id={headingId}>
+          {label}
+        </Heading>
+      ) : (
+        <div class="min-w-0 flex-1">
+          <slot />
+        </div>
+      )
+    }
+  </div>
+</div>

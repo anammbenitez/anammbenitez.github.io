@@ -1,0 +1,15 @@
+---
+/**
+ * RuleItem: item of a `RuleList`.
+ * Props: `pad`: vertical padding `sm` (default), `md` or `lg`.
+ * Slot: the content.
+ */
+interface Props {
+  pad?: 'sm' | 'md' | 'lg';
+}
+
+const { pad = 'sm' } = Astro.props;
+const styles = { sm: 'py-2', md: 'py-3', lg: 'py-4' };
+---
+
+<li class={styles[pad]}><slot /></li>
