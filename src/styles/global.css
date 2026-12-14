@@ -61,6 +61,19 @@
     text-underline-offset: 0.2em;
   }
 
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p,
+  li,
+  dt,
+  dd {
+    text-wrap: pretty;
+  }
+
   ::selection {
     @apply bg-accent text-bg;
   }
