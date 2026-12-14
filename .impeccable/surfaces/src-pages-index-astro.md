@@ -5,7 +5,9 @@ primary_target: "src/pages/index.astro"
 related_targets: ["src/pages/en/index.astro"]
 ---
 
-# Surface brief: portfolio home (both views), replacement world
+# Surface brief: portfolio home, replacement world (critical edition)
+
+> UPDATE (user, later rounds): the Frontend/Backend toggle was removed. The page is ONE page of numbered section rows with two always-visible columns (left = short story, right = technical evidence) in one light style; see `odd/tasks/spread.md` Revision 1-5 for the binding architecture. Where this brief says "view", "toggle", "Backend dark ground" or "shared keys across views", read it as superseded by that file.
 Mode: Experience (portfolio, the work leads). Audience: recruiters and project clients skimming fast. Success: they conclude she is a solid, reliable developer, then contact her.
 Binding: Frontend/Backend toggle; coherent siblings with different styles AND a different subset of real information in each view; content only from src/content; email hidden until click; WCAG AA; readable without JS and under reduced motion. Palette and the island concept are NOT binding (user, replacement round). The previous aqua poster + terminal look and its ReactBits extras were rejected: anti-reference, remove their use.
 User chose: Critical edition (pick card).

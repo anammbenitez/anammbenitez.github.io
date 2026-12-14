@@ -28,16 +28,16 @@ Static Astro 7 + React site, bilingual (`/` ES, `/en/` EN), view shareable via `
 ## Brand Commitments
 - Concept (user-confirmed, binding for the redesign): one island, two worlds. Frontend = the island by daylight, backend = the same island underground (a lava tube / CLI). The worlds must read as siblings.
 - Name: Ana María Marrero Benítez. Canarias identity.
-- Toggle Frontend/Backend is binding (the whole site swaps between two views of the same person).
-- The two views must be coherent siblings (same identity system) yet visibly different in style and in which real information they foreground.
+- Layout (user-confirmed, replaces the earlier view toggle): ONE page, each numbered section is a row with two always-visible columns: left = the short story, right = the technical evidence. There is no Frontend/Backend toggle (the user found it fragmented the information). On mobile the columns stack and the evidence collapses behind a per-section disclosure.
+- Both columns share one coherent light style (the critical-edition reading page); the evidence column is distinguished by type roles, density, a raised tint and a hairline gutter, not by a dark ground.
 - Palette is NOT binding any more (user, replacement round): the earlier user palette (lavender-blush, bubblegum-pink, coffee-bean, graphite, pearl-aqua) and the island/sun concept may be dropped.
 - The current built look (aqua poster with red sun + terminal CLI + ReactBits extras) was rejected by the user ("no me gusta nada": colours, layout, overall feel, animations). It is an anti-reference, not a base.
 
 ## Evidence on Hand
 Real content in `src/content/*.ts`; links to GitHub (anammbenitez), LinkedIn, BandleBox repo. No screenshots of BandleBox, no testimonials, no photo of her in the repo. Do not fabricate any.
 
-## Content Split Between Views (user-confirmed)
-Each view shows a different subset of the real content (no invention): Frontend foregrounds interface work (React, Astro, CSS, BandleBox UX, credentials story); Backend foregrounds data and engineering (Java, Spring Boot, Python, SQL, ETL/Dagster migration, BandleBox rules engine and tests). Shared across both: identity, role, location, contact, education.
+## Content Split Between Columns (user-confirmed)
+Left column (short story): identity, role, location, interface-side intro, Bitbox summary, BandleBox interface side, interface stack, the DAM and the other qualifications (anatomía patológica, filosofía), contact lead. Right column (technical evidence): data/engineering intro, Bitbox bullets, BandleBox engineering side and stack, backend/data/operations stack, bachillerato and languages, links and email. Each fact appears once; no invention.
 
 ## Product Principles
 1. Proof before polish: BandleBox and the Bitbox ETL plan are the evidence; the design serves them.
