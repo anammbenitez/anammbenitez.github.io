@@ -74,10 +74,9 @@ typography:
     lineHeight: 1.5
   label:
     fontFamily: "Hanken Grotesk Variable, Helvetica Neue, Arial, sans-serif"
-    fontSize: "0.8125rem"
+    fontSize: "0.9375rem"
     fontWeight: 600
     lineHeight: 1.5
-    letterSpacing: "0.12em"
   control:
     fontFamily: "Hanken Grotesk Variable, Helvetica Neue, Arial, sans-serif"
     fontSize: "1rem"
@@ -205,9 +204,10 @@ Garamond is the voice of the story; Hanken is the voice of the evidence, labels 
 - **Reading** (400, clamp 1.125 to 1.25rem, 1.5; 1.7 in the intro paragraph, 1.4 in lists; max 54ch in the intro): story paragraphs and lists.
 - **Evidence title** (600, 1.25rem, snug): credential and contact lead lines in the evidence pane.
 - **Evidence lead** (Hanken 400, 1.125rem, 1.8, max 68ch) for the intro evidence; **Evidence body** (Hanken 400, 1rem, relaxed 1.625) for bullets, lists and terms; language rows are 1.125rem.
-- **Meta** (Hanken 0.9375rem, 1.5, slate): role, period, place, kind and status in the story pane; the title-page role is the same size, 600, 0.12em, uppercase, muted.
-- **Label** (Hanken 600, 0.8125rem = 13px, 0.12em, uppercase, muted or slate): stack terms, "otros títulos" and "languages" headings, the footer line. Nothing is below 13px.
-- **Control** (Hanken 600, 1rem): buttons. **Nav** (Hanken 600, 0.875rem): header links, the Contacto link, the disclosure label; the language switch is 0.875rem with 0.08em tracking.
+- **Meta** (Hanken 0.9375rem, 1.5, slate): role, period, place, kind and status in the story pane; the title-page role is sentence case Hanken 1rem, 500, muted, no tracking.
+- **Label** (Hanken 600, 0.9375rem, sentence case, no tracking, muted or slate): stack terms, "otros títulos" and "idiomas" headings. The footer line uses the same size at 400, muted. No label is uppercase or tracked, and nothing is below 13px.
+- **Text wrap:** `text-wrap: balance` on h1 to h3 and `text-wrap: pretty` on p, li, dt and dd (no widows).
+- **Control** (Hanken 600, 1rem): buttons. **Nav** (Hanken 600, 0.875rem): header links, the Contacto link, the disclosure label; the language switch is 0.875rem with 0.08em tracking (a control, not a label).
 - **Monogram** (Garamond 500, 1.25rem, 0.14em): AMB.
 
 ## Layout
@@ -234,11 +234,11 @@ Square. Buttons have 0 radius and 1px borders. No pills, no cards, no circles, n
 
 **Section header band.** Hairline-ruled bottom; just the section name at 32px Garamond, no numeral.
 
-**Story pane.** Garamond reading text with entry titles, slate meta lines, hairline-divided lists and `dl` rows with an 8rem uppercase label column.
+**Story pane.** Garamond reading text with entry titles, slate meta lines, hairline-divided lists and `dl` rows with an 8rem sentence-case label column.
 
 **Evidence pane.** No background (same ground as the story), a continuous 1px left hairline on desktop from the header rule to the next row's ink rule, and 6.25rem of bottom padding inside the pane (not a margin between rows). Hanken apparatus rows: `divide-y` lists, slate terms in `dl` rows (6rem or 8rem term column from 30rem), no boxes.
 
-**Title page.** The name in Title size on one line, the role in tracked muted caps, the location in slate, then the ink "Contacto" button; the story column continues with the slate italic standfirst and the paragraph with a rubric drop initial (3.6em, floated).
+**Title page.** The name in Title size on one line, the role in sentence-case muted Hanken (1rem, 500), the location in slate, then the ink "Contacto" button; the story column continues with the slate italic standfirst and the paragraph with a rubric drop initial (3.6em, floated).
 
 **Primary button ("Contacto", project repo link).** Solid ink, 1px ink border, 48px tall, 1.5rem side padding, Hanken 16px semibold, no underline. Hover and keyboard focus fill slate with a 150ms colour transition.
 
@@ -248,7 +248,7 @@ Square. Buttons have 0 radius and 1px borders. No pills, no cards, no circles, n
 
 **Links.** Slate, underlined, 44px minimum hit area, hover goes to ink.
 
-**Footer.** One closing line: name and location in the Label style, over a top ink rule.
+**Footer.** One closing line: name and location in sentence case, Hanken 0.9375rem muted, over a top ink rule.
 
 ## Do's and Don'ts
 
@@ -269,9 +269,10 @@ Square. Buttons have 0 radius and 1px borders. No pills, no cards, no circles, n
 - **Don't** add tinted or grey column backgrounds, or leave a blank strip under a column (row spacing is padding inside the panes).
 - **Don't** add cards, shadows, gradients, rounded containers, monospace or a terminal costume.
 - **Don't** reintroduce the aqua poster look or ReactBits-style extras.
+- **Don't** add tracked uppercase eyebrow or kicker labels; labels are sentence case with no letter-spacing.
 - **Don't** publish the email address in HTML.
 
 ## Open questions
 - Palette direction was left open by the user; the current values are the build's, not a confirmed brand palette.
-- Drift carried by the build: labels are uppercase with tracking, not true small caps; `--ease-out` is declared in the theme but unused; `--color-line` is only reached by the EmailReveal default, which the contact pane overrides; the language switch uses 0.08em tracking against 0.12em for labels; the meta, evidence and reading sizes are many close steps (1rem, 1.125rem, 1.25rem) that could be consolidated.
+- Drift carried by the build: `--ease-out` is declared in the theme but unused; `--color-line` is only reached by the EmailReveal default, which the contact pane overrides; the language switch and AMB monogram keep letter-spacing (0.08em, 0.14em) as controls/marks; the meta, evidence and reading sizes are many close steps (1rem, 1.125rem, 1.25rem) that could be consolidated.
 - Creative North Star name and the anti-reference list are inferred from the surface brief and the build, not confirmed with the user.

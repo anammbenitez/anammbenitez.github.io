@@ -157,11 +157,11 @@
       },
       "meta": {
         "displayName": "Meta",
-        "purpose": "Role, period, place and kind lines."
+        "purpose": "Role, period, place and kind lines; the title-page role is sentence-case Hanken 1rem medium muted."
       },
       "label": {
         "displayName": "Label",
-        "purpose": "Tracked uppercase terms and headings, 13px minimum."
+        "purpose": "Sentence-case terms and group headings, 0.9375rem semibold, no tracking; 13px minimum."
       },
       "control": {
         "displayName": "Control",
@@ -265,7 +265,7 @@
       "refersTo": "button-primary",
       "description": "Name, role, location and the Contacto button; the paragraph carries a rubric drop initial.",
       "html": "<div class=\"ds-fe\"><h1 class=\"ds-t\">Ana María Marrero Benítez</h1><p class=\"ds-role\">Developer</p><p class=\"ds-loc\">Canarias</p><p class=\"ds-drop\">Texto de presentación con inicial capitular.</p></div>",
-      "css": ".ds-fe{background:#fbfbf9;color:#1a1a1a;font-family:'Hanken Grotesk Variable','Helvetica Neue',Arial,sans-serif;padding:24px}.ds-fe *{box-sizing:border-box}.ds-t{margin:0;font-family:'EB Garamond Variable','Iowan Old Style',Georgia,serif;font-size:48px;line-height:.95;font-weight:500;letter-spacing:-.02em}.ds-role{margin:24px 0 0;font-size:15px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#4d5560}.ds-loc{margin:8px 0 0;font-size:15px;color:#3b5573}.ds-drop{margin:24px 0 0;font-family:'EB Garamond Variable','Iowan Old Style',Georgia,serif;font-size:20px;line-height:1.7}.ds-drop::first-letter{float:left;margin-right:6px;font-size:3.6em;line-height:.94;color:#b0261e}"
+      "css": ".ds-fe{background:#fbfbf9;color:#1a1a1a;font-family:'Hanken Grotesk Variable','Helvetica Neue',Arial,sans-serif;padding:24px}.ds-fe *{box-sizing:border-box}.ds-t{margin:0;font-family:'EB Garamond Variable','Iowan Old Style',Georgia,serif;font-size:48px;line-height:.95;font-weight:500;letter-spacing:-.02em}.ds-role{margin:24px 0 0;font-size:16px;font-weight:500;color:#4d5560}.ds-loc{margin:8px 0 0;font-size:15px;color:#3b5573}.ds-drop{margin:24px 0 0;font-family:'EB Garamond Variable','Iowan Old Style',Georgia,serif;font-size:20px;line-height:1.7}.ds-drop::first-letter{float:left;margin-right:6px;font-size:3.6em;line-height:.94;color:#b0261e}"
     },
     {
       "name": "Mobile Disclosure",
@@ -332,6 +332,7 @@
       "**Don't** add a dark ground, a view toggle, `data-mode`/`data-focus`/`data-pane` theming or per-pane tokens.",
       "**Don't** add cards, shadows, gradients, rounded containers, monospace or a terminal costume.",
       "**Don't** reintroduce the aqua poster look or ReactBits-style extras.",
+      "**Don't** add tracked uppercase eyebrow or kicker labels; labels are sentence case with no letter-spacing.",
       "**Don't** publish the email address in HTML."
     ]
   }
