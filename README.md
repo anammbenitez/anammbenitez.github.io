@@ -7,6 +7,10 @@ Astro 7 + React landing with a **Frontend / Backend toggle** that swaps the whol
 
 Bilingual (`/` Spanish, `/en/` English). Share a view directly with `?mode=backend` or `?mode=frontend`.
 
+Astro 7 + React + Tailwind CSS 4 portfolio, set as a **critical edition**: one page of six sections (intro, experience, projects, stack, education, contact). Each section is a row with two always-visible columns: on the left the short story (EB Garamond reading text), on the right the technical evidence (Hanken Grotesk apparatus). On mobile the columns stack and the evidence folds behind a per-section disclosure.
+
+Bilingual: `/` Spanish and `/en/` English. Switching language patches only the text in place (no navigation, no element reload; see `src/lib/lang-swap.ts`). Without JavaScript the language links are normal links.
+
 ## Commands
 
 | Command | Action |
@@ -22,19 +26,23 @@ Bilingual (`/` Spanish, `/en/` English). Share a view directly with `?mode=backe
 src/
   content/        typed copy (es.ts, en.ts) + language-independent facts
   i18n/           locale helpers (Astro i18n routing)
-  layouts/        Base.astro (pre-paint mode script, dev-only React DevTools hook)
-  lib/mode.ts     mode store (data-mode on <html>) + view-transition switch
+  layouts/        Base.astro (document shell, metas, dev-only React DevTools hook)
+  lib/            lang-swap.ts: in-place ES/EN text patching, history and prefetch
   components/
-    shell/        header, ModeToggle (React island), LangSwitch
+    Home.astro    page: skip link, header, edition, footer
+    edition/      Edition.astro (data-driven section rows) and Pair.astro (row: header band, two panes)
+    story/        left column: one component per section
+    evidence/     right column: one component per section
+    ui/           reusable primitives (Button, Heading, Entry, RuleList, TermList, Disclosure...); content-agnostic
+    shell/        SiteHeader, LangSwitch, SiteFooter
     shared/       EmailReveal (React island)
-    frontend/     editorial view
-    backend/      CLI view
-    reactbits/    React Bits components (installed via the shadcn registry)
-  styles/         global.css (Tailwind entry: palette, semantic tokens, base), frontend.css + backend.css (@theme keyframes only)
-odd/              feature spec, tasks and design contract
+  styles/         global.css: Tailwind entry, semantic tokens, base layer
+odd/              feature specs, task records and the design contract
+DESIGN.md         the design system as built (tokens, type ramp, components, rules)
+PRODUCT.md        product context and decisions
 ```
 
-Content lives only in `src/content`; both views render the same data through a different lens.
+Content lives only in `src/content`. Section components pass content to the `ui/` primitives; the primitives never import copy. All styling is Tailwind utilities on semantic tokens (`bg-bg`, `text-fg`, `text-muted`, `text-accent-2`, `border-rule`...).
 
 ## Contact and spam
 
@@ -44,4 +52,3 @@ No phone number or plain-text email in the HTML. The address is stored reversed 
 
 - Skill: `.pi/skills/impeccable` (design review: `npx impeccable detect src/`).
 - MCP servers (`.pi/mcp.json`): `astro-docs`, `chrome-devtools` (with React DevTools tools via `react-devtools-cdt-mcp`, dev only) and `shadcn` (React Bits registry, configured in `components.json`).
-- Add a React Bits component: `npx shadcn@latest add @react-bits/<Name>-TS-CSS`, then move it into `src/components/reactbits/`.
