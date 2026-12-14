@@ -11,7 +11,6 @@ import {
   useTransform,
   useVelocity
 } from 'motion/react';
-import './ScrollVelocity.css';
 
 interface VelocityMapping {
   input: [number, number];
@@ -315,8 +314,9 @@ export const ScrollVelocity: React.FC<ScrollVelocityProps> = ({
   stiffness = 400,
   numCopies = 6,
   velocityMapping = { input: [0, 1000], output: [0, 5] },
-  parallaxClassName = 'parallax',
-  scrollerClassName = 'scroller',
+  parallaxClassName = 'relative overflow-hidden',
+  scrollerClassName =
+    'flex text-center font-sans text-4xl font-bold tracking-[-0.02em] whitespace-nowrap [filter:drop-shadow(0_1px_1px_rgb(0_0_0/0.1))] md:text-[5rem] md:leading-[5rem] [&_span]:shrink-0',
   parallaxStyle,
   scrollerStyle,
   separator = '',

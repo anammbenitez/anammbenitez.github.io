@@ -12,244 +12,92 @@ const { copy } = Astro.props;
 const project = copy.projects[0]!;
 const summary = project.summary.frontend;
 const highlights = project.highlights.frontend;
+// Marker shapes for the three highlights: round, leaf, leaf mirrored.
+const marker = [
+  'before:rounded-full before:bg-bubblegum-pink-500',
+  'before:rounded-[50%_50%_50%_0] before:bg-coffee-bean-400',
+  'before:rounded-[0_50%_50%_50%] before:bg-lavender-blush-200',
+];
 ---
 
-<section id="projects" class="projects" aria-labelledby="projects-title">
-  <div class="head">
+<section id="projects" class="grid gap-(--heading-gap) pt-(--section-y)" aria-labelledby="projects-title">
+  <div class="px-(--page-pad)">
     <SectionHeading id="projects-title">{copy.sections.projects}</SectionHeading>
   </div>
 
   <!-- BandleBox is the page's hero composition: a full-bleed Atlantic band printed over the sun ground. -->
-  <article class="poster">
-    <div class="disc" aria-hidden="true"></div>
-    <div class="intro">
-      <div class="title">
-        <h3>{project.name}</h3>
-        <div class="petals"><Petals /></div>
+  <article
+    class="relative grid grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] items-center gap-x-18 gap-y-12 overflow-hidden border-y-2 border-fg bg-pearl-aqua-500 px-(--page-pad) py-18 max-[56rem]:grid-cols-[minmax(0,1fr)] max-[56rem]:py-12"
+  >
+    <div
+      class="absolute top-1/2 -right-24 aspect-square w-[clamp(20rem,42vw,44rem)] -translate-y-1/2 rounded-full border-2 border-fg bg-bubblegum-pink-500 max-[56rem]:top-auto max-[56rem]:-bottom-24 max-[56rem]:translate-y-0"
+      aria-hidden="true"
+    >
+    </div>
+    <div class="relative grid justify-items-start gap-6">
+      <div class="relative max-w-full">
+        <h3
+          class="font-display text-[clamp(3rem,13.5vw,6rem)] leading-[0.95] font-extrabold tracking-[-0.04em] [overflow-wrap:anywhere] [font-variation-settings:'wdth'_100,'opsz'_96]"
+        >
+          {project.name}
+        </h3>
+        <div class="absolute -top-9 -right-14 aspect-square w-[clamp(3.5rem,8vw,5.5rem)] rotate-14"><Petals /></div>
       </div>
-      <p class="kind">{project.kind}</p>
-      <p class="summary">{summary}</p>
-      <ul class="stack" role="list">
-        {bandleboxStack.frontend.map((tech) => <li>{tech}</li>)}
+      <p class="rounded-ui border-2 border-fg bg-bg px-4 py-1 font-display text-[1.0625rem] font-bold">
+        {project.kind}
+      </p>
+      <p
+        class="max-w-[36ch] font-display text-[clamp(1.375rem,2.4vw,1.875rem)] leading-[1.22] font-semibold text-pretty"
+      >
+        {summary}
+      </p>
+      <ul role="list" class="flex flex-wrap gap-2">
+        {
+          bandleboxStack.frontend.map((tech) => (
+            <li class="rounded-ui border-2 border-fg px-4 py-1 text-base font-bold transition-colors duration-200 ease-out hover:bg-fg hover:text-pearl-aqua-500">
+              {tech}
+            </li>
+          ))
+        }
       </ul>
-      <a class="repo" href={links.bandlebox} target="_blank" rel="noopener noreferrer">
+      <a
+        class="group/repo inline-flex min-h-13 items-center rounded-ui border-2 border-fg bg-fg px-8 font-display text-[1.1875rem] font-bold text-bg no-underline transition-[background-color,color] duration-250 ease-out hover:bg-bubblegum-pink-400 hover:text-fg"
+        href={links.bandlebox}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
         {project.status}
         <span class="sr-only"> · {project.name}</span>
+        <svg
+          class="ml-3 size-3 transition-[translate] duration-250 ease-out group-hover/repo:translate-[3px_-3px]"
+          viewBox="0 0 12 12"
+          fill="none"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <path d="M2 2h8v8M10 2 2 10" class="stroke-current stroke-2"></path>
+        </svg>
       </a>
     </div>
-    <ul class="highlights" role="list">
-      {highlights.map((line) => <li>{line}</li>)}
+    <ul
+      role="list"
+      class="relative grid gap-8 rounded-[2rem] border-2 border-fg bg-graphite-950 p-12 text-lavender-blush-100 max-[56rem]:p-6"
+    >
+      {
+        highlights.map((line, index) => (
+          <li
+            class:list={[
+              "relative pl-14 text-[clamp(1.125rem,1.7vw,1.375rem)] leading-[1.4] before:absolute before:left-0 before:size-9 before:content-['']",
+              index === 0
+                ? 'before:top-[0.1rem]'
+                : 'border-t border-graphite-700 pt-8 before:top-[calc(2rem+0.1rem)]',
+              marker[index % 3],
+            ]}
+          >
+            {line}
+          </li>
+        ))
+      }
     </ul>
   </article>
 </section>
-
-<style>
-  .projects {
-    display: grid;
-    gap: var(--heading-gap);
-    padding-top: var(--section-y);
-  }
-
-  .head {
-    padding-inline: var(--page-pad);
-  }
-
-  .poster {
-    position: relative;
-    display: grid;
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-    gap: var(--space-7) var(--space-8);
-    align-items: center;
-    padding: var(--space-8) var(--page-pad);
-    border-block: 2px solid var(--fg);
-    background: var(--atlantic-bright);
-    overflow: hidden;
-  }
-
-  .disc {
-    position: absolute;
-    right: -6rem;
-    top: 50%;
-    width: clamp(20rem, 42vw, 44rem);
-    aspect-ratio: 1;
-    translate: 0 -50%;
-    border: 2px solid var(--fg);
-    border-radius: 50%;
-    background: var(--sol);
-  }
-
-  .intro,
-  .highlights {
-    position: relative;
-  }
-
-  .intro {
-    display: grid;
-    justify-items: start;
-    gap: var(--space-5);
-  }
-
-  .title {
-    position: relative;
-    max-width: 100%;
-  }
-
-  h3 {
-    font-family: var(--font-display);
-    font-size: clamp(3rem, 13.5vw, 6rem);
-    font-weight: 800;
-    font-variation-settings: 'wdth' 100, 'opsz' 96;
-    line-height: 0.95;
-    letter-spacing: -0.04em;
-    overflow-wrap: anywhere;
-  }
-
-  .petals {
-    position: absolute;
-    top: -2.25rem;
-    right: -3.5rem;
-    width: clamp(3.5rem, 8vw, 5.5rem);
-    aspect-ratio: 1;
-    rotate: 14deg;
-  }
-
-  .kind {
-    padding: var(--space-1) var(--space-4);
-    border: 2px solid var(--fg);
-    border-radius: var(--radius);
-    background: var(--bg);
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: 1.0625rem;
-  }
-
-  .summary {
-    max-width: 36ch;
-    font-family: var(--font-display);
-    font-size: clamp(1.375rem, 2.4vw, 1.875rem);
-    font-weight: 600;
-    line-height: 1.22;
-    text-wrap: pretty;
-  }
-
-  .stack {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2);
-  }
-
-  .stack li {
-    padding: var(--space-1) var(--space-4);
-    border: 2px solid var(--fg);
-    border-radius: var(--radius);
-    font-weight: 700;
-    font-size: 1rem;
-    transition:
-      background-color 0.2s var(--ease-out),
-      color 0.2s var(--ease-out);
-  }
-
-  .stack li:hover {
-    background: var(--fg);
-    color: var(--atlantic-bright);
-  }
-
-  .highlights {
-    display: grid;
-    gap: var(--space-6);
-    padding: var(--space-7);
-    border: 2px solid var(--fg);
-    border-radius: 2rem;
-    background: var(--fg);
-    color: var(--sand);
-  }
-
-  .highlights li {
-    position: relative;
-    padding-left: 3.5rem;
-    font-size: clamp(1.125rem, 1.7vw, 1.375rem);
-    line-height: 1.4;
-  }
-
-  .highlights li + li {
-    padding-top: var(--space-6);
-    border-top: 1px solid oklch(0.45 0.04 305);
-  }
-
-  .highlights li::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 0.1rem;
-    width: 2.25rem;
-    height: 2.25rem;
-    border-radius: 50%;
-    background: var(--accent);
-  }
-
-  .highlights li + li::before {
-    top: calc(var(--space-6) + 0.1rem);
-  }
-
-  .highlights li:nth-child(2)::before {
-    background: var(--accent-2);
-    border-radius: 50% 50% 50% 0;
-  }
-
-  .highlights li:nth-child(3)::before {
-    background: var(--sol);
-    border-radius: 0 50% 50% 50%;
-  }
-
-  .repo {
-    display: inline-flex;
-    align-items: center;
-    min-height: 3.25rem;
-    padding: 0 var(--space-6);
-    border: 2px solid var(--fg);
-    border-radius: var(--radius);
-    background: var(--fg);
-    color: var(--bg);
-    font-family: var(--font-display);
-    font-size: 1.1875rem;
-    font-weight: 700;
-    text-decoration: none;
-    transition:
-      background-color 0.25s var(--ease-out),
-      color 0.25s var(--ease-out);
-  }
-
-  .repo:hover {
-    background: var(--accent);
-    color: var(--fg);
-  }
-
-  .repo::after {
-    content: '';
-    width: 0.6rem;
-    height: 0.6rem;
-    margin-left: var(--space-3);
-    border-top: 2px solid currentColor;
-    border-right: 2px solid currentColor;
-    transition: translate 0.25s var(--ease-out);
-  }
-
-  .repo:hover::after {
-    translate: 3px -3px;
-  }
-
-  @media (max-width: 56rem) {
-    .poster {
-      grid-template-columns: minmax(0, 1fr);
-      padding-block: var(--space-7);
-    }
-    .disc {
-      top: auto;
-      bottom: -6rem;
-      translate: none;
-    }
-    .highlights {
-      padding: var(--space-5);
-    }
-  }
-</style>

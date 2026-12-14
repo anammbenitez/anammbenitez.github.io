@@ -15,7 +15,11 @@ interface Props {
 const { copy } = Astro.props;
 ---
 
-<div data-view="frontend">
+<!-- One vertical rhythm for every section: generous above the heading, tighter below it. -->
+<div
+  data-view="frontend"
+  class="in-data-[mode=backend]:hidden [--heading-gap:clamp(1.5rem,3vw,2.5rem)] [--section-y:clamp(4.5rem,9vw,7.5rem)]"
+>
   <main>
     <Hero copy={copy} />
     <Projects copy={copy} />
@@ -25,11 +29,3 @@ const { copy } = Astro.props;
     <Contact copy={copy} />
   </main>
 </div>
-
-<style>
-  /* One vertical rhythm for every section: generous above the heading, tighter below it. */
-  [data-view='frontend'] {
-    --section-y: clamp(4.5rem, 9vw, 7.5rem);
-    --heading-gap: clamp(1.5rem, 3vw, 2.5rem);
-  }
-</style>

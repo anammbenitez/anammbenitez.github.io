@@ -1,5 +1,4 @@
-import CircularText from '@/components/reactbits/CircularText';
-import styles from './HeroSticker.module.css';
+import CircularText from "@/components/reactbits/CircularText";
 
 interface Props {
   /** Text set around the circle; repeated with a separator by the caller. */
@@ -18,7 +17,7 @@ export default function HeroSticker({ text, size }: Props) {
       spinDuration={28}
       onHover="slowDown"
       fill={false}
-      className={styles.sticker}
+      className="border-2 border-fg bg-coffee-bean-700 font-display tracking-[0.04em] text-lavender-blush-100 uppercase"
     />
   );
 }

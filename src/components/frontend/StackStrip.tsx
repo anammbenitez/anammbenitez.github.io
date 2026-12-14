@@ -1,5 +1,4 @@
-import ScrollVelocity from '@/components/reactbits/ScrollVelocity';
-import styles from './StackStrip.module.css';
+import ScrollVelocity from "@/components/reactbits/ScrollVelocity";
 
 interface Props {
   items: string[];
@@ -10,7 +9,10 @@ export default function StackStrip({ items }: Props) {
   const line = (
     <>
       {items.map((item) => (
-        <span key={item} className={styles.item}>
+        <span
+          key={item}
+          className="inline-flex shrink-0 items-center after:mx-[0.7em] after:size-[0.45em] after:rounded-full after:bg-accent"
+        >
           {item}
         </span>
       ))}
@@ -18,13 +20,13 @@ export default function StackStrip({ items }: Props) {
   );
 
   return (
-    <div className={styles.strip} aria-hidden="true">
+    <div className="bg-fg text-bg" aria-hidden="true">
       <ScrollVelocity
         texts={[line]}
         velocity={60}
         numCopies={4}
-        parallaxClassName={styles.parallax}
-        scrollerClassName={styles.scroller}
+        parallaxClassName="relative overflow-hidden"
+        scrollerClassName="flex py-3 font-display text-[clamp(1.5rem,4vw,2.75rem)] leading-none font-extrabold tracking-[-0.02em] whitespace-nowrap uppercase"
       />
     </div>
   );

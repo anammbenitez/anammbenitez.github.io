@@ -3,7 +3,6 @@
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { cancelFrame, frame, motion, useMotionValue, useReducedMotion, useSpring, type FrameData } from 'motion/react';
 
-import './CircularText.css';
 
 type HoverMode = 'slowDown' | 'speedUp' | 'pause' | 'goBonkers';
 
@@ -263,7 +262,7 @@ const CircularText: React.FC<CircularTextProps> = ({
   return (
     <div
       ref={rootRef}
-      className={`circular-text ${className}`}
+      className={`relative mx-auto cursor-pointer rounded-full text-center ${className}`}
       data-settled={settled ? '' : undefined}
       style={{
         width: size,
@@ -284,19 +283,19 @@ const CircularText: React.FC<CircularTextProps> = ({
       onPointerUp={handleUp}
       onPointerCancel={handleUp}
     >
-      <motion.div className="circular-text__tilt" style={{ rotateX: tiltX, rotateY: tiltY, scale }}>
-        <div className="circular-text__plane" style={{ transform: tilt ? `rotateX(${tilt}deg)` : undefined }}>
+      <motion.div className="absolute inset-0 transform-3d" style={{ rotateX: tiltX, rotateY: tiltY, scale }}>
+        <div className="absolute inset-0 transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]" style={{ transform: tilt ? `rotateX(${tilt}deg)` : undefined }}>
           <span
-            className="circular-text__line"
+            className="pointer-events-none absolute inset-[1.3em] rounded-full border-0 border-current transition-opacity duration-400 ease-[ease]"
             style={{
               borderWidth: Math.max(1, fontSize / 16),
               borderColor: ringColor || undefined,
               opacity: ring ? 1 : 0
             }}
           />
-          <motion.div className="circular-text__ring" role="img" aria-label={text} style={{ rotate: rotation }}>
+          <motion.div className="absolute inset-0" role="img" aria-label={text} style={{ rotate: rotation }}>
             {letters.map((letter, i) => (
-              <span key={i} className="circular-text__letter" style={{ transform: `rotate(${angles[i] ?? 0}deg)` }}>
+              <span key={i} className="absolute inset-0 inline-block whitespace-pre in-data-[settled]:transition-transform in-data-[settled]:duration-500 in-data-[settled]:ease-[cubic-bezier(0,0,0,1)]" style={{ transform: `rotate(${angles[i] ?? 0}deg)` }}>
                 <span
                   ref={
                     i < glyphs.length
@@ -312,7 +311,7 @@ const CircularText: React.FC<CircularTextProps> = ({
             ))}
           </motion.div>
         </div>
-        {children != null && children !== false ? <div className="circular-text__center">{children}</div> : null}
+        {children != null && children !== false ? <div className="absolute inset-0 flex items-center justify-center">{children}</div> : null}
       </motion.div>
     </div>
   );

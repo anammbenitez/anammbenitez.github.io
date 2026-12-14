@@ -8,84 +8,34 @@ interface Props {
 
 const { copy } = Astro.props;
 const groups = copy.lens.frontend.skills;
+// Each group lights its items in a different spot colour on hover.
+const hover = ['hover:text-bubblegum-pink-300', 'hover:text-pearl-aqua-400', 'hover:text-lavender-blush-200'];
 ---
 
-<section class="stack" aria-labelledby="stack-title">
+<section
+  class="grid gap-(--heading-gap) bg-graphite-950 px-(--page-pad) py-(--section-y) text-lavender-blush-100"
+  aria-labelledby="stack-title"
+>
   <SectionHeading id="stack-title">{copy.sections.skills}</SectionHeading>
-  <div class="groups">
+  <div class="grid gap-6">
     {
       groups.map((group, index) => (
-        <div class="group" data-tone={index % 3}>
-          <h3>{group.label}</h3>
-          <ul role="list">
-            {group.items.map((item) => <li>{item}</li>)}
+        <div class="grid grid-cols-[minmax(7rem,0.25fr)_minmax(0,1fr)] items-baseline gap-6 border-t-2 border-lavender-blush-100 pt-6 max-sm:grid-cols-[minmax(0,1fr)] max-sm:gap-2">
+          <h3 class="font-display text-xl font-bold text-lavender-blush-300">{group.label}</h3>
+          <ul role="list" class="flex flex-wrap gap-x-6 gap-y-2">
+            {group.items.map((item) => (
+              <li
+                class:list={[
+                  "font-display text-[clamp(1.75rem,4.8vw,3.5rem)] leading-[1.05] font-extrabold tracking-[-0.03em] transition-colors duration-200 ease-out [font-variation-settings:'wdth'_85,'opsz'_72]",
+                  hover[index % 3],
+                ]}
+              >
+                {item}
+              </li>
+            ))}
           </ul>
         </div>
       ))
     }
   </div>
 </section>
-
-<style>
-  .stack {
-    display: grid;
-    gap: var(--heading-gap);
-    padding: var(--section-y) var(--page-pad);
-    background: var(--fg);
-    color: var(--sand);
-  }
-
-  .groups {
-    display: grid;
-    gap: var(--space-5);
-  }
-
-  .group {
-    display: grid;
-    grid-template-columns: minmax(7rem, 0.25fr) minmax(0, 1fr);
-    gap: var(--space-5);
-    align-items: baseline;
-    padding-top: var(--space-5);
-    border-top: 2px solid var(--sand);
-  }
-
-  h3 {
-    font-family: var(--font-display);
-    font-size: 1.25rem;
-    font-weight: 700;
-    color: var(--sol);
-  }
-
-  ul {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2) var(--space-5);
-  }
-
-  li {
-    font-family: var(--font-display);
-    font-size: clamp(1.75rem, 4.8vw, 3.5rem);
-    font-weight: 800;
-    font-variation-settings: 'wdth' 85, 'opsz' 72;
-    line-height: 1.05;
-    letter-spacing: -0.03em;
-    transition: color 0.2s var(--ease-out);
-  }
-
-  .group[data-tone='0'] li:hover {
-    color: var(--lava);
-  }
-  .group[data-tone='1'] li:hover {
-    color: var(--atlantic-bright);
-  }
-  .group[data-tone='2'] li:hover {
-    color: var(--sol);
-  }
-
-  @media (max-width: 40rem) {
-    .group {
-      grid-template-columns: minmax(0, 1fr);
-      gap: var(--space-2);
-    }
-  }
-</style>
