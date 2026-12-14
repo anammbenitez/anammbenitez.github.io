@@ -1,0 +1,29 @@
+.title {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-display);
+  font-size: clamp(2.75rem, 9.6vw, 6rem);
+  font-weight: 800;
+  font-variation-settings: 'wdth' 100, 'opsz' 96;
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.first,
+.second {
+  display: block;
+}
+
+.second {
+  font-weight: 500;
+  font-variation-settings: 'wdth' 75, 'opsz' 96;
+}
+
+/* SplitText hides its text until the animation is ready; without JS that would never happen. */
+@media (scripting: none) {
+  .first,
+  .second {
+    visibility: visible !important;
+  }
+}

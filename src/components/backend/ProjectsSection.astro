@@ -1,0 +1,157 @@
+---
+import type { Copy } from '@/content';
+import { links, bandleboxStack } from '@/content/facts';
+import Section from './Section.astro';
+import { displayUrl } from './format';
+
+interface Props {
+  copy: Copy;
+}
+
+const { copy } = Astro.props;
+const project = copy.projects.find((p) => p.id === 'bandlebox')!;
+---
+
+<Section id="projects" title={copy.sections.projects} command="ls -l projects/">
+  <article>
+    <div class="row">
+      <h3>
+        <a href={links.bandlebox} target="_blank" rel="noopener noreferrer">{project.name}</a>
+      </h3>
+      <span class="kind">{project.kind}</span>
+      <span class="status">{project.status}</span>
+    </div>
+    <p class="url">{displayUrl(links.bandlebox)}</p>
+    <div class="readme">
+      <p class="summary">{project.summary.backend}</p>
+      <ul class="checks">
+        {project.highlights.backend.map((line) => <li>{line}</li>)}
+      </ul>
+      <p class="stack">
+        <span class="field">stack</span><span class="eq"> = </span>
+        <span class="list">
+          {bandleboxStack.backend.map((tech) => <span class="tech">{tech}</span>)}
+        </span>
+      </p>
+    </div>
+  </article>
+</Section>
+
+<style>
+  .row {
+    display: grid;
+    grid-template-columns: minmax(max-content, 1fr) auto auto;
+    column-gap: 3ch;
+    row-gap: var(--space-1);
+    align-items: baseline;
+  }
+
+  h3 {
+    font-size: 1em;
+    font-weight: 700;
+  }
+
+  h3 a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: var(--accent-3);
+  }
+
+  h3 a::after {
+    content: '/';
+    color: var(--fg-muted);
+  }
+
+  .kind {
+    color: var(--accent);
+  }
+
+  .status {
+    color: var(--fg-muted);
+  }
+
+  .url {
+    color: var(--fg-muted);
+    overflow-wrap: anywhere;
+  }
+
+  .readme {
+    max-width: 76ch;
+    margin-top: var(--space-4);
+    padding-left: 4ch;
+  }
+
+  .checks {
+    display: grid;
+    gap: var(--space-2);
+    margin-top: var(--space-4);
+  }
+
+  .checks li {
+    position: relative;
+    padding-left: 3ch;
+  }
+
+  .checks li::before {
+    content: '+';
+    position: absolute;
+    left: 0;
+    color: var(--accent-3);
+    font-weight: 700;
+  }
+
+  .stack {
+    display: flex;
+    align-items: baseline;
+    margin-top: var(--space-4);
+  }
+
+  .field {
+    color: var(--accent-3);
+  }
+
+  .eq {
+    white-space: pre;
+    color: var(--fg-muted);
+  }
+
+  .list::before,
+  .list::after {
+    color: var(--fg-muted);
+  }
+
+  .list::before {
+    content: '[';
+  }
+
+  .list::after {
+    content: ']';
+  }
+
+  .tech {
+    color: var(--accent);
+  }
+
+  .tech::before {
+    content: '"';
+  }
+
+  .tech::after {
+    content: '"';
+  }
+
+  .tech:not(:last-child)::after {
+    content: '", ';
+    white-space: pre-wrap;
+  }
+
+  @media (max-width: 40rem) {
+    .row {
+      grid-template-columns: 1fr;
+    }
+    .readme {
+      padding-left: 2ch;
+    }
+  }
+</style>

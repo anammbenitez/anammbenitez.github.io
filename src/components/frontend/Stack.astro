@@ -1,0 +1,91 @@
+---
+import type { Copy } from '@/content';
+import SectionHeading from './SectionHeading.astro';
+
+interface Props {
+  copy: Copy;
+}
+
+const { copy } = Astro.props;
+const groups = copy.lens.frontend.skills;
+---
+
+<section class="stack" aria-labelledby="stack-title">
+  <SectionHeading id="stack-title">{copy.sections.skills}</SectionHeading>
+  <div class="groups">
+    {
+      groups.map((group, index) => (
+        <div class="group" data-tone={index % 3}>
+          <h3>{group.label}</h3>
+          <ul role="list">
+            {group.items.map((item) => <li>{item}</li>)}
+          </ul>
+        </div>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .stack {
+    display: grid;
+    gap: var(--space-7);
+    padding: var(--space-9) var(--page-pad);
+    background: var(--fg);
+    color: var(--sand);
+  }
+
+  .groups {
+    display: grid;
+    gap: var(--space-6);
+  }
+
+  .group {
+    display: grid;
+    grid-template-columns: minmax(7rem, 0.25fr) minmax(0, 1fr);
+    gap: var(--space-5);
+    align-items: baseline;
+    padding-top: var(--space-4);
+    border-top: 2px solid var(--sand);
+  }
+
+  h3 {
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: var(--sol);
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-5);
+  }
+
+  li {
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 5.5vw, 3.75rem);
+    font-weight: 800;
+    font-variation-settings: 'wdth' 85, 'opsz' 72;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    transition: color 0.2s var(--ease-out);
+  }
+
+  .group[data-tone='0'] li:hover {
+    color: var(--lava);
+  }
+  .group[data-tone='1'] li:hover {
+    color: var(--atlantic-bright);
+  }
+  .group[data-tone='2'] li:hover {
+    color: var(--sol);
+  }
+
+  @media (max-width: 40rem) {
+    .group {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2);
+    }
+  }
+</style>

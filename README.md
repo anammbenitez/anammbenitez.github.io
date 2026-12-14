@@ -1,43 +1,47 @@
-# Astro Starter Kit: Minimal
+# Portfolio · Ana María Marrero Benítez
 
-```sh
-npm create astro@latest -- --template minimal
+Astro 7 + React landing with a **Frontend / Backend toggle** that swaps the whole site between two worlds:
+
+- **Frontend** — a sun-drenched editorial poster (React Bits: SplitText, ScrollVelocity, CircularText).
+- **Backend** — the same island underground: a CLI session in monospace, with the palette as syntax colours.
+
+Bilingual (`/` Spanish, `/en/` English). Share a view directly with `?mode=backend` or `?mode=frontend`.
+
+## Commands
+
+| Command | Action |
+| --- | --- |
+| `npm install` | Install dependencies |
+| `npm run dev` | Dev server at `localhost:4321` |
+| `npm run build` | Static build to `./dist/` |
+| `npm run preview` | Preview the build |
+
+## Structure
+
+```
+src/
+  content/        typed copy (es.ts, en.ts) + language-independent facts
+  i18n/           locale helpers (Astro i18n routing)
+  layouts/        Base.astro (pre-paint mode script, dev-only React DevTools hook)
+  lib/mode.ts     mode store (data-mode on <html>) + view-transition switch
+  components/
+    shell/        header, ModeToggle (React island), LangSwitch
+    shared/       EmailReveal (React island)
+    frontend/     editorial view
+    backend/      CLI view
+    reactbits/    React Bits components (installed via the shadcn registry)
+  styles/         tokens.css (both worlds), global.css
+odd/              feature spec, tasks and design contract
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Content lives only in `src/content`; both views render the same data through a different lens.
 
-## 🚀 Project Structure
+## Contact and spam
 
-Inside of your Astro project, you'll see the following folders and files:
+No phone number or plain-text email in the HTML. The address is stored reversed + base64 and decoded in the browser only after a click (`EmailReveal`), then offered as `mailto:` + copy. LinkedIn and GitHub are the always-visible channels.
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
+## Agent tooling (project-level)
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
-
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+- Skill: `.pi/skills/impeccable` (design review: `npx impeccable detect src/`).
+- MCP servers (`.pi/mcp.json`): `astro-docs`, `chrome-devtools` (with React DevTools tools via `react-devtools-cdt-mcp`, dev only) and `shadcn` (React Bits registry, configured in `components.json`).
+- Add a React Bits component: `npx shadcn@latest add @react-bits/<Name>-TS-CSS`, then move it into `src/components/reactbits/`.

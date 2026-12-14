@@ -1,0 +1,233 @@
+---
+import type { Copy } from '@/content';
+import { bandleboxStack, links } from '@/content/facts';
+import SectionHeading from './SectionHeading.astro';
+import Petals from './Petals.astro';
+
+interface Props {
+  copy: Copy;
+}
+
+const { copy } = Astro.props;
+const project = copy.projects[0]!;
+const summary = project.summary.frontend;
+const highlights = project.highlights.frontend;
+---
+
+<section id="projects" class="projects" aria-labelledby="projects-title">
+  <SectionHeading id="projects-title">{copy.sections.projects}</SectionHeading>
+
+  <article class="poster">
+    <div class="title">
+      <h3>{project.name}</h3>
+      <div class="petals"><Petals /></div>
+    </div>
+    <p class="kind">{project.kind}</p>
+    <p class="summary">{summary}</p>
+    <ul class="stack" role="list">
+      {bandleboxStack.frontend.map((tech) => <li>{tech}</li>)}
+    </ul>
+    <ul class="highlights" role="list">
+      {highlights.map((line) => <li>{line}</li>)}
+    </ul>
+    <a class="repo" href={links.bandlebox} target="_blank" rel="noopener noreferrer">
+      {project.status}
+      <span class="sr-only"> · {project.name}</span>
+    </a>
+  </article>
+</section>
+
+<style>
+  .projects {
+    overflow-x: clip;
+    padding: var(--space-9) var(--page-pad) var(--space-7);
+    display: grid;
+    gap: var(--space-7);
+  }
+
+  .poster {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    grid-template-areas:
+      'title highlights'
+      'kind highlights'
+      'summary highlights'
+      'stack highlights'
+      'repo highlights';
+    column-gap: var(--space-7);
+    align-items: start;
+    align-content: start;
+  }
+
+  .title {
+    grid-area: title;
+    position: relative;
+  }
+
+  .poster::before {
+    content: '';
+    position: absolute;
+    z-index: 0;
+    top: -3rem;
+    right: -4rem;
+    width: clamp(14rem, 34vw, 30rem);
+    aspect-ratio: 1;
+    border: 2px solid var(--fg);
+    border-radius: 50%;
+    background: var(--atlantic-bright);
+  }
+
+  .poster > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  h3 {
+    font-family: var(--font-display);
+    font-size: clamp(3.25rem, 11.5vw, 6rem);
+    font-weight: 800;
+    font-variation-settings: 'wdth' 100, 'opsz' 96;
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+    overflow-wrap: anywhere;
+  }
+
+  .petals {
+    position: absolute;
+    top: -2.5rem;
+    right: 0;
+    width: clamp(5rem, 13vw, 9rem);
+    aspect-ratio: 1;
+    rotate: 14deg;
+  }
+
+  .kind {
+    grid-area: kind;
+    margin-top: var(--space-3);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.125rem;
+  }
+
+  .summary {
+    grid-area: summary;
+    max-width: 34ch;
+    margin-top: var(--space-5);
+    font-family: var(--font-display);
+    font-size: clamp(1.35rem, 2.4vw, 1.875rem);
+    font-weight: 500;
+    line-height: 1.2;
+    text-wrap: pretty;
+  }
+
+  .stack {
+    grid-area: stack;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-top: var(--space-5);
+  }
+
+  .stack li {
+    padding: var(--space-1) var(--space-4);
+    border: 2px solid var(--fg);
+    border-radius: var(--radius);
+    font-weight: 700;
+    font-size: 0.95rem;
+    transition:
+      background-color 0.2s var(--ease-out),
+      color 0.2s var(--ease-out);
+  }
+
+  .stack li:hover {
+    background: var(--fg);
+    color: var(--bg);
+  }
+
+  .highlights {
+    grid-area: highlights;
+    display: grid;
+    gap: var(--space-5);
+    padding: var(--space-6);
+    border: 2px solid var(--fg);
+    border-radius: 2rem;
+    background: var(--fg);
+    color: var(--sand);
+    counter-reset: hl;
+    margin-top: var(--space-6);
+  }
+
+  .highlights li {
+    position: relative;
+    padding-left: 3.25rem;
+    font-size: clamp(1.1rem, 1.7vw, 1.35rem);
+    line-height: 1.4;
+  }
+
+  .highlights li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.1rem;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  .highlights li:nth-child(2)::before {
+    background: var(--accent-2);
+    border-radius: 50% 50% 50% 0;
+  }
+
+  .highlights li:nth-child(3)::before {
+    background: var(--accent-3);
+    border-radius: 0 50% 50% 50%;
+  }
+
+  .repo {
+    grid-area: repo;
+    justify-self: start;
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    margin-top: var(--space-5);
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+    font-weight: 700;
+    text-decoration-thickness: 2px;
+  }
+
+  .repo::after {
+    content: '';
+    width: 0.55rem;
+    height: 0.55rem;
+    margin-left: var(--space-2);
+    border-top: 2px solid currentColor;
+    border-right: 2px solid currentColor;
+    transition: translate 0.25s var(--ease-out);
+  }
+
+  .repo:hover::after {
+    translate: 3px -3px;
+  }
+
+  @media (max-width: 56rem) {
+    .poster {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: 'title' 'kind' 'summary' 'stack' 'highlights' 'repo';
+    }
+    .highlights {
+      margin-top: var(--space-6);
+    }
+    .poster::before {
+      top: auto;
+      bottom: 6rem;
+      right: -5rem;
+    }
+    .petals {
+      top: -3.5rem;
+    }
+  }
+</style>

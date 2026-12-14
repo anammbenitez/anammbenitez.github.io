@@ -1,0 +1,29 @@
+---
+/** Authored sun: a flat disc with a ring of rounded rays. */
+const rays = Array.from({ length: 16 }, (_, i) => i * 22.5);
+---
+
+<svg viewBox="-100 -100 200 200" aria-hidden="true" focusable="false">
+  <g class="rays">
+    {rays.map((angle) => <rect x="-5" y="-96" width="10" height="26" rx="5" transform={`rotate(${angle})`} />)}
+  </g>
+  <circle r="58" class="disc"></circle>
+  <circle r="58" class="outline"></circle>
+</svg>
+
+<style>
+  svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .rays rect,
+  .disc {
+    fill: var(--accent);
+  }
+  .outline {
+    fill: none;
+    stroke: var(--fg);
+    stroke-width: 2;
+  }
+</style>

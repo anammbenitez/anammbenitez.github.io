@@ -1,0 +1,35 @@
+---
+import Prompt from './Prompt.astro';
+
+interface Props {
+  id: string;
+  /** Heading text from copy.sections, rendered as a shell comment. */
+  title: string;
+  command: string;
+}
+
+const { id, title, command } = Astro.props;
+---
+
+<section id={id} aria-labelledby={`${id}-title`}>
+  <h2 id={`${id}-title`} class="comment"><span aria-hidden="true"># </span>{title}</h2>
+  <Prompt command={command} />
+  <div class="output"><slot /></div>
+</section>
+
+<style>
+  section {
+    padding-block: var(--space-6);
+    border-top: 1px solid var(--line);
+  }
+
+  .comment {
+    color: var(--fg-muted);
+    font-size: 1em;
+    font-weight: 400;
+  }
+
+  .output {
+    margin-top: var(--space-4);
+  }
+</style>

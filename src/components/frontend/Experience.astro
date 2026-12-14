@@ -1,0 +1,108 @@
+---
+import type { Copy } from '@/content';
+import SectionHeading from './SectionHeading.astro';
+
+interface Props {
+  copy: Copy;
+}
+
+const { copy } = Astro.props;
+const job = copy.jobs[0]!;
+---
+
+<section class="experience" aria-labelledby="experience-title">
+  <SectionHeading id="experience-title">{copy.sections.experience}</SectionHeading>
+  <article class="entry">
+    <div class="who">
+      <h3>{job.company}</h3>
+      <p class="role">{job.role}</p>
+      <p class="meta">
+        <span>{job.period}</span>
+        <span>{job.place}</span>
+      </p>
+    </div>
+    <div class="what">
+      <p class="summary">{job.summary}</p>
+      <ul role="list">
+        {job.bullets.map((bullet) => <li>{bullet}</li>)}
+      </ul>
+    </div>
+  </article>
+</section>
+
+<style>
+  .experience {
+    padding: var(--space-8) var(--page-pad) var(--space-9);
+    display: grid;
+    gap: var(--space-6);
+  }
+
+  .entry {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: var(--space-7);
+    padding-top: var(--space-5);
+    border-top: 2px solid var(--fg);
+  }
+
+  h3 {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4.5vw, 3rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+
+  .role {
+    margin-top: var(--space-2);
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 600;
+  }
+
+  .meta {
+    display: grid;
+    gap: var(--space-1);
+    margin-top: var(--space-4);
+    color: var(--fg-muted);
+    font-weight: 500;
+  }
+
+  .summary {
+    max-width: var(--measure);
+    font-size: 1.25rem;
+    line-height: 1.4;
+    font-weight: 500;
+  }
+
+  ul {
+    display: grid;
+    gap: var(--space-3);
+    max-width: var(--measure);
+    margin-top: var(--space-5);
+  }
+
+  li {
+    position: relative;
+    padding-left: var(--space-5);
+  }
+
+  li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.55em;
+    width: 0.65rem;
+    height: 0.65rem;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid var(--fg);
+  }
+
+  @media (max-width: 48rem) {
+    .entry {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-5);
+    }
+  }
+</style>

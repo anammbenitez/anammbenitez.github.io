@@ -1,0 +1,174 @@
+---
+import type { Copy } from '@/content';
+import HeroTitle from './HeroTitle';
+import HeroSticker from './HeroSticker';
+import StackStrip from './StackStrip';
+import SunDisc from './SunDisc.astro';
+import Wave from './Wave.astro';
+import Volcano from './Volcano.astro';
+
+interface Props {
+  copy: Copy;
+}
+
+const { copy } = Astro.props;
+const words = copy.name.split(' ');
+// "Ana María" / "Marrero Benítez": the name always has two given names and two surnames.
+const lines: [string, string] = [words.slice(0, 2).join(' '), words.slice(2).join(' ')];
+const frontend = copy.lens.frontend;
+const stack = frontend.skills.flatMap((group) => group.items);
+const stickerText = `${copy.role} · ${copy.location} · `;
+---
+
+<section class="hero">
+  <div class="sun"><SunDisc /></div>
+  <div class="volcano"><Volcano /></div>
+  <div class="copy">
+    <HeroTitle client:load lines={lines} />
+    <p class="role">{copy.role}</p>
+    <p class="tagline">{frontend.tagline}</p>
+    <p class="intro">{frontend.intro}</p>
+    <a class="cta" href="#projects">{copy.sections.projects}</a>
+  </div>
+  <div class="sticker">
+    <HeroSticker client:visible text={stickerText} size={200} />
+  </div>
+  <div class="base">
+    <div class="wave"><Wave /></div>
+    <StackStrip client:visible items={stack} />
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: 100svh;
+    padding-top: calc(var(--header-h) + var(--space-6));
+    overflow: hidden;
+  }
+
+  .sun {
+    position: absolute;
+    top: calc(var(--header-h) - 3rem);
+    right: -9rem;
+    width: min(46rem, 90vw);
+    aspect-ratio: 1;
+    z-index: 0;
+  }
+
+  .volcano {
+    position: absolute;
+    right: 6%;
+    bottom: 3.4rem;
+    width: min(20rem, 50vw);
+    aspect-ratio: 200 / 120;
+    z-index: 0;
+  }
+
+  .copy {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    gap: var(--space-4);
+    justify-items: start;
+    padding: var(--space-6) var(--page-pad) var(--space-7);
+  }
+
+  .role {
+    margin-top: var(--space-2);
+    font-family: var(--font-display);
+    font-size: clamp(1.25rem, 2.6vw, 2rem);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .tagline {
+    max-width: 24ch;
+    font-family: var(--font-display);
+    font-size: clamp(1.1rem, 2vw, 1.5rem);
+    font-weight: 500;
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+
+  .intro {
+    max-width: 52ch;
+    font-size: clamp(1rem, 1.4vw, 1.125rem);
+    color: var(--fg-muted);
+  }
+
+  .cta {
+    display: inline-flex;
+    align-items: center;
+    min-height: 3rem;
+    margin-top: var(--space-3);
+    padding: 0 var(--space-6);
+    border: 2px solid var(--fg);
+    border-radius: var(--radius);
+    background: var(--fg);
+    color: var(--bg);
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition:
+      background-color 0.25s var(--ease-out),
+      color 0.25s var(--ease-out),
+      padding 0.25s var(--ease-out);
+  }
+
+  .cta::after {
+    content: '';
+    width: 0.6rem;
+    height: 0.6rem;
+    margin-left: var(--space-3);
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(45deg) translate(-2px, -2px);
+  }
+
+  .cta:hover {
+    background: var(--accent);
+    color: var(--fg);
+    padding-inline: calc(var(--space-6) + 0.5rem);
+  }
+
+  .sticker {
+    position: absolute;
+    z-index: 2;
+    top: calc(var(--header-h) + var(--space-6));
+    right: var(--page-pad);
+    width: 200px;
+    height: 200px;
+    rotate: 8deg;
+  }
+
+  .base {
+    position: relative;
+    z-index: 1;
+  }
+
+  .wave {
+    height: 2rem;
+    margin-bottom: -1px;
+  }
+
+  @media (max-width: 40rem) {
+    .hero {
+      padding-top: calc(var(--header-h) + 8rem);
+    }
+    .sticker {
+      top: calc(var(--header-h) + var(--space-3));
+      right: var(--space-4);
+      scale: 0.65;
+      transform-origin: top right;
+    }
+    .sun {
+      right: -14rem;
+      opacity: 0.9;
+    }
+  }
+</style>

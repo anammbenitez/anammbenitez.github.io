@@ -1,0 +1,39 @@
+---
+import { splitCommand } from './format';
+
+interface Props {
+  command: string;
+}
+
+const { program, args } = splitCommand(Astro.props.command);
+---
+
+<p class="prompt">
+  <span class="ps1" aria-hidden="true">$</span>
+  <span class="program">{program}</span>
+  {args && <span class="args">{args}</span>}
+</p>
+
+<style>
+  .prompt {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 1ch;
+    margin-block: var(--space-2) var(--space-3);
+    overflow-wrap: anywhere;
+  }
+
+  .ps1 {
+    color: var(--accent-2);
+    font-weight: 700;
+  }
+
+  .program {
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  .args {
+    color: var(--fg);
+  }
+</style>

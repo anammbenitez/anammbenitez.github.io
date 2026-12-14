@@ -1,0 +1,96 @@
+---
+import type { Copy } from '@/content';
+import Section from './Section.astro';
+import { toTableName } from './format';
+
+interface Props {
+  copy: Copy;
+}
+
+const { copy } = Astro.props;
+---
+
+<Section id="stack" title={copy.sections.skills} command="cat stack.toml">
+  <div class="toml">
+    {
+      copy.lens.backend.skills.map((group) => (
+        <div class="table">
+          <p class="name">{toTableName(group.label)}</p>
+          <p class="entry">
+            <span class="field">items</span>
+            <span class="eq"> = </span>
+            <span class="list">
+              {group.items.map((item) => (
+                <span class="item">{item}</span>
+              ))}
+            </span>
+          </p>
+        </div>
+      ))
+    }
+  </div>
+</Section>
+
+<style>
+  .toml {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .name {
+    color: var(--fg-muted);
+  }
+
+  .name::before {
+    content: '[';
+  }
+
+  .name::after {
+    content: ']';
+  }
+
+  .entry {
+    display: flex;
+    align-items: baseline;
+  }
+
+  .field {
+    color: var(--accent-3);
+  }
+
+  .eq {
+    white-space: pre;
+    color: var(--fg-muted);
+  }
+
+  .list {
+    min-width: 0;
+  }
+
+  .list::before {
+    content: '[';
+    color: var(--fg-muted);
+  }
+
+  .list::after {
+    content: ']';
+    color: var(--fg-muted);
+  }
+
+  .item {
+    color: var(--accent);
+  }
+
+  .item::before {
+    content: '"';
+  }
+
+  .item::after {
+    content: '"';
+  }
+
+  .item:not(:last-child)::after {
+    content: '", ';
+    white-space: pre-wrap;
+  }
+</style>

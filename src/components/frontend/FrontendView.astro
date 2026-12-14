@@ -1,5 +1,11 @@
 ---
 import type { Copy, Locale } from '@/content';
+import Hero from './Hero.astro';
+import Projects from './Projects.astro';
+import Experience from './Experience.astro';
+import Stack from './Stack.astro';
+import Credentials from './Credentials.astro';
+import Contact from './Contact.astro';
 
 interface Props {
   copy: Copy;
@@ -10,8 +16,12 @@ const { copy } = Astro.props;
 ---
 
 <div data-view="frontend">
-  <main id="content-frontend">
-    <h1>{copy.name}</h1>
-    <p>{copy.role}</p>
+  <main>
+    <Hero copy={copy} />
+    <Projects copy={copy} />
+    <Experience copy={copy} />
+    <Stack copy={copy} />
+    <Credentials copy={copy} />
+    <Contact copy={copy} />
   </main>
 </div>

@@ -1,0 +1,140 @@
+---
+import type { Copy } from '@/content';
+import Section from './Section.astro';
+import { toDirName } from './format';
+
+interface Props {
+  copy: Copy;
+}
+
+const { copy } = Astro.props;
+const { sections } = copy;
+
+const byId = (ids: string[]) =>
+  ids.map((id) => copy.education.find((c) => c.id === id)).filter((c) => c !== undefined);
+
+const trees = [
+  { dir: toDirName(sections.education), credentials: byId(['dam', 'bachillerato']), languages: false },
+  { dir: toDirName(sections.other), credentials: byId(['anatomia', 'filosofia']), languages: true },
+];
+const command = `tree ${trees.map((t) => `${t.dir}/`).join(' ')}`;
+---
+
+<Section id="education" title={`${sections.education} · ${sections.other}`} command={command}>
+  <div class="trees">
+    {
+      trees.map((tree) => (
+        <div class="tree">
+          <p class="dir">{tree.dir}/</p>
+          <ul>
+            {tree.credentials.map((c, i) => (
+              <li class="node" data-last={i === tree.credentials.length - 1 && !tree.languages}>
+                <p class="title">{c.title}</p>
+                <p class="meta">
+                  <span class="institution">{c.institution}</span>
+                  <span class="period">{c.period}</span>
+                  {c.note && <span class="note">{c.note}</span>}
+                </p>
+              </li>
+            ))}
+            {tree.languages && (
+              <li class="node" data-last="true">
+                <p class="dir">{toDirName(sections.languages)}/</p>
+                <ul class="langs">
+                  {copy.languages.map((l) => (
+                    <li>
+                      <span class="lang">{l.label}</span>
+                      <span class="level">{l.level}</span>
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            )}
+          </ul>
+        </div>
+      ))
+    }
+  </div>
+</Section>
+
+<style>
+  .trees {
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  .dir {
+    color: var(--accent-3);
+    font-weight: 700;
+  }
+
+  .node {
+    position: relative;
+    padding-left: 5ch;
+    padding-bottom: var(--space-3);
+  }
+
+  /* Box-drawing guide: vertical rule + horizontal branch, drawn with borders. */
+  .node::before {
+    content: '';
+    position: absolute;
+    left: 1ch;
+    top: 0;
+    bottom: 0;
+    border-left: 1px solid var(--line);
+  }
+
+  .node[data-last='true']::before {
+    bottom: auto;
+    height: 0.8em;
+  }
+
+  .node::after {
+    content: '';
+    position: absolute;
+    left: 1ch;
+    top: 0.8em;
+    width: 3ch;
+    border-top: 1px solid var(--line);
+  }
+
+  .title {
+    font-weight: 700;
+    max-width: 66ch;
+    text-wrap: balance;
+  }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 2ch;
+    color: var(--fg-muted);
+  }
+
+  .institution {
+    color: var(--accent);
+  }
+
+  .note {
+    color: var(--accent-2);
+  }
+
+  .langs {
+    display: grid;
+    margin-top: var(--space-1);
+  }
+
+  .langs li {
+    display: grid;
+    grid-template-columns: 10ch auto;
+    column-gap: 2ch;
+  }
+
+  .lang {
+    color: var(--fg);
+  }
+
+  .level {
+    color: var(--accent);
+  }
+</style>

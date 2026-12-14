@@ -1,0 +1,25 @@
+---
+/** Authored volcano cone with a lava crown. */
+---
+
+<svg viewBox="0 0 200 120" aria-hidden="true" focusable="false">
+  <path class="lava" d="M82 26 Q100 12 118 26 L112 42 Q100 34 88 42 Z"></path>
+  <path class="cone" d="M8 116 L82 26 Q100 38 118 26 L192 116 Z"></path>
+</svg>
+
+<style>
+  svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .cone {
+    fill: var(--fg);
+  }
+  .lava {
+    fill: var(--accent);
+    stroke: var(--fg);
+    stroke-width: 2;
+    stroke-linejoin: round;
+  }
+</style>

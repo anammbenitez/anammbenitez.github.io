@@ -1,0 +1,13 @@
+.text {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.caret {
+  display: inline-block;
+  width: 1ch;
+  height: 1.1em;
+  margin-left: 1px;
+  vertical-align: text-bottom;
+  background: var(--fg);
+}

@@ -1,0 +1,86 @@
+---
+import type { Copy } from '@/content';
+import TypedCommand from './TypedCommand';
+
+interface Props {
+  copy: Copy;
+}
+
+const { copy } = Astro.props;
+const { lens } = copy;
+---
+
+<section id="whoami" aria-labelledby="whoami-name">
+  <p class="prompt">
+    <span class="ps1" aria-hidden="true">$</span>
+    <TypedCommand client:visible command="whoami" />
+  </p>
+  <div class="output">
+    <h1 id="whoami-name">{copy.name}</h1>
+    <dl class="fields">
+      <dt>role</dt>
+      <dd>{copy.role}</dd>
+      <dt>location</dt>
+      <dd>{copy.location}</dd>
+    </dl>
+    <p class="tagline">{lens.backend.tagline}</p>
+    <p class="intro">{lens.backend.intro}</p>
+  </div>
+</section>
+
+<style>
+  section {
+    padding-block: var(--space-6) var(--space-7);
+  }
+
+  .prompt {
+    display: flex;
+    column-gap: 1ch;
+    margin-bottom: var(--space-4);
+  }
+
+  .ps1 {
+    color: var(--accent-2);
+    font-weight: 700;
+  }
+
+  h1 {
+    color: var(--fg);
+    font-size: clamp(1.5rem, 1rem + 2.6vw, 2.75rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+
+  .fields {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    column-gap: 2ch;
+    margin-top: var(--space-4);
+  }
+
+  dt {
+    color: var(--accent-3);
+  }
+
+  dd {
+    color: var(--accent);
+  }
+
+  .tagline {
+    max-width: 60ch;
+    margin-top: var(--space-5);
+    color: var(--fg-muted);
+    text-wrap: balance;
+  }
+
+  .tagline::before {
+    content: '# ';
+  }
+
+  .intro {
+    max-width: 72ch;
+    margin-top: var(--space-3);
+  }
+</style>

@@ -1,0 +1,145 @@
+---
+import type { Copy } from '@/content';
+import { links, encodedEmail } from '@/content/facts';
+import EmailReveal from '@/components/shared/EmailReveal';
+import Section from './Section.astro';
+import { displayUrl } from './format';
+
+interface Props {
+  copy: Copy;
+}
+
+const { copy } = Astro.props;
+const { ui, contact } = copy;
+const labels = {
+  reveal: ui.revealEmail,
+  copy: ui.copyEmail,
+  copied: ui.emailCopied,
+  email: ui.emailLabel,
+};
+---
+
+<Section id="contact" title={copy.sections.contact} command="./contact --reveal">
+  <p class="lead">{contact.lead.backend}</p>
+  <p class="note">{contact.note}</p>
+  <dl class="channels">
+    <dt>linkedin</dt>
+    <dd>
+      <a href={links.linkedin} target="_blank" rel="noopener noreferrer">{displayUrl(links.linkedin)}</a>
+    </dd>
+    <dt>github</dt>
+    <dd>
+      <a href={links.github} target="_blank" rel="noopener noreferrer">{displayUrl(links.github)}</a>
+    </dd>
+    <dt>{ui.emailLabel.toLowerCase()}</dt>
+    <dd>
+      <EmailReveal client:visible encoded={encodedEmail} labels={labels} className="email" />
+    </dd>
+  </dl>
+  <p class="prompt" aria-hidden="true">
+    <span class="ps1">$</span>
+    <span class="caret"></span>
+  </p>
+</Section>
+
+<style>
+  .lead {
+    color: var(--accent);
+    font-weight: 700;
+    max-width: 66ch;
+  }
+
+  .note {
+    max-width: 66ch;
+    margin-top: var(--space-2);
+    color: var(--fg-muted);
+  }
+
+  .channels {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    column-gap: 2ch;
+    align-items: center;
+    margin-top: var(--space-4);
+  }
+
+  dt {
+    color: var(--accent-3);
+  }
+
+  dd {
+    min-width: 0;
+  }
+
+  dd a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: var(--accent);
+    overflow-wrap: anywhere;
+  }
+
+  /* EmailReveal is a React island: restyle it through the className it accepts. */
+  dd :global(.email) {
+    font-family: var(--font-mono);
+  }
+
+  dd :global(button.email),
+  dd :global(.email button) {
+    min-height: 2.75rem;
+    padding: 0 1.5ch;
+    border: 1px solid var(--accent-3);
+    border-radius: var(--radius);
+    background: none;
+    color: var(--accent-3);
+    font-family: var(--font-mono);
+    font-size: inherit;
+    font-weight: 400;
+  }
+
+  dd :global(button.email:hover),
+  dd :global(.email button:hover) {
+    background: var(--accent-3);
+    color: var(--bg);
+  }
+
+  dd :global(.email a) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: inherit;
+    font-weight: 400;
+  }
+
+  .prompt {
+    display: flex;
+    column-gap: 1ch;
+    margin-top: var(--space-6);
+  }
+
+  .ps1 {
+    color: var(--accent-2);
+    font-weight: 700;
+  }
+
+  .caret {
+    display: inline-block;
+    width: 1ch;
+    height: 1.2em;
+    background: var(--fg);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .caret {
+      animation: blink 1.1s steps(1) infinite;
+    }
+  }
+
+  @keyframes blink {
+    50% {
+      opacity: 0;
+    }
+  }
+</style>

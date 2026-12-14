@@ -1,0 +1,29 @@
+---
+/** Authored bougainvillea bloom: five overlapping flat bracts around a small centre. */
+const petals = [0, 72, 144, 216, 288];
+---
+
+<svg viewBox="-50 -50 100 100" aria-hidden="true" focusable="false">
+  {petals.map((angle) => <path d="M0 0 C-20 -14 -18 -44 0 -46 C18 -44 20 -14 0 0Z" transform={`rotate(${angle})`} />)}
+  <circle r="6"></circle>
+</svg>
+
+<style>
+  svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  path {
+    fill: var(--accent-2);
+    stroke: var(--fg);
+    stroke-width: 2;
+    stroke-linejoin: round;
+    mix-blend-mode: multiply;
+  }
+  circle {
+    fill: var(--bg);
+    stroke: var(--fg);
+    stroke-width: 2;
+  }
+</style>
