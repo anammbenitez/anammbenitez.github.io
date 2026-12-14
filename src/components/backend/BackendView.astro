@@ -34,14 +34,14 @@ const { copy, locale } = Astro.props;
     background: var(--bg);
     color: var(--fg);
     font-family: var(--font-mono);
-    font-size: clamp(0.875rem, 0.8rem + 0.3vw, 1rem);
+    font-size: clamp(0.9375rem, 0.88rem + 0.25vw, 1.0625rem);
     line-height: 1.65;
     font-variant-ligatures: none;
   }
 
   .session {
-    width: min(100%, 104ch);
+    width: min(100%, 150ch);
     margin-inline: auto;
-    padding: calc(var(--header-h) + var(--space-5)) var(--page-pad) calc(2.75rem + var(--space-7));
+    padding: calc(var(--header-h) + var(--space-4)) var(--page-pad) calc(2.75rem + var(--space-8));
   }
 </style>

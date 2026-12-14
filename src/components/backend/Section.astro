@@ -12,14 +12,19 @@ const { id, title, command } = Astro.props;
 ---
 
 <section id={id} aria-labelledby={`${id}-title`}>
-  <h2 id={`${id}-title`} class="comment"><span aria-hidden="true"># </span>{title}</h2>
-  <Prompt command={command} />
+  <header class="gutter">
+    <h2 id={`${id}-title`} class="comment"><span aria-hidden="true"># </span>{title}</h2>
+    <Prompt command={command} />
+  </header>
   <div class="output"><slot /></div>
 </section>
 
 <style>
   section {
-    padding-block: var(--space-6);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--space-5);
+    padding-block: var(--space-7);
     border-top: 1px solid var(--line);
   }
 
@@ -30,6 +35,21 @@ const { id, title, command } = Astro.props;
   }
 
   .output {
-    margin-top: var(--space-4);
+    min-width: 0;
+  }
+
+  @media (min-width: 60rem) {
+    section {
+      grid-template-columns: minmax(0, 30ch) minmax(0, 1fr);
+      column-gap: 6ch;
+      padding-block: var(--space-8);
+    }
+
+    /* The command rides in the left margin while its output scrolls past. */
+    .gutter {
+      position: sticky;
+      top: calc(var(--header-h) + var(--space-5));
+      align-self: start;
+    }
   }
 </style>

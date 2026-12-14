@@ -48,18 +48,29 @@ const windows = [
     border-top: 1px solid var(--line);
     font-family: var(--font-mono);
     font-size: 0.875rem;
+    padding-bottom: env(safe-area-inset-bottom);
   }
 
   ul {
     display: flex;
+    min-width: 0;
     overflow-x: auto;
     scrollbar-width: none;
+  }
+
+  ul::-webkit-scrollbar {
+    display: none;
+  }
+
+  li + li {
+    border-left: 1px solid var(--line);
   }
 
   a {
     display: flex;
     align-items: center;
     min-height: 2.75rem;
+    min-width: 2.75rem;
     padding-inline: 1.5ch;
     color: var(--fg-muted);
     text-decoration: none;
@@ -92,5 +103,21 @@ const windows = [
     color: var(--bg);
     font-weight: 700;
     text-transform: uppercase;
+  }
+
+  @media (min-width: 60rem) {
+    a {
+      padding-inline: 2ch;
+    }
+  }
+
+  @media (max-width: 30rem) {
+    .idx {
+      display: none;
+    }
+
+    .status {
+      font-size: 0.8125rem;
+    }
   }
 </style>

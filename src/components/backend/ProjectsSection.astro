@@ -13,42 +13,49 @@ const project = copy.projects.find((p) => p.id === 'bandlebox')!;
 ---
 
 <Section id="projects" title={copy.sections.projects} command="ls -l projects/">
-  <article>
-    <div class="row">
+  <article class="project">
+    <header class="row">
       <h3>
         <a href={links.bandlebox} target="_blank" rel="noopener noreferrer">{project.name}</a>
       </h3>
-      <span class="kind">{project.kind}</span>
-      <span class="status">{project.status}</span>
-    </div>
+      <p class="kind">{project.kind}</p>
+      <p class="status">{project.status}</p>
+    </header>
     <p class="url">{displayUrl(links.bandlebox)}</p>
     <div class="readme">
       <p class="summary">{project.summary.backend}</p>
       <ul class="checks">
         {project.highlights.backend.map((line) => <li>{line}</li>)}
       </ul>
-      <p class="stack">
-        <span class="field">stack</span><span class="eq"> = </span>
-        <span class="list">
+      <dl class="stack">
+        <dt>stack</dt>
+        <dd>
           {bandleboxStack.backend.map((tech) => <span class="tech">{tech}</span>)}
-        </span>
-      </p>
+        </dd>
+      </dl>
     </div>
   </article>
 </Section>
 
 <style>
+  .project {
+    max-width: 84ch;
+  }
+
   .row {
-    display: grid;
-    grid-template-columns: minmax(max-content, 1fr) auto auto;
-    column-gap: 3ch;
-    row-gap: var(--space-1);
+    display: flex;
+    flex-wrap: wrap;
     align-items: baseline;
+    column-gap: 3ch;
+    padding-bottom: var(--space-1);
+    border-bottom: 1px solid var(--line);
   }
 
   h3 {
-    font-size: 1em;
-    font-weight: 700;
+    flex: 1 1 auto;
+    font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+    font-weight: 800;
+    letter-spacing: -0.01em;
   }
 
   h3 a {
@@ -72,20 +79,24 @@ const project = copy.projects.find((p) => p.id === 'bandlebox')!;
   }
 
   .url {
+    margin-top: var(--space-2);
     color: var(--fg-muted);
     overflow-wrap: anywhere;
   }
 
   .readme {
-    max-width: 76ch;
-    margin-top: var(--space-4);
-    padding-left: 4ch;
+    margin-top: var(--space-5);
+  }
+
+  .summary {
+    max-width: 68ch;
   }
 
   .checks {
     display: grid;
-    gap: var(--space-2);
-    margin-top: var(--space-4);
+    gap: var(--space-3);
+    max-width: 68ch;
+    margin-top: var(--space-5);
   }
 
   .checks li {
@@ -102,56 +113,25 @@ const project = copy.projects.find((p) => p.id === 'bandlebox')!;
   }
 
   .stack {
-    display: flex;
-    align-items: baseline;
-    margin-top: var(--space-4);
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    column-gap: 3ch;
+    margin-top: var(--space-5);
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--line);
   }
 
-  .field {
+  dt {
     color: var(--accent-3);
-  }
-
-  .eq {
-    white-space: pre;
-    color: var(--fg-muted);
-  }
-
-  .list::before,
-  .list::after {
-    color: var(--fg-muted);
-  }
-
-  .list::before {
-    content: '[';
-  }
-
-  .list::after {
-    content: ']';
   }
 
   .tech {
     color: var(--accent);
   }
 
-  .tech::before {
-    content: '"';
-  }
-
-  .tech::after {
-    content: '"';
-  }
-
   .tech:not(:last-child)::after {
-    content: '", ';
+    content: ' · ';
     white-space: pre-wrap;
-  }
-
-  @media (max-width: 40rem) {
-    .row {
-      grid-template-columns: 1fr;
-    }
-    .readme {
-      padding-left: 2ch;
-    }
+    color: var(--fg-muted);
   }
 </style>

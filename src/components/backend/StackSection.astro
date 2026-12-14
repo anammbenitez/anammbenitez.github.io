@@ -11,86 +11,65 @@ const { copy } = Astro.props;
 ---
 
 <Section id="stack" title={copy.sections.skills} command="cat stack.toml">
-  <div class="toml">
+  <dl class="toml">
     {
       copy.lens.backend.skills.map((group) => (
-        <div class="table">
-          <p class="name">{toTableName(group.label)}</p>
-          <p class="entry">
-            <span class="field">items</span>
-            <span class="eq"> = </span>
-            <span class="list">
-              {group.items.map((item) => (
-                <span class="item">{item}</span>
-              ))}
-            </span>
-          </p>
+        <div class="row">
+          <dt class="name">{toTableName(group.label)}</dt>
+          <dd class="list">
+            {group.items.map((item) => (
+              <span class="item">{item}</span>
+            ))}
+          </dd>
         </div>
       ))
     }
-  </div>
+  </dl>
 </Section>
 
 <style>
   .toml {
     display: grid;
-    gap: var(--space-4);
+    max-width: 90ch;
+    border-top: 1px solid var(--line);
+  }
+
+  .row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: var(--space-3);
+    border-bottom: 1px solid var(--line);
   }
 
   .name {
-    color: var(--fg-muted);
-  }
-
-  .name::before {
-    content: '[';
-  }
-
-  .name::after {
-    content: ']';
-  }
-
-  .entry {
-    display: flex;
-    align-items: baseline;
-  }
-
-  .field {
     color: var(--accent-3);
-  }
-
-  .eq {
-    white-space: pre;
-    color: var(--fg-muted);
+    font-weight: 700;
   }
 
   .list {
     min-width: 0;
   }
 
-  .list::before {
-    content: '[';
-    color: var(--fg-muted);
-  }
-
-  .list::after {
-    content: ']';
-    color: var(--fg-muted);
-  }
-
   .item {
     color: var(--accent);
   }
 
-  .item::before {
-    content: '"';
-  }
-
-  .item::after {
-    content: '"';
-  }
-
   .item:not(:last-child)::after {
-    content: '", ';
+    content: ' · ';
     white-space: pre-wrap;
+    color: var(--fg-muted);
+  }
+
+  @media (min-width: 40rem) {
+    .row {
+      grid-template-columns: 18ch minmax(0, 1fr);
+      column-gap: 2ch;
+    }
+
+    .name::after {
+      content: ' =';
+      color: var(--fg-muted);
+      font-weight: 400;
+    }
   }
 </style>

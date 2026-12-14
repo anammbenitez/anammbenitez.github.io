@@ -1,6 +1,8 @@
 ---
 import type { Copy } from '@/content';
+import { links } from '@/content/facts';
 import TypedCommand from './TypedCommand';
+import { displayUrl } from './format';
 
 interface Props {
   copy: Copy;
@@ -22,21 +24,32 @@ const { lens } = copy;
       <dd>{copy.role}</dd>
       <dt>location</dt>
       <dd>{copy.location}</dd>
+      <dt>repo</dt>
+      <dd>
+        <a href={links.bandlebox} target="_blank" rel="noopener noreferrer">{displayUrl(links.bandlebox)}</a>
+      </dd>
     </dl>
-    <p class="tagline">{lens.backend.tagline}</p>
-    <p class="intro">{lens.backend.intro}</p>
+    <div class="text">
+      <p class="tagline">{lens.backend.tagline}</p>
+      <p class="intro">{lens.backend.intro}</p>
+    </div>
   </div>
 </section>
 
 <style>
   section {
-    padding-block: var(--space-6) var(--space-7);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--space-5);
+    padding-block: var(--space-6) var(--space-8);
   }
 
   .prompt {
     display: flex;
     column-gap: 1ch;
-    margin-bottom: var(--space-4);
+    align-self: start;
+    padding-block: var(--space-2);
+    border-block: 1px solid var(--line);
   }
 
   .ps1 {
@@ -44,20 +57,28 @@ const { lens } = copy;
     font-weight: 700;
   }
 
+  .output {
+    min-width: 0;
+  }
+
   h1 {
     color: var(--fg);
-    font-size: clamp(1.5rem, 1rem + 2.6vw, 2.75rem);
+    font-size: clamp(1.875rem, 0.9rem + 4.6vw, 4.5rem);
     font-weight: 800;
-    letter-spacing: -0.02em;
-    line-height: 1.15;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
     text-wrap: balance;
+    max-width: 16ch;
   }
 
   .fields {
     display: grid;
-    grid-template-columns: max-content 1fr;
-    column-gap: 2ch;
-    margin-top: var(--space-4);
+    grid-template-columns: max-content minmax(0, 1fr);
+    column-gap: 3ch;
+    margin-top: var(--space-6);
+    padding-block: var(--space-3);
+    border-block: 1px solid var(--line);
+    max-width: 72ch;
   }
 
   dt {
@@ -66,11 +87,23 @@ const { lens } = copy;
 
   dd {
     color: var(--accent);
+    font-weight: 700;
+    overflow-wrap: anywhere;
+  }
+
+  dd a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    margin-block: -0.5rem;
+  }
+
+  .text {
+    margin-top: var(--space-6);
   }
 
   .tagline {
     max-width: 60ch;
-    margin-top: var(--space-5);
     color: var(--fg-muted);
     text-wrap: balance;
   }
@@ -80,7 +113,16 @@ const { lens } = copy;
   }
 
   .intro {
-    max-width: 72ch;
+    max-width: 68ch;
     margin-top: var(--space-3);
+    font-size: 1.0625em;
+  }
+
+  @media (min-width: 60rem) {
+    section {
+      grid-template-columns: minmax(0, 30ch) minmax(0, 1fr);
+      column-gap: 6ch;
+      padding-block: var(--space-7) var(--space-9);
+    }
   }
 </style>

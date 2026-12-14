@@ -60,12 +60,26 @@ const command = `tree ${trees.map((t) => `${t.dir}/`).join(' ')}`;
 <style>
   .trees {
     display: grid;
-    gap: var(--space-5);
+    gap: var(--space-6);
+    max-width: 110ch;
+  }
+
+  @media (min-width: 64rem) {
+    .trees {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 4ch;
+    }
   }
 
   .dir {
     color: var(--accent-3);
     font-weight: 700;
+  }
+
+  .tree > .dir {
+    padding-bottom: var(--space-2);
+    margin-bottom: var(--space-2);
+    border-bottom: 1px solid var(--line);
   }
 
   .node {
@@ -100,7 +114,7 @@ const command = `tree ${trees.map((t) => `${t.dir}/`).join(' ')}`;
 
   .title {
     font-weight: 700;
-    max-width: 66ch;
+    max-width: 52ch;
     text-wrap: balance;
   }
 
@@ -126,7 +140,7 @@ const command = `tree ${trees.map((t) => `${t.dir}/`).join(' ')}`;
 
   .langs li {
     display: grid;
-    grid-template-columns: 10ch auto;
+    grid-template-columns: 12ch auto;
     column-gap: 2ch;
   }
 

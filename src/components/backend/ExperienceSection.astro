@@ -12,18 +12,18 @@ const job = copy.jobs[0]!;
 
 <Section id="experience" title={copy.sections.experience} command="git log --stat experience/">
   <article class="commit">
+    <header class="head">
+      <h3 class="company">{job.company}</h3>
+      <p class="period">{job.period}</p>
+    </header>
     <dl class="meta">
-      <dt>commit</dt>
-      <dd class="company">{job.company}</dd>
       <dt>Author:</dt>
       <dd>{copy.name}</dd>
-      <dt>Date:</dt>
-      <dd>{job.period}</dd>
       <dt>Place:</dt>
       <dd>{job.place}</dd>
     </dl>
     <div class="message">
-      <h3>{job.role}</h3>
+      <p class="role">{job.role}</p>
       <p class="summary">{job.summary}</p>
       <ul class="changes">
         {job.bullets.map((bullet) => <li>{bullet}</li>)}
@@ -33,41 +33,62 @@ const job = copy.jobs[0]!;
 </Section>
 
 <style>
+  .commit {
+    max-width: 84ch;
+  }
+
+  .head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    column-gap: 3ch;
+    padding-bottom: var(--space-3);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .company {
+    color: var(--accent);
+    font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+
+  .period {
+    color: var(--fg-muted);
+  }
+
   .meta {
     display: grid;
-    grid-template-columns: max-content 1fr;
+    grid-template-columns: max-content minmax(0, 1fr);
     column-gap: 2ch;
+    margin-top: var(--space-3);
   }
 
   dt {
     color: var(--accent-3);
   }
 
-  .company {
-    color: var(--accent);
-    font-weight: 700;
-  }
-
   .message {
-    max-width: 76ch;
-    margin-top: var(--space-4);
-    padding-left: 4ch;
+    margin-top: var(--space-5);
   }
 
-  h3 {
-    font-size: 1em;
+  .role {
     font-weight: 700;
+    text-wrap: balance;
   }
 
   .summary {
+    max-width: 68ch;
     margin-top: var(--space-2);
     color: var(--fg-muted);
   }
 
   .changes {
     display: grid;
-    gap: var(--space-2);
-    margin-top: var(--space-4);
+    gap: var(--space-3);
+    max-width: 68ch;
+    margin-top: var(--space-5);
   }
 
   .changes li {
