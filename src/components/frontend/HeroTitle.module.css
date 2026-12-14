@@ -1,23 +1,40 @@
+/*
+ * The name is the poster's headline. Size follows the viewport so the longest line
+ * ("Marrero Benítez", set condensed) fits from 320px up; it may wrap, it never clips.
+ */
 .title {
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
+  max-width: 100%;
   font-family: var(--font-display);
-  font-size: clamp(2.75rem, 9.6vw, 6rem);
+  font-size: clamp(2.25rem, 11vw, 6rem);
+  /* Hero.astro makes the text column a size container: the longest line is ~7.2em wide. */
+  font-size: min(6rem, 13.6cqi);
   font-weight: 800;
   font-variation-settings: 'wdth' 100, 'opsz' 96;
-  line-height: 0.92;
+  line-height: 1;
   letter-spacing: -0.035em;
-  text-wrap: balance;
 }
 
+/* SplitText clips its box (overflow hidden): pad it so accents and descenders stay inside. */
 .first,
 .second {
   display: block;
+  max-width: 100%;
+  white-space: nowrap !important;
+  padding: 0.12em 0.06em 0.16em;
+  margin: -0.12em -0.06em -0.16em;
 }
 
 .second {
   font-weight: 500;
   font-variation-settings: 'wdth' 75, 'opsz' 96;
+}
+
+/* The per-letter masks (overflow: clip) also cut accents; extend their clip box. */
+.title :global(.split-char-mask) {
+  overflow-clip-margin: 0.1em !important;
 }
 
 /* SplitText hides its text until the animation is ready; without JS that would never happen. */

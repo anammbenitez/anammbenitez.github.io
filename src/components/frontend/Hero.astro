@@ -52,9 +52,9 @@ const stickerText = `${copy.role} · ${copy.location} · `;
 
   .sun {
     position: absolute;
-    top: calc(var(--header-h) - 3rem);
-    right: -9rem;
-    width: min(46rem, 90vw);
+    top: calc(var(--header-h) - 2rem);
+    right: -8rem;
+    width: clamp(26rem, 42vw, 56rem);
     aspect-ratio: 1;
     z-index: 0;
   }
@@ -63,7 +63,7 @@ const stickerText = `${copy.role} · ${copy.location} · `;
     position: absolute;
     right: 6%;
     bottom: 3.4rem;
-    width: min(20rem, 50vw);
+    width: clamp(14rem, 22vw, 26rem);
     aspect-ratio: 200 / 120;
     z-index: 0;
   }
@@ -74,44 +74,51 @@ const stickerText = `${copy.role} · ${copy.location} · `;
     display: grid;
     gap: var(--space-4);
     justify-items: start;
+    width: min(100%, 64rem);
+    container-type: inline-size;
     padding: var(--space-6) var(--page-pad) var(--space-7);
   }
 
   .role {
-    margin-top: var(--space-2);
+    margin-top: var(--space-3);
     font-family: var(--font-display);
-    font-size: clamp(1.25rem, 2.6vw, 2rem);
+    font-size: clamp(1.375rem, 2.6vw, 2rem);
     font-weight: 700;
+    line-height: 1.15;
     letter-spacing: -0.01em;
   }
 
   .tagline {
-    max-width: 24ch;
+    max-width: 22ch;
     font-family: var(--font-display);
-    font-size: clamp(1.1rem, 2vw, 1.5rem);
-    font-weight: 500;
-    line-height: 1.2;
+    font-size: clamp(1.625rem, 3.2vw, 2.5rem);
+    font-weight: 800;
+    font-variation-settings: 'wdth' 90, 'opsz' 48;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
     text-wrap: balance;
   }
 
   .intro {
-    max-width: 52ch;
-    font-size: clamp(1rem, 1.4vw, 1.125rem);
-    color: var(--fg-muted);
+    max-width: 46ch;
+    font-size: clamp(1.125rem, 1.5vw, 1.3125rem);
+    line-height: 1.5;
+    font-weight: 500;
+    color: var(--fg);
   }
 
   .cta {
     display: inline-flex;
     align-items: center;
-    min-height: 3rem;
-    margin-top: var(--space-3);
+    min-height: 3.25rem;
+    margin-top: var(--space-4);
     padding: 0 var(--space-6);
     border: 2px solid var(--fg);
     border-radius: var(--radius);
     background: var(--fg);
     color: var(--bg);
     font-family: var(--font-display);
-    font-size: 1.125rem;
+    font-size: 1.1875rem;
     font-weight: 700;
     text-decoration: none;
     transition:
@@ -139,8 +146,8 @@ const stickerText = `${copy.role} · ${copy.location} · `;
   .sticker {
     position: absolute;
     z-index: 2;
-    top: calc(var(--header-h) + var(--space-6));
-    right: var(--page-pad);
+    top: calc(var(--header-h) + var(--space-7));
+    right: clamp(1.25rem, 30vw, 28rem);
     width: 200px;
     height: 200px;
     rotate: 8deg;
@@ -158,17 +165,29 @@ const stickerText = `${copy.role} · ${copy.location} · `;
 
   @media (max-width: 40rem) {
     .hero {
-      padding-top: calc(var(--header-h) + 8rem);
+      padding-top: calc(var(--header-h) + 9.5rem);
     }
     .sticker {
       top: calc(var(--header-h) + var(--space-3));
-      right: var(--space-4);
-      scale: 0.65;
-      transform-origin: top right;
+      right: auto;
+      left: var(--page-pad);
+      scale: 0.6;
+      transform-origin: top left;
     }
     .sun {
-      right: -14rem;
-      opacity: 0.9;
+      top: calc(var(--header-h) - 1rem);
+      right: -4.5rem;
+      width: 15rem;
+    }
+    .volcano {
+      right: -1rem;
+      bottom: 3.4rem;
+      width: 10rem;
+      opacity: 1;
+    }
+    .copy {
+      padding-top: var(--space-4);
+      padding-bottom: var(--space-6);
     }
   }
 </style>
