@@ -13,7 +13,7 @@ const { ui } = copy;
 ---
 
 <header class="bar">
-  <a class="mark" href="#top" aria-label={copy.name}>AMB</a>
+  <a class="mark" href="#top" aria-label={`AMB · ${copy.name}`}>AMB</a>
   <div class="controls">
     <ModeToggle client:load labels={{ group: ui.modeGroup, frontend: ui.frontend, backend: ui.backend }} />
     <LangSwitch current={locale} label={ui.langGroup} />

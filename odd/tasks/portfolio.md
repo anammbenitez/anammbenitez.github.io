@@ -20,7 +20,7 @@ Sources: CV + LinkedIn PDFs, github.com/anammbenitez. Decisions in `## Log`.
 - T3 (S1,S2,S3,S4,S10) Frontend view (editorial) with ReactBits pieces — worker gentle-ai-worker — verified by parent (captures 1440/390, console clean, detect clean) [done]
 - T4 (S1,S2,S3,S4) Backend view (CLI) — worker gentle-ai-worker — verified by parent [done]
 - T5 (S8) Contact block (anti-scrape email reveal, no phone) — in both views; no plain email/phone in dist HTML [done]
-- T6 (S1-S10) Verify: build OK, captures es 1440/390 both modes, impeccable detect clean; pending: EN captures, contrast spot-check [partial]
+- T6 (S1-S10) Verify: build OK, captures es 1440/390 both modes, impeccable detect clean; axe-core 0 violations (es+en, both modes, email revealed) [done]
 
 ## Log
 - L1: user's original request (see Specs S1-S6, verbatim).

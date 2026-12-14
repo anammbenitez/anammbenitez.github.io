@@ -350,6 +350,8 @@ const SplitText = ({
       };
 
       const splitInstance = new GSAPSplitText(el, {
+        // Local change: GSAP's default adds aria-label to a plain <span>, which axe flags (aria-prohibited-attr).
+        aria: 'none',
         type: splitType,
         smartWrap: true,
         autoSplit: splitType === 'lines',
