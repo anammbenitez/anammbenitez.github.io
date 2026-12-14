@@ -1,0 +1,17 @@
+---
+import type { Copy, Locale } from '@/content';
+
+interface Props {
+  copy: Copy;
+  locale: Locale;
+}
+
+const { copy } = Astro.props;
+---
+
+<div data-view="backend">
+  <main id="content-backend">
+    <h1>{copy.name}</h1>
+    <p>{copy.role}</p>
+  </main>
+</div>

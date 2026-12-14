@@ -1,0 +1,23 @@
+---
+import Base from '@/layouts/Base.astro';
+import { getCopy, type Locale } from '@/content';
+import SiteHeader from '@/components/shell/SiteHeader.astro';
+import FrontendView from '@/components/frontend/FrontendView.astro';
+import BackendView from '@/components/backend/BackendView.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = getCopy(locale);
+---
+
+<Base locale={locale} title={copy.meta.title} description={copy.meta.description}>
+  <a class="skip-link" href="#main">{copy.ui.skipToContent}</a>
+  <SiteHeader copy={copy} locale={locale} />
+  <div id="top">
+    <FrontendView copy={copy} locale={locale} />
+    <BackendView copy={copy} locale={locale} />
+  </div>
+</Base>

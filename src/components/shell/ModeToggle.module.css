@@ -1,0 +1,50 @@
+.toggle {
+  position: relative;
+  display: inline-grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 3px;
+  border: 2px solid var(--fg);
+  border-radius: var(--radius);
+  background: var(--bg);
+  font-family: var(--font-ui);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.thumb {
+  position: absolute;
+  inset-block: 3px;
+  inset-inline-start: 3px;
+  width: calc(50% - 3px);
+  border-radius: calc(var(--radius) - 2px);
+  background: var(--fg);
+  transition: transform 0.45s var(--ease-out);
+}
+
+.toggle[data-active='backend'] .thumb {
+  transform: translateX(100%);
+}
+
+.option {
+  position: relative;
+  min-width: 5.75rem;
+  min-height: 2.5rem;
+  padding: 0 var(--space-4);
+  border: 0;
+  border-radius: inherit;
+  background: none;
+  cursor: pointer;
+  color: var(--fg);
+  transition: color 0.3s var(--ease-out);
+}
+
+.option[aria-pressed='true'] {
+  color: var(--bg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .thumb,
+  .option {
+    transition: none;
+  }
+}

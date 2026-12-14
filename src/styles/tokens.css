@@ -1,0 +1,68 @@
+/*
+ * Two worlds, one island.
+ * Raw palette = the Canary Islands: sun, lava, bougainvillea, Atlantic, basalt.
+ * Frontend = the island by daylight (drenched in sun, printed in basalt ink).
+ * Backend  = the same island underground (a lava tube: basalt ground, the palette as syntax colours).
+ */
+:root {
+  /* raw palette */
+  --sol: oklch(0.84 0.17 85);
+  --sol-deep: oklch(0.76 0.16 78);
+  --lava: oklch(0.64 0.22 33);
+  --bougainvillea: oklch(0.6 0.23 5);
+  --atlantic: oklch(0.5 0.1 205);
+  --atlantic-bright: oklch(0.78 0.11 200);
+  --basalt: oklch(0.2 0.03 305);
+  --basalt-deep: oklch(0.16 0.025 305);
+  --sand: oklch(0.93 0.03 90);
+
+  /* typography */
+  --font-display: 'Bricolage Grotesque Variable', 'Helvetica Neue', Arial, sans-serif;
+  --font-body: 'Hanken Grotesk Variable', 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  /* shared scale */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+  --space-9: 7rem;
+  --measure: 62ch;
+  --page-pad: clamp(1.25rem, 4vw, 3.5rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --header-h: 4.25rem;
+}
+
+/* Semantic tokens: components read these, never the raw palette. */
+:root,
+[data-mode='frontend'] {
+  --bg: var(--sol);
+  --bg-raised: oklch(0.89 0.13 88);
+  --fg: var(--basalt);
+  --fg-muted: oklch(0.34 0.04 305);
+  --accent: var(--lava);
+  --accent-2: var(--bougainvillea);
+  --accent-3: var(--atlantic);
+  --line: var(--basalt);
+  --font-ui: var(--font-body);
+  --radius: 999px;
+  color-scheme: light;
+}
+
+[data-mode='backend'] {
+  --bg: var(--basalt-deep);
+  --bg-raised: oklch(0.23 0.03 305);
+  --fg: var(--sand);
+  --fg-muted: oklch(0.74 0.03 90);
+  --accent: var(--sol);
+  --accent-2: var(--lava);
+  --accent-3: var(--atlantic-bright);
+  --line: oklch(0.38 0.04 305);
+  --font-ui: var(--font-mono);
+  --radius: 4px;
+  color-scheme: dark;
+}
