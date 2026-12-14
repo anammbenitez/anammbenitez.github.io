@@ -1,4 +1,5 @@
 ---
+import CommandReveal from './CommandReveal';
 import { splitCommand } from './format';
 
 interface Props {
@@ -11,7 +12,6 @@ const { program, args } = splitCommand(Astro.props.command);
 <p class="mt-2 flex gap-x-[1ch] border-y border-line py-2 [overflow-wrap:anywhere]">
   <span class="font-bold text-accent-2" aria-hidden="true">$</span>
   <span class="min-w-0">
-    <span class="font-bold text-accent">{program}</span>
-    {args && <span class="text-fg"> {args}</span>}
+    <CommandReveal client:visible program={program} args={args} />
   </span>
 </p>
