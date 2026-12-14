@@ -1,109 +1,162 @@
 @import '@fontsource-variable/bricolage-grotesque';
 @import '@fontsource-variable/hanken-grotesk';
 @import '@fontsource-variable/jetbrains-mono';
-@import './tokens.css';
+@import 'tailwindcss';
+@import './frontend.css';
+@import './backend.css';
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
+/*
+ * One island, two worlds. Raw palette = the user's palette (shades 50-950).
+ * Roles: pearl-aqua = the Atlantic, bubblegum-pink = the lava sun, graphite = basalt,
+ * lavender-blush = sand, coffee-bean = volcanic earth.
+ * `static` keeps every shade in the output because the semantic tokens below read them through var().
+ */
+@theme static {
+  --color-*: initial;
+
+  --color-lavender-blush-50: #f8edee;
+  --color-lavender-blush-100: #f1dade;
+  --color-lavender-blush-200: #e2b6bc;
+  --color-lavender-blush-300: #d4919b;
+  --color-lavender-blush-400: #c66c7a;
+  --color-lavender-blush-500: #b84758;
+  --color-lavender-blush-600: #933947;
+  --color-lavender-blush-700: #6e2b35;
+  --color-lavender-blush-800: #491d23;
+  --color-lavender-blush-900: #250e12;
+  --color-lavender-blush-950: #1a0a0c;
+
+  --color-bubblegum-pink-50: #fde8e9;
+  --color-bubblegum-pink-100: #fad1d3;
+  --color-bubblegum-pink-200: #f6a2a8;
+  --color-bubblegum-pink-300: #f1747c;
+  --color-bubblegum-pink-400: #ed4551;
+  --color-bubblegum-pink-500: #e81725;
+  --color-bubblegum-pink-600: #ba121e;
+  --color-bubblegum-pink-700: #8b0e16;
+  --color-bubblegum-pink-800: #5d090f;
+  --color-bubblegum-pink-900: #2e0507;
+  --color-bubblegum-pink-950: #200305;
+
+  --color-coffee-bean-50: #f4f0f2;
+  --color-coffee-bean-100: #eae1e5;
+  --color-coffee-bean-200: #d5c3ca;
+  --color-coffee-bean-300: #c0a5b0;
+  --color-coffee-bean-400: #aa8896;
+  --color-coffee-bean-500: #956a7b;
+  --color-coffee-bean-600: #775563;
+  --color-coffee-bean-700: #5a3f4a;
+  --color-coffee-bean-800: #3c2a31;
+  --color-coffee-bean-900: #1e1519;
+  --color-coffee-bean-950: #150f11;
+
+  --color-graphite-50: #f3f2f2;
+  --color-graphite-100: #e6e5e5;
+  --color-graphite-200: #cdcbcb;
+  --color-graphite-300: #b4b1b1;
+  --color-graphite-400: #9b9797;
+  --color-graphite-500: #827d7d;
+  --color-graphite-600: #686464;
+  --color-graphite-700: #4e4b4b;
+  --color-graphite-800: #343232;
+  --color-graphite-900: #1a1919;
+  --color-graphite-950: #121111;
+
+  --color-pearl-aqua-50: #ebf9f7;
+  --color-pearl-aqua-100: #d7f4ef;
+  --color-pearl-aqua-200: #afe9e0;
+  --color-pearl-aqua-300: #88ddd0;
+  --color-pearl-aqua-400: #60d2c1;
+  --color-pearl-aqua-500: #38c7b1;
+  --color-pearl-aqua-600: #2d9f8e;
+  --color-pearl-aqua-700: #22776a;
+  --color-pearl-aqua-800: #165047;
+  --color-pearl-aqua-900: #0b2823;
+  --color-pearl-aqua-950: #081c19;
+
+  --font-display: 'Bricolage Grotesque Variable', 'Helvetica Neue', Arial, sans-serif;
+  --font-body: 'Hanken Grotesk Variable', 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-html {
-  background: var(--bg);
-  color: var(--fg);
-  font-family: var(--font-body);
-  -webkit-text-size-adjust: 100%;
-  scroll-padding-top: calc(var(--header-h) + var(--space-5));
+/* Semantic tokens: components use bg-bg, text-fg, text-muted, bg-raised, border-line, text-accent(-2|-3), font-ui, rounded-ui. */
+:root,
+[data-mode='frontend'] {
+  --bg: var(--color-pearl-aqua-300);
+  --bg-raised: var(--color-pearl-aqua-200);
+  --fg: var(--color-graphite-950);
+  --fg-muted: var(--color-graphite-800);
+  --accent: var(--color-bubblegum-pink-500);
+  --accent-2: var(--color-coffee-bean-600);
+  --accent-3: var(--color-lavender-blush-200);
+  --line: var(--color-graphite-950);
+  --ui-font: var(--font-body);
+  --ui-radius: 999px;
+  color-scheme: light;
 }
 
-@media (prefers-reduced-motion: no-preference) {
+[data-mode='backend'] {
+  --bg: var(--color-graphite-950);
+  --bg-raised: var(--color-graphite-900);
+  --fg: var(--color-lavender-blush-100);
+  --fg-muted: var(--color-graphite-300);
+  --accent: var(--color-pearl-aqua-400);
+  --accent-2: var(--color-bubblegum-pink-300);
+  --accent-3: var(--color-lavender-blush-300);
+  --line: var(--color-graphite-700);
+  --ui-font: var(--font-mono);
+  --ui-radius: 4px;
+  color-scheme: dark;
+}
+
+:root {
+  --header-h: 4.25rem;
+  --page-pad: clamp(1.25rem, 4vw, 3.5rem);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-raised: var(--bg-raised);
+  --color-fg: var(--fg);
+  --color-muted: var(--fg-muted);
+  --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
+  --color-accent-3: var(--accent-3);
+  --color-line: var(--line);
+  --font-ui: var(--ui-font);
+  --radius-ui: var(--ui-radius);
+}
+
+@layer base {
   html {
-    scroll-behavior: smooth;
+    @apply bg-bg font-body text-fg;
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: calc(var(--header-h) + 1.5rem);
   }
-}
 
-body {
-  margin: 0;
-  min-height: 100dvh;
-  background: var(--bg);
-  color: var(--fg);
-  line-height: 1.55;
-  -webkit-font-smoothing: antialiased;
-}
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
 
-h1,
-h2,
-h3,
-p,
-ul,
-ol,
-dl,
-dd,
-figure {
-  margin: 0;
-}
+  body {
+    @apply min-h-dvh bg-bg leading-[1.55] text-fg antialiased;
+  }
 
-ul,
-ol {
-  padding: 0;
-  list-style: none;
-}
+  a {
+    text-underline-offset: 0.2em;
+  }
 
-img,
-svg {
-  display: block;
-  max-width: 100%;
-}
+  ::selection {
+    @apply bg-accent text-bg;
+  }
 
-button {
-  font: inherit;
-  color: inherit;
-}
-
-a {
-  color: inherit;
-  text-underline-offset: 0.2em;
-}
-
-::selection {
-  background: var(--accent);
-  color: var(--bg);
-}
-
-:focus-visible {
-  outline: 3px solid var(--accent-2);
-  outline-offset: 3px;
-}
-
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-
-.skip-link {
-  position: fixed;
-  top: var(--space-3);
-  left: var(--space-3);
-  z-index: 100;
-  padding: var(--space-2) var(--space-4);
-  background: var(--fg);
-  color: var(--bg);
-  transform: translateY(-200%);
-}
-
-.skip-link:focus {
-  transform: none;
-}
-
-/* One world at a time. Both are in the HTML (SEO, no-JS), CSS shows the active one. */
-[data-mode='frontend'] [data-view='backend'],
-[data-mode='backend'] [data-view='frontend'] {
-  display: none;
+  :focus-visible {
+    @apply outline-[3px] outline-offset-[3px] outline-accent-2;
+  }
 }
 
 /* Mode switch: a circular reveal growing from the toggle (set in lib/mode.ts). */

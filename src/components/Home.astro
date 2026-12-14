@@ -14,7 +14,10 @@ const copy = getCopy(locale);
 ---
 
 <Base locale={locale} title={copy.meta.title} description={copy.meta.description}>
-  <a class="skip-link" href="#main">{copy.ui.skipToContent}</a>
+  <a
+    class="fixed left-3 top-3 z-[100] -translate-y-[200%] bg-fg px-4 py-2 text-bg focus:translate-y-0"
+    href="#main"
+  >{copy.ui.skipToContent}</a>
   <SiteHeader copy={copy} locale={locale} />
   <div id="top">
     <div id="main" tabindex="-1">
