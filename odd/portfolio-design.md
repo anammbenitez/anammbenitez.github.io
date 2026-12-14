@@ -33,6 +33,6 @@ Content must be fully readable without JS and under `prefers-reduced-motion`.
 
 ## Both
 - WCAG AA contrast, visible focus (global `:focus-visible` exists), 44px touch targets, responsive from 320px to 1920px, no horizontal scroll.
-- Landmarks: each view has ONE `<main>`. Ids must be unique in the HTML, so frontend uses `id="main-frontend"` and backend `id="main-backend"`. The skip link in Home.astro targets `#main`; the parent will retarget it, do not touch Home.astro.
+- Landmarks: each view has ONE `<main>` and NO id on it. `Home.astro` wraps both views in `<div id="main">`, which the skip link targets. Do not touch Home.astro.
 - Craft rules: read `.pi/skills/impeccable/reference/craft-floor.md` before editing UI. Refused: eyebrow/kicker labels above headings, section numbers, same-size icon+heading+text card grids, nested cards, gradient text, hard offset shadows, glass-as-decoration, emoji/unicode as icons, side-stripe borders.
 - Fonts banned as own-voice: Fraunces, Playfair, Inter, Space Grotesk/Mono, IBM Plex, DM Sans, Instrument Sans, Outfit, etc. Use only the installed ones.

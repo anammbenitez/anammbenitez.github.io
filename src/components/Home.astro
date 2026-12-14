@@ -17,7 +17,9 @@ const copy = getCopy(locale);
   <a class="skip-link" href="#main">{copy.ui.skipToContent}</a>
   <SiteHeader copy={copy} locale={locale} />
   <div id="top">
-    <FrontendView copy={copy} locale={locale} />
-    <BackendView copy={copy} locale={locale} />
+    <div id="main" tabindex="-1">
+      <FrontendView copy={copy} locale={locale} />
+      <BackendView copy={copy} locale={locale} />
+    </div>
   </div>
 </Base>
