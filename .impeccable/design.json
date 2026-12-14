@@ -224,6 +224,17 @@
       "grid": "minmax(page-pad,1fr) 40rem 40rem minmax(page-pad,1fr) from 64rem",
       "rowGap": "56px mobile / none desktop (spacing is 100px bottom padding inside the panes)",
       "hero": "title band exempt from row rhythm"
+    },
+    "componentArchitecture": {
+      "location": "src/components/ui/",
+      "note": "21 content-agnostic primitives plus classes.ts own every class string; story, evidence and edition components only compose them (Edition.astro is data-driven from one rows array; Pair.astro composes SectionHeader, Pane and Disclosure); no class string is written twice."
+    },
+    "languageSwitch": {
+      "files": [
+        "src/lib/lang-swap.ts",
+        "src/components/shell/LangSwitch.astro"
+      ],
+      "behaviour": "Clicking ES / EN does not navigate: the prefetched other-language page patches text and differing attributes in place (header, sections, scroll and the EmailReveal island are never reloaded). Links stay real links (/ and /en/, hreflang); on structural mismatch, modifier-click or no JS it falls back to navigation. EmailReveal reads labels from [data-email-labels] and the portfolio:langchange event."
     }
   },
   "components": [
@@ -231,7 +242,7 @@
       "name": "Primary Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "Solid ink button (Contacto, project repo link); hover fills slate.",
+      "description": "Solid ink button (Contacto, project repo link); hover fills slate. Implemented by ui/Button.astro (buttonStyles.ink).",
       "html": "<div class=\"ds-fe\"><a class=\"ds-btn\" href=\"#\">Contacto</a></div>",
       "css": ".ds-fe{background:#fbfbf9;color:#1a1a1a;font-family:'Hanken Grotesk Variable','Helvetica Neue',Arial,sans-serif;padding:24px}.ds-fe *{box-sizing:border-box}.ds-btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border:1px solid #1a1a1a;background:#1a1a1a;color:#fbfbf9;font:600 16px 'Hanken Grotesk Variable',Arial,sans-serif;text-decoration:none;transition:background-color .15s,border-color .15s}.ds-btn:hover{background:#3b5573;border-color:#3b5573}.ds-btn:focus-visible{outline:3px solid #3b5573;outline-offset:3px}.ds-btn:active{background:#1a1a1a}"
     },
@@ -239,7 +250,7 @@
       "name": "Ghost Button",
       "kind": "button",
       "refersTo": "button-ghost",
-      "description": "Outlined 44px button for reveal and copy in the contact evidence; fills ink on hover.",
+      "description": "Outlined 44px button for reveal and copy in the contact evidence; fills ink on hover. Implemented by buttonStyles.ghost in ui/classes.ts.",
       "html": "<div class=\"ds-fe\"><button class=\"ds-ghost\">Show email</button></div>",
       "css": ".ds-fe{background:#fbfbf9;color:#1a1a1a;font-family:'Hanken Grotesk Variable','Helvetica Neue',Arial,sans-serif;padding:24px}.ds-fe *{box-sizing:border-box}.ds-ghost{min-height:44px;padding:0 16px;border:1px solid #4d5560;background:transparent;color:#1a1a1a;font:600 16px 'Hanken Grotesk Variable',Arial,sans-serif;cursor:pointer}.ds-ghost:hover{background:#1a1a1a;color:#fbfbf9}.ds-ghost:focus-visible{outline:3px solid #3b5573;outline-offset:3px}.ds-ghost:active{background:#1a1a1a;color:#fbfbf9}"
     },
@@ -247,7 +258,7 @@
       "name": "Section Header Band",
       "kind": "custom",
       "refersTo": "section-header",
-      "description": "The section name alone at 32px over a hairline; no numeral.",
+      "description": "The section name alone at 32px over a hairline; no numeral. Implemented by ui/SectionHeader.astro.",
       "html": "<div class=\"ds-fe\"><div class=\"ds-band\"><h2 class=\"ds-name\">Experiencia</h2></div></div>",
       "css": ".ds-fe{background:#fbfbf9;color:#1a1a1a;font-family:'Hanken Grotesk Variable','Helvetica Neue',Arial,sans-serif;padding:24px}.ds-fe *{box-sizing:border-box}.ds-band{display:flex;align-items:baseline;gap:16px;padding:20px 0;border-bottom:1px solid #d6d6cf}.ds-name{margin:0;font-family:'EB Garamond Variable','Iowan Old Style',Georgia,serif;font-size:32px;line-height:1;font-weight:500;letter-spacing:-.01em}"
     },
@@ -255,7 +266,7 @@
       "name": "Evidence Pane",
       "kind": "custom",
       "refersTo": "pane-evidence",
-      "description": "No background; continuous left hairline gutter and 100px bottom padding inside the pane; Hanken apparatus rows.",
+      "description": "No background; continuous left hairline gutter and 100px bottom padding inside the pane; Hanken apparatus rows. Implemented by ui/Pane.astro (kind=apparatus).",
       "html": "<div class=\"ds-fe\" style=\"padding:0\"><div class=\"ds-ev\"><ul class=\"ds-list\"><li>Row of evidence one</li><li>Row of evidence two</li></ul></div></div>",
       "css": ".ds-fe{background:#fbfbf9;color:#1a1a1a;font-family:'Hanken Grotesk Variable','Helvetica Neue',Arial,sans-serif;padding:24px}.ds-fe *{box-sizing:border-box}.ds-ev{border-left:1px solid #d6d6cf;padding:28px 24px 100px 40px;font-size:16px;line-height:1.625}.ds-list{list-style:none;margin:0;padding:0;border-top:1px solid #d6d6cf;border-bottom:1px solid #d6d6cf}.ds-list li{padding:8px 0}.ds-list li+li{border-top:1px solid #d6d6cf}"
     },
@@ -263,7 +274,7 @@
       "name": "Title Page Intro",
       "kind": "custom",
       "refersTo": "button-primary",
-      "description": "Name, role, location and the Contacto button; the paragraph carries a rubric drop initial.",
+      "description": "Name, role, location and the Contacto button; the paragraph carries a rubric drop initial. Implemented by story/Title.astro composing ui/Heading, Paragraph, Meta and Button.",
       "html": "<div class=\"ds-fe\"><h1 class=\"ds-t\">Ana María Marrero Benítez</h1><p class=\"ds-role\">Developer</p><p class=\"ds-loc\">Canarias</p><p class=\"ds-drop\">Texto de presentación con inicial capitular.</p></div>",
       "css": ".ds-fe{background:#fbfbf9;color:#1a1a1a;font-family:'Hanken Grotesk Variable','Helvetica Neue',Arial,sans-serif;padding:24px}.ds-fe *{box-sizing:border-box}.ds-t{margin:0;font-family:'EB Garamond Variable','Iowan Old Style',Georgia,serif;font-size:48px;line-height:.95;font-weight:500;letter-spacing:-.02em}.ds-role{margin:24px 0 0;font-size:16px;font-weight:500;color:#4d5560}.ds-loc{margin:8px 0 0;font-size:15px;color:#3b5573}.ds-drop{margin:24px 0 0;font-family:'EB Garamond Variable','Iowan Old Style',Georgia,serif;font-size:20px;line-height:1.7}.ds-drop::first-letter{float:left;margin-right:6px;font-size:3.6em;line-height:.94;color:#b0261e}"
     },
@@ -271,7 +282,7 @@
       "name": "Mobile Disclosure",
       "kind": "custom",
       "refersTo": "pane-evidence",
-      "description": "CSS-only evidence toggle with an authored chevron (mobile); the pane has a top hairline and no tint.",
+      "description": "CSS-only evidence toggle with an authored chevron (mobile); the pane has a top hairline and no tint. Implemented by ui/Disclosure.astro.",
       "html": "<div class=\"ds-fe\"><label class=\"ds-disc\">Ver detalle técnico<svg viewBox=\"0 0 20 20\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"square\" aria-hidden=\"true\"><path d=\"M4 7.5l6 6 6-6\"/></svg></label></div>",
       "css": ".ds-fe{background:#fbfbf9;color:#1a1a1a;font-family:'Hanken Grotesk Variable','Helvetica Neue',Arial,sans-serif;padding:24px}.ds-fe *{box-sizing:border-box}.ds-disc{border-top:1px solid #d6d6cf;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:44px;padding:8px 0;font-size:14px;font-weight:600;cursor:pointer}.ds-disc:hover{color:#b0261e}"
     },
@@ -279,7 +290,7 @@
       "name": "Header Link",
       "kind": "nav",
       "refersTo": "nav-link",
-      "description": "Muted section link in the fixed header; hover goes to ink.",
+      "description": "Muted section link in the fixed header; hover goes to ink. Implemented by shell/SiteHeader.astro (not a ui primitive).",
       "html": "<div class=\"ds-fe\"><a class=\"ds-nav\" href=\"#\">Proyectos</a></div>",
       "css": ".ds-fe{background:#fbfbf9;color:#1a1a1a;font-family:'Hanken Grotesk Variable','Helvetica Neue',Arial,sans-serif;padding:24px}.ds-fe *{box-sizing:border-box}.ds-nav{display:inline-flex;align-items:center;min-height:44px;padding:0 8px;font-size:14px;font-weight:600;color:#4d5560;text-decoration:none}.ds-nav:hover{color:#1a1a1a}.ds-nav:focus-visible{outline:3px solid #3b5573;outline-offset:3px}"
     },
@@ -287,7 +298,7 @@
       "name": "Margin Link",
       "kind": "link",
       "refersTo": "link-slate",
-      "description": "Slate underlined link with a 44px hit area; hover goes to ink.",
+      "description": "Slate underlined link with a 44px hit area; hover goes to ink. Implemented by ui/TextLink.astro (linkStyle in ui/classes.ts).",
       "html": "<div class=\"ds-fe\"><a class=\"ds-link\" href=\"#\">github.com/example</a></div>",
       "css": ".ds-fe{background:#fbfbf9;color:#1a1a1a;font-family:'Hanken Grotesk Variable','Helvetica Neue',Arial,sans-serif;padding:24px}.ds-fe *{box-sizing:border-box}.ds-link{display:inline-flex;align-items:center;min-height:44px;color:#3b5573;text-decoration:underline;text-underline-offset:.2em}.ds-link:hover{color:#1a1a1a}.ds-link:focus-visible{outline:3px solid #3b5573;outline-offset:3px}"
     }
@@ -323,7 +334,9 @@
       "**Do** put the space between rows on mobile only (3.5rem); on desktop the spacing is padding inside the panes (6.25rem at the bottom) so the gutter line is continuous, and keep contents inside rows compact.",
       "**Do** keep labels at 13px or larger, targets at least 44px (`min-h-11`), the focus ring 3px slate with 3px offset.",
       "**Do** keep the evidence readable without JS (the disclosure is a CSS checkbox).",
-      "**Do** give the title page one solid-ink \"Contacto\" button (`min-h-12`)."
+      "**Do** give the title page one solid-ink \"Contacto\" button (`min-h-12`).",
+      "**Do** keep new text inside the existing DOM structure so the in-place language swap works; both languages must render the same tree.",
+      "**Do** build new UI from the `ui/` primitives and put any shared class string in a primitive or `classes.ts`."
     ],
     "donts": [
       "**Don't** add tinted or grey column backgrounds, or leave a blank strip under a column (row spacing is padding inside the panes).",
@@ -333,7 +346,9 @@
       "**Don't** add cards, shadows, gradients, rounded containers, monospace or a terminal costume.",
       "**Don't** reintroduce the aqua poster look or ReactBits-style extras.",
       "**Don't** add tracked uppercase eyebrow or kicker labels; labels are sentence case with no letter-spacing.",
-      "**Don't** publish the email address in HTML."
+      "**Don't** publish the email address in HTML.",
+      "**Don't** render language-specific structure or extra elements in only one language; a differing tree makes the swap fall back to a full navigation.",
+      "**Don't** write a class string a second time or put content into a `ui/` primitive."
     ]
   }
 }

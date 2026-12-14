@@ -218,6 +218,8 @@ Rhythm: on mobile space goes between rows (3.5rem, 56px, `mt-14`); from 64rem th
 
 Mobile evidence disclosure: a hidden checkbox plus a 44px label ("Ver detalle técnico", `copy.ui.detail`) with an authored SVG chevron that rotates 180° when open; the evidence stays in the DOM and works without JS. From 64rem the control is hidden and the evidence always shows.
 
+Language switch: the ES / EN links are real links (`/` and `/en/`, hreflang kept), but a plain click does not navigate. `src/lib/lang-swap.ts`, wired from `src/components/shell/LangSwitch.astro`, prefetches the other page and patches only the text (and differing attributes) in place, so the header, sections, scroll position and the hydrated email island are never reloaded. If the two trees do not match it falls back to a normal navigation; modifier-clicks and no-JS use the link as is. `EmailReveal` reads its labels from a `[data-email-labels]` wrapper and a `portfolio:langchange` event.
+
 Shared: header 4rem and fixed, page padding `clamp(1.25rem, 5vw, 4rem)`, header and footer content aligned to an 80rem centered measure, `scroll-padding` for the header, `100dvh` minimum. Breakpoints used: 26rem (monogram hides below), 30rem (evidence rows), 40rem (`sm`, 640px) and 64rem (`lg`, 1024px), plus xl (1280px) for gutters.
 
 ## Elevation & Depth
@@ -229,6 +231,10 @@ Flat. No shadows. Depth is hairline rules only: no tinted or grey column backgro
 Square. Buttons have 0 radius and 1px borders. No pills, no cards, no circles, no rounded surfaces. Links are underlined with a 0.2em offset. The chevron is stroked square-cap at 2px.
 
 ## Components
+
+**Component architecture.** The UI lives in `src/components/ui/`: 21 content-agnostic primitives (Button, TextLink, Heading, GroupHeading, Paragraph, Standfirst, DropInitial, Meta, MetaLine, InlineList, Entry, RuleList/RuleItem/RuleRow, TermList/Term, Labelled, SectionHeader, Pane, Disclosure) plus `classes.ts` with the shared class fragments. Primitives own every class string and know no content; the story, evidence and edition components only compose them; `Edition.astro` is data-driven from one `rows` array and `Pair.astro` composes SectionHeader, Pane and Disclosure. No class string is written twice: if two components need it, it moves into a primitive or `classes.ts`.
+
+Component to primitive: Primary button = `ui/Button.astro` (`buttonStyles.ink`); Ghost button = `buttonStyles.ghost` in `ui/classes.ts` (handed to the email island as `emailControls`); Section header band = `ui/SectionHeader.astro`; Story and Evidence panes = `ui/Pane.astro` (`kind="text"` / `"apparatus"`); Mobile disclosure = `ui/Disclosure.astro`; Title page = `story/Title.astro` composing Heading, Paragraph, Meta and Button; Links = `ui/TextLink.astro` (`linkStyle` in `classes.ts`); Header link = `shell/SiteHeader.astro` (not a ui primitive); the story and evidence rows use Entry, RuleList/RuleItem/RuleRow, TermList/Term, Labelled and InlineList.
 
 **Header.** Fixed, 4rem, ground colour, bottom hairline. Left: AMB monogram (hidden under 26rem). Section links in Hanken 14px muted (hover ink) from 64rem. Right: on mobile a "Contacto" link, always the ES / EN switch (current one ink with a 2px rubric underline).
 
@@ -261,6 +267,8 @@ Square. Buttons have 0 radius and 1px borders. No pills, no cards, no circles, n
 - **Do** keep labels at 13px or larger, targets at least 44px (`min-h-11`), the focus ring 3px slate with 3px offset.
 - **Do** keep the evidence readable without JS (the disclosure is a CSS checkbox).
 - **Do** give the title page one solid-ink "Contacto" button (`min-h-12`).
+- **Do** keep new text inside the existing DOM structure so the in-place language swap works; both languages must render the same tree.
+- **Do** build new UI from the `ui/` primitives and put any shared class string in a primitive or `classes.ts`.
 
 ### Don't:
 - **Don't** use red for anything other than the drop initial, the selection and the language underline.
@@ -271,6 +279,8 @@ Square. Buttons have 0 radius and 1px borders. No pills, no cards, no circles, n
 - **Don't** reintroduce the aqua poster look or ReactBits-style extras.
 - **Don't** add tracked uppercase eyebrow or kicker labels; labels are sentence case with no letter-spacing.
 - **Don't** publish the email address in HTML.
+- **Don't** render language-specific structure or extra elements in only one language; a differing tree makes the swap fall back to a full navigation.
+- **Don't** write a class string a second time or put content into a `ui/` primitive.
 
 ## Open questions
 - Palette direction was left open by the user; the current values are the build's, not a confirmed brand palette.
