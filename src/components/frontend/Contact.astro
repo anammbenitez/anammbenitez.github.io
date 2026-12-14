@@ -4,6 +4,7 @@ import { encodedEmail, links } from '@/content/facts';
 import EmailReveal from '@/components/shared/EmailReveal';
 import SectionHeading from './SectionHeading.astro';
 import Wave from './Wave.astro';
+import Magnet from '@/components/reactbits/Magnet';
 
 interface Props {
   copy: Copy;
@@ -16,6 +17,8 @@ const labels = {
   copied: copy.ui.emailCopied,
   email: copy.ui.emailLabel,
 };
+// A light pull toward the pointer; Magnet turns itself off for touch and reduced motion.
+const pull = { innerClassName: 'flex', magnetStrength: 6, maxOffset: 8, padding: 40 };
 const link =
   'inline-flex min-h-11 items-center rounded-ui border-2 border-fg px-6 font-display font-bold text-fg no-underline transition-colors duration-200 ease-out hover:bg-fg hover:text-bubblegum-pink-400';
 const button =
@@ -30,16 +33,22 @@ const emailClasses = {
 <section class="border-t-2 border-fg bg-bubblegum-pink-400" aria-labelledby="contact-title">
   <div class="relative -mt-8 h-8"><Wave /></div>
   <div class="grid justify-items-start gap-6 px-(--page-pad) py-(--section-y)">
-    <SectionHeading id="contact-title">{copy.sections.contact}</SectionHeading>
+    <SectionHeading id="contact-title" text={copy.sections.contact} />
     <p
       class="max-w-[18ch] font-display text-[clamp(2.25rem,6vw,4.5rem)] leading-none font-extrabold tracking-[-0.03em] text-balance [font-variation-settings:'wdth'_90,'opsz'_72]"
     >
       {copy.contact.lead.frontend}
     </p>
     <div class="flex flex-wrap items-center gap-3">
-      <EmailReveal client:visible encoded={encodedEmail} labels={labels} classes={emailClasses} />
-      <a class={link} href={links.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
-      <a class={link} href={links.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+      <Magnet client:visible {...pull}>
+        <EmailReveal client:visible encoded={encodedEmail} labels={labels} classes={emailClasses} />
+      </Magnet>
+      <Magnet client:visible {...pull}>
+        <a class={link} href={links.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </Magnet>
+      <Magnet client:visible {...pull}>
+        <a class={link} href={links.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+      </Magnet>
     </div>
     <p class="max-w-[52ch] text-lg font-medium">{copy.contact.note}</p>
   </div>

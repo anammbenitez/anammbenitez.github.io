@@ -6,6 +6,7 @@ import Experience from './Experience.astro';
 import Stack from './Stack.astro';
 import Credentials from './Credentials.astro';
 import Contact from './Contact.astro';
+import CurvedLoop from '@/components/reactbits/CurvedLoop';
 
 interface Props {
   copy: Copy;
@@ -13,6 +14,7 @@ interface Props {
 }
 
 const { copy } = Astro.props;
+const tagline = copy.lens.frontend.tagline;
 ---
 
 <!-- One vertical rhythm for every section: generous above the heading, tighter below it. -->
@@ -24,6 +26,22 @@ const { copy } = Astro.props;
     <Hero copy={copy} />
     <Projects copy={copy} />
     <Experience copy={copy} />
+    <!-- Poster divider: decorative repeat of the tagline (real text lives in the hero). -->
+    <div class="overflow-hidden border-y-2 border-fg bg-bubblegum-pink-400 text-fg" aria-hidden="true">
+      <CurvedLoop
+        client:visible
+        decorative
+        interactive={false}
+        marqueeText={tagline}
+        separator="·"
+        shape="wave"
+        curveAmount={60}
+        fontSize={80}
+        fontWeight={800}
+        speed={1.2}
+        className="font-display"
+      />
+    </div>
     <Stack copy={copy} />
     <Credentials copy={copy} />
     <Contact copy={copy} />

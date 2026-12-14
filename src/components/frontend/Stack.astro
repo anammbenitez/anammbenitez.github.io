@@ -16,7 +16,7 @@ const hover = ['hover:text-bubblegum-pink-300', 'hover:text-pearl-aqua-400', 'ho
   class="grid gap-(--heading-gap) bg-graphite-950 px-(--page-pad) py-(--section-y) text-lavender-blush-100"
   aria-labelledby="stack-title"
 >
-  <SectionHeading id="stack-title">{copy.sections.skills}</SectionHeading>
+  <SectionHeading id="stack-title" text={copy.sections.skills} />
   <div class="grid gap-6">
     {
       groups.map((group, index) => (

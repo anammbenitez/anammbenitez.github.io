@@ -11,7 +11,7 @@ const job = copy.jobs[0]!;
 ---
 
 <section class="grid gap-(--heading-gap) px-(--page-pad) py-(--section-y)" aria-labelledby="experience-title">
-  <SectionHeading id="experience-title">{copy.sections.experience}</SectionHeading>
+  <SectionHeading id="experience-title" text={copy.sections.experience} />
   <article
     class="grid grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] gap-x-18 gap-y-12 rounded-[2rem] border-2 border-fg bg-raised p-12 max-md:grid-cols-[minmax(0,1fr)] max-md:gap-8 max-md:rounded-3xl max-md:p-6"
   >

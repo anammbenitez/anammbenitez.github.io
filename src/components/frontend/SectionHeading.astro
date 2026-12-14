@@ -1,14 +1,12 @@
 ---
+import SectionTitle from './SectionTitle';
+
 interface Props {
   id: string;
+  text: string;
 }
-const { id } = Astro.props;
+const { id, text } = Astro.props;
 ---
 
 <!-- One scale for every section; a keyline runs on to the page edge like a poster rule. -->
-<h2
-  id={id}
-  class="flex items-center gap-6 font-display text-[clamp(2.5rem,6vw,4.5rem)] leading-none font-extrabold tracking-[-0.03em] text-balance [font-variation-settings:'wdth'_90,'opsz'_72] after:h-0.5 after:flex-[1_1_2rem] after:bg-current after:content-['']"
->
-  <slot />
-</h2>
+<SectionTitle client:visible id={id} text={text} />

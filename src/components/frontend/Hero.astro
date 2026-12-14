@@ -6,6 +6,7 @@ import StackStrip from './StackStrip';
 import SunDisc from './SunDisc.astro';
 import Wave from './Wave.astro';
 import Volcano from './Volcano.astro';
+import Magnet from '@/components/reactbits/Magnet';
 
 interface Props {
   copy: Copy;
@@ -50,16 +51,17 @@ const stickerText = `${copy.role} · ${copy.location} · `;
     <p class="max-w-[46ch] text-[clamp(1.125rem,1.5vw,1.3125rem)] leading-normal font-medium text-fg">
       {frontend.intro}
     </p>
-    <a
-      class="mt-4 inline-flex min-h-13 items-center rounded-ui border-2 border-fg bg-fg px-8 font-display text-[1.1875rem] font-bold text-bg no-underline transition-[background-color,color,padding] duration-250 ease-out hover:bg-bubblegum-pink-400 hover:px-10 hover:text-fg"
-      href="#projects"
-    >
-      {copy.sections.projects}
-      <svg class="ml-3 size-3" viewBox="0 0 12 12" fill="none" aria-hidden="true" focusable="false">
-        <path d="M1.5 3.5 6 8l4.5-4.5" class="stroke-current stroke-2"></path>
-      </svg>
-    </a
-    >
+    <Magnet client:visible wrapperClassName="mt-4" innerClassName="flex" magnetStrength={5} maxOffset={10} padding={48}>
+      <a
+        class="inline-flex min-h-13 items-center rounded-ui border-2 border-fg bg-fg px-8 font-display text-[1.1875rem] font-bold text-bg no-underline transition-[background-color,color,padding] duration-250 ease-out hover:bg-bubblegum-pink-400 hover:px-10 hover:text-fg"
+        href="#projects"
+      >
+        {copy.sections.projects}
+        <svg class="ml-3 size-3" viewBox="0 0 12 12" fill="none" aria-hidden="true" focusable="false">
+          <path d="M1.5 3.5 6 8l4.5-4.5" class="stroke-current stroke-2"></path>
+        </svg>
+      </a>
+    </Magnet>
   </div>
   <div
     class="absolute top-[calc(var(--header-h)+3rem)] right-[clamp(1.25rem,30vw,28rem)] z-2 size-[200px] rotate-8 max-sm:top-[calc(var(--header-h)+0.75rem)] max-sm:right-auto max-sm:left-(--page-pad) max-sm:origin-top-left max-sm:scale-60"
