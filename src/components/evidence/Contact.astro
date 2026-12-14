@@ -1,0 +1,41 @@
+---
+import type { Copy } from '@/content';
+import { links, encodedEmail } from '@/content/facts';
+import EmailReveal from '@/components/shared/EmailReveal';
+
+interface Props {
+  copy: Copy;
+}
+
+const { copy } = Astro.props;
+const { ui, contact } = copy;
+const displayUrl = (url: string) => url.replace(/^https?:\/\//, '');
+const button =
+  'min-h-11 cursor-pointer border border-muted bg-transparent px-4 font-ui text-base font-semibold text-fg hover:bg-fg hover:text-bg';
+const emailClasses = {
+  reveal: button,
+  revealed: 'inline-flex flex-wrap items-center gap-3',
+  address: 'inline-flex min-h-11 items-center font-ui text-base text-accent-2 underline [overflow-wrap:anywhere] hover:text-fg',
+  copy: button,
+};
+const labels = { reveal: ui.revealEmail, copy: ui.copyEmail, copied: ui.emailCopied, email: ui.emailLabel };
+const link =
+  'inline-flex min-h-11 items-center text-accent-2 underline [overflow-wrap:anywhere] hover:text-fg';
+const row = 'grid items-center gap-x-4 border-t border-rule min-[30rem]:grid-cols-[6rem_minmax(0,1fr)]';
+---
+
+<p class="font-text text-xl leading-snug font-semibold">{contact.lead.backend}</p>
+<dl class="mt-3 border-b border-rule font-ui text-base">
+  <div class={row}>
+    <dt class="font-semibold text-accent-2">LinkedIn</dt>
+    <dd><a class={link} href={links.linkedin} target="_blank" rel="noopener noreferrer">{displayUrl(links.linkedin)}</a></dd>
+  </div>
+  <div class={row}>
+    <dt class="font-semibold text-accent-2">GitHub</dt>
+    <dd><a class={link} href={links.github} target="_blank" rel="noopener noreferrer">{displayUrl(links.github)}</a></dd>
+  </div>
+  <div class={row}>
+    <dt class="font-semibold text-accent-2">{ui.emailLabel}</dt>
+    <dd class="py-1"><EmailReveal client:visible encoded={encodedEmail} labels={labels} classes={emailClasses} /></dd>
+  </div>
+</dl>

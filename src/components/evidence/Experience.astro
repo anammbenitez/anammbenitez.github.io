@@ -1,0 +1,13 @@
+---
+import type { Copy } from '@/content';
+
+interface Props {
+  copy: Copy;
+}
+
+const job = Astro.props.copy.jobs[0]!;
+---
+
+<ul class="divide-y divide-rule border-y border-rule font-ui text-base leading-relaxed">
+  {job.bullets.map((bullet) => <li class="py-2">{bullet}</li>)}
+</ul>
