@@ -4,7 +4,7 @@ interface Props {
   id: string;
   /** Shared key used by the shell to keep the reader's place when toggling. */
   section: 'intro' | 'projects' | 'stack' | 'education' | 'contact';
-  /** Paragraph number of the shared reference scheme. */
+  /** Section number, consecutive within this view. */
   num: number;
   /** Visible heading. Omit when the section is headed by something else (the title page). */
   label?: string;

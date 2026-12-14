@@ -5,16 +5,20 @@ primary_target: "src/pages/index.astro"
 related_targets: ["src/pages/en/index.astro"]
 ---
 
-# Surface brief: portfolio home (both worlds)
-Mode: Experience (portfolio, the artifact leads). Audience: recruiters + project clients skimming fast. Job: understand role, proof (BandleBox, Bitbox ETL plan), background as asset, contact.
-Constraints: concept island/two worlds is binding; content only from src/content; email stays hidden; WCAG AA; works without JS and reduced motion.
-Redesign = refine execution to a professional level. Keep sibling relationship and installed fonts. Palette is the user's (lavender-blush, bubblegum-pink, coffee-bean, graphite, pearl-aqua); all styling in Tailwind utilities.
-Open decisions: none.
+# Surface brief: portfolio home (both views), replacement world
+Mode: Experience (portfolio, the work leads). Audience: recruiters and project clients skimming fast. Success: they conclude she is a solid, reliable developer, then contact her.
+Binding: Frontend/Backend toggle; coherent siblings with different styles AND a different subset of real information in each view; content only from src/content; email hidden until click; WCAG AA; readable without JS and under reduced motion. Palette and the island concept are NOT binding (user, replacement round). The previous aqua poster + terminal look and its ReactBits extras were rejected: anti-reference, remove their use.
+User chose: Critical edition (pick card).
 
 ## Direction contract
-THESIS: One island, two readings. Frontend is a sun-printed poster where type is the illustration; backend is the same island underground, read as one real terminal session. Refuses cream+serif+terracotta, card grids, and fake-hacker costume.
-OWN-WORLD: Frontend: drenched pearl-aqua ground, graphite ink, bubblegum-pink/coffee-bean/lavender-blush as flat spot colours, 2px keylines, authored SVG (sun, wave, volcano, petals). Backend: graphite-950 ground, lavender-blush text, JetBrains Mono, palette as syntax colours, 1px rules, box-drawing.
-STORY: Visitor knows in one viewport who she is and what she does, sees BandleBox as proof, reads the unusual background as an asset, and finds contact without effort.
-FIRST VIEWPORT: Frontend: full name legible and never clipped, set at poster scale across two lines, role line, one-sentence lens intro at a readable size (>=1.125rem), primary action to projects, sun/volcano as the illustration behind or beside; stack strip along the bottom. Backend: prompt + name large, role/location key-value block, intro, status line; wider two-zone layout on desktop.
-FORM: Poster (frontend) and terminal session (backend); seed: none (pinned) "manteniendo la coherencia" / "Concepto isla + dos mundos".
+THESIS: One text, two layers. Frontend is the clean reading edition of Ana María; Backend is the apparatus criticus beneath it: the notes that prove every claim. Refuses the terminal costume, the poster and the portfolio-card template.
+OWN-WORLD: Shared system: numbered sections (consecutive within each view), a rubric red used only for numerals and initials, small caps for labels, hairline rules, a margin column. Frontend: white page (#fbfbf9) with ink (#1a1a1a), marginal notes in slate (#3b5573), rubric #b0261e, reading text in EB Garamond, labels in Hanken Grotesk. Backend: the same edition set as the apparatus: ink ground (#14171c), pale text (#e7e5de), rubric lifted to #e0594f, slate lifted to #8fb0d4, dense two-column entries in Hanken Grotesk with tabular numerals, no monospace costume.
+STORY: The visitor reads who she is as a text (clear, quiet, authoritative), then flips to the apparatus and finds the evidence behind each paragraph: Bitbox ETL plan, BandleBox rules engine and tests, stack by area, formation. Both views carry the same section keys (data-section), so the toggle keeps the reader in place.
+FIRST VIEWPORT: Frontend: title page. Name set large as the title (EB Garamond, roman, tight, never clipped), role as a small-caps subtitle, location in the margin, the intro as paragraph 1 with a rubric drop initial, one marginal note column with the GitHub and LinkedIn links, header with the toggle. Backend: apparatus page. Name small as the running head, a two-column dense list of entries keyed to numbered sections, the first entries (Bitbox, BandleBox) visible without scrolling on desktop.
+FORM: critical edition (reading text + apparatus), position 1 in the re-rolled hand (pick card chosen by the user); seed:1222cff1b7d0ef08.
 FINISH: "unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance"
+
+## Content split (user-confirmed)
+Frontend sections: presentación, proyecto (BandleBox interface side), stack de interfaz, otros títulos, contacto.
+Backend sections: presentación, experiencia (Bitbox), proyecto (BandleBox engineering side), stack (lenguajes, backend, datos, operaciones, IA), formación, contacto.
+Shared keys (data-section): intro, projects, stack, education (frontend 'otros títulos' / backend formación), contact. Section numbers are consecutive within each view (frontend 1-5, backend 1-6); they are not shared across views. Toggling keeps the reader at the same data-section when it exists in the other view.

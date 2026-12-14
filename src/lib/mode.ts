@@ -6,7 +6,7 @@ export const MODE_STORAGE_KEY = 'portfolio:mode';
 export const MODE_QUERY_PARAM = 'mode';
 const MODE_EVENT = 'portfolio:modechange';
 
-/** Reference numbers shared by both views, in reading order (`data-section` on each section). */
+/** Section keys shared by both views, in reading order (`data-section` on each section). */
 const SECTION_ORDER = ['intro', 'projects', 'experience', 'stack', 'education', 'contact'] as const;
 
 export const isMode = (value: unknown): value is Mode =>

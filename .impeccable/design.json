@@ -1,0 +1,472 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-14T12:38:59Z",
+  "title": "Design System: Ana María Bayona, critical edition",
+  "extensions": {
+    "colorMeta": {
+      "page": {
+        "role": "neutral",
+        "displayName": "Page",
+        "canonical": "#fbfbf9",
+        "tonalRamp": [
+          "#1a1a1a",
+          "#4d5560",
+          "#8a8f94",
+          "#b8bab4",
+          "#d6d6cf",
+          "#e8e8e2",
+          "#f1f1ec",
+          "#fbfbf9"
+        ]
+      },
+      "page-raised": {
+        "role": "neutral",
+        "displayName": "Raised Page",
+        "canonical": "#f1f1ec",
+        "tonalRamp": [
+          "#1a1a1a",
+          "#4d5560",
+          "#8a8f94",
+          "#b8bab4",
+          "#d6d6cf",
+          "#e8e8e2",
+          "#f1f1ec",
+          "#fbfbf9"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#1a1a1a",
+        "tonalRamp": [
+          "#1a1a1a",
+          "#3a3a3a",
+          "#5a5a5a",
+          "#7c7c7c",
+          "#9e9e9e",
+          "#c0c0bc",
+          "#dededa",
+          "#f1f1ec"
+        ]
+      },
+      "ink-muted": {
+        "role": "neutral",
+        "displayName": "Ink Muted",
+        "canonical": "#4d5560",
+        "tonalRamp": [
+          "#1f242a",
+          "#2e343b",
+          "#4d5560",
+          "#6b737d",
+          "#8a919a",
+          "#a9aeb5",
+          "#c8ccd0",
+          "#e6e8ea"
+        ]
+      },
+      "rubric": {
+        "role": "primary",
+        "displayName": "Rubric",
+        "canonical": "#b0261e",
+        "tonalRamp": [
+          "#3d0f0b",
+          "#5e1511",
+          "#850f19",
+          "#b0261e",
+          "#c8594f",
+          "#dc8a82",
+          "#ecbab5",
+          "#f8e1de"
+        ]
+      },
+      "slate": {
+        "role": "secondary",
+        "displayName": "Margin Slate",
+        "canonical": "#3b5573",
+        "tonalRamp": [
+          "#142030",
+          "#1e3045",
+          "#2a4260",
+          "#3b5573",
+          "#5e7a98",
+          "#869db6",
+          "#b0c0d2",
+          "#dbe3ec"
+        ]
+      },
+      "hairline-strong": {
+        "role": "neutral",
+        "displayName": "Line",
+        "canonical": "#1a1a1a",
+        "tonalRamp": [
+          "#1a1a1a",
+          "#1a1a1a",
+          "#1a1a1a",
+          "#1a1a1a",
+          "#1a1a1a",
+          "#1a1a1a",
+          "#1a1a1a",
+          "#1a1a1a"
+        ]
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#d6d6cf",
+        "tonalRamp": [
+          "#1a1a1a",
+          "#4d5560",
+          "#8a8f94",
+          "#b0b0aa",
+          "#d6d6cf",
+          "#e4e4de",
+          "#eeeee9",
+          "#f6f6f2"
+        ]
+      },
+      "apparatus-ground": {
+        "role": "neutral",
+        "displayName": "Apparatus Ground",
+        "canonical": "#14171c",
+        "tonalRamp": [
+          "#0b0d10",
+          "#14171c",
+          "#1b1f26",
+          "#2a3039",
+          "#3a4150",
+          "#5a6270",
+          "#a3a8b0",
+          "#e7e5de"
+        ]
+      },
+      "apparatus-raised": {
+        "role": "neutral",
+        "displayName": "Apparatus Raised",
+        "canonical": "#1b1f26",
+        "tonalRamp": [
+          "#0b0d10",
+          "#14171c",
+          "#1b1f26",
+          "#2a3039",
+          "#3a4150",
+          "#5a6270",
+          "#a3a8b0",
+          "#e7e5de"
+        ]
+      },
+      "apparatus-text": {
+        "role": "neutral",
+        "displayName": "Apparatus Text",
+        "canonical": "#e7e5de",
+        "tonalRamp": [
+          "#14171c",
+          "#3a4150",
+          "#5a6270",
+          "#7f858d",
+          "#a3a8b0",
+          "#c4c3bd",
+          "#e7e5de",
+          "#f5f4f0"
+        ]
+      },
+      "apparatus-muted": {
+        "role": "neutral",
+        "displayName": "Apparatus Muted",
+        "canonical": "#a3a8b0",
+        "tonalRamp": [
+          "#14171c",
+          "#2a3039",
+          "#3a4150",
+          "#5a6270",
+          "#7f858d",
+          "#a3a8b0",
+          "#c4c7cc",
+          "#e7e5de"
+        ]
+      },
+      "rubric-lifted": {
+        "role": "primary",
+        "displayName": "Lifted Rubric",
+        "canonical": "#e0594f",
+        "tonalRamp": [
+          "#4a1511",
+          "#7a211b",
+          "#a8352c",
+          "#c9453c",
+          "#e0594f",
+          "#eb857d",
+          "#f3b1ac",
+          "#fbdedb"
+        ]
+      },
+      "slate-lifted": {
+        "role": "secondary",
+        "displayName": "Lifted Slate",
+        "canonical": "#8fb0d4",
+        "tonalRamp": [
+          "#1d2c3d",
+          "#31475f",
+          "#4c6a8c",
+          "#6b8bb0",
+          "#8fb0d4",
+          "#aec7e0",
+          "#cddcec",
+          "#eaf0f7"
+        ]
+      },
+      "apparatus-line": {
+        "role": "neutral",
+        "displayName": "Apparatus Line",
+        "canonical": "#3a4150",
+        "tonalRamp": [
+          "#14171c",
+          "#1f242c",
+          "#2a3039",
+          "#3a4150",
+          "#505868",
+          "#6b7384",
+          "#8a91a0",
+          "#b0b5c0"
+        ]
+      },
+      "apparatus-hairline": {
+        "role": "neutral",
+        "displayName": "Apparatus Hairline",
+        "canonical": "#2a3039",
+        "tonalRamp": [
+          "#0b0d10",
+          "#14171c",
+          "#1b1f26",
+          "#2a3039",
+          "#3a4150",
+          "#505868",
+          "#6b7384",
+          "#8a91a0"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "title": {
+        "displayName": "Title",
+        "purpose": "Frontend name on the title page."
+      },
+      "display": {
+        "displayName": "Display",
+        "purpose": "Project name and large Garamond lines."
+      },
+      "reading": {
+        "displayName": "Reading",
+        "purpose": "Frontend paragraphs and lists."
+      },
+      "standfirst": {
+        "displayName": "Standfirst",
+        "purpose": "Italic slate tagline."
+      },
+      "numeral": {
+        "displayName": "Numeral",
+        "purpose": "Oldstyle rubric section numeral (Frontend)."
+      },
+      "entry-title": {
+        "displayName": "Entry Title",
+        "purpose": "Backend company and project names."
+      },
+      "apparatus-body": {
+        "displayName": "Apparatus Body",
+        "purpose": "Backend text."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Tracked uppercase section headings and terms, 13px minimum in both views."
+      },
+      "margin-note": {
+        "displayName": "Margin Note",
+        "purpose": "Marginal notes in slate."
+      },
+      "control": {
+        "displayName": "Control",
+        "purpose": "Buttons and the mode toggle."
+      },
+      "credential-lead": {
+        "displayName": "Credential Lead",
+        "purpose": "Lead formation title (DAM) in the Frontend education section."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Declared theme easing token (--ease-out)."
+      },
+      {
+        "name": "mode-crossfade",
+        "value": "250ms (view transition on root)",
+        "purpose": "Frontend/Backend switch; skipped under prefers-reduced-motion or without startViewTransition."
+      },
+      {
+        "name": "colour-transition",
+        "value": "150ms",
+        "purpose": "Hover colour changes on links and buttons."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "narrow-hide-monogram",
+        "value": "416px"
+      },
+      {
+        "name": "contact-rows",
+        "value": "480px"
+      },
+      {
+        "name": "stack-terms",
+        "value": "640px (40rem)"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
+    ],
+    "focusRing": {
+      "value": "3px solid var(--accent-2), offset 3px",
+      "purpose": "Single focus ring in both views."
+    },
+    "modes": {
+      "frontend": "data-mode=frontend, light reading edition",
+      "backend": "data-mode=backend, dark apparatus"
+    }
+  },
+  "components": [
+    {
+      "name": "Mode Toggle",
+      "kind": "nav",
+      "refersTo": "mode-toggle-option",
+      "description": "Two-segment switch in the header with a muted (ink-muted) border; the pressed segment inverts.",
+      "html": "<div class=\"ds-fe\"><div class=\"ds-toggle\" role=\"group\"><button class=\"ds-toggle-b\" aria-pressed=\"true\">Frontend</button><button class=\"ds-toggle-b\" aria-pressed=\"false\">Backend</button></div></div>",
+      "css": ".ds-fe{background:#fbfbf9;color:#1a1a1a;font-family:'Hanken Grotesk Variable','Helvetica Neue',Arial,sans-serif;padding:24px}.ds-fe *{box-sizing:border-box}.ds-toggle{display:inline-flex;border:1px solid #4d5560;font-size:14px;font-weight:600}.ds-toggle-b{min-height:44px;min-width:96px;padding:0 16px;border:0;background:transparent;color:#1a1a1a;cursor:pointer;font:inherit}.ds-toggle-b:hover{background:#f1f1ec}.ds-toggle-b[aria-pressed=true]{background:#1a1a1a;color:#fbfbf9}.ds-toggle-b:focus-visible{outline:3px solid #3b5573;outline-offset:3px}"
+    },
+    {
+      "name": "Reveal Button (Frontend)",
+      "kind": "button",
+      "refersTo": "button-reveal-frontend",
+      "description": "Solid ink button that reveals the email on click.",
+      "html": "<div class=\"ds-fe\"><button class=\"ds-reveal\">Show email</button></div>",
+      "css": ".ds-fe{background:#fbfbf9;color:#1a1a1a;font-family:'Hanken Grotesk Variable','Helvetica Neue',Arial,sans-serif;padding:24px}.ds-fe *{box-sizing:border-box}.ds-reveal{min-height:48px;padding:0 24px;border:1px solid #1a1a1a;background:#1a1a1a;color:#fbfbf9;font:600 16px 'Hanken Grotesk Variable',Arial,sans-serif;cursor:pointer;transition:background-color .15s,border-color .15s}.ds-reveal:hover{background:#3b5573;border-color:#3b5573}.ds-reveal:focus-visible{outline:3px solid #3b5573;outline-offset:3px}.ds-reveal:active{background:#1a1a1a}"
+    },
+    {
+      "name": "Copy Button (Frontend)",
+      "kind": "button",
+      "refersTo": "button-copy-frontend",
+      "description": "Ghost companion to the reveal button; fills ink on hover.",
+      "html": "<div class=\"ds-fe\"><button class=\"ds-copy\">Copy</button></div>",
+      "css": ".ds-fe{background:#fbfbf9;color:#1a1a1a;font-family:'Hanken Grotesk Variable','Helvetica Neue',Arial,sans-serif;padding:24px}.ds-fe *{box-sizing:border-box}.ds-copy{min-height:48px;padding:0 24px;border:1px solid #1a1a1a;background:transparent;color:#1a1a1a;font:600 16px 'Hanken Grotesk Variable',Arial,sans-serif;cursor:pointer;transition:background-color .15s}.ds-copy:hover{background:#1a1a1a;color:#fbfbf9}.ds-copy:focus-visible{outline:3px solid #3b5573;outline-offset:3px}.ds-copy:active{background:#3a3a3a;color:#fbfbf9}"
+    },
+    {
+      "name": "Primary Action (Backend)",
+      "kind": "button",
+      "refersTo": "button-primary-intro-backend",
+      "description": "Solid light-ink Contacto button on the apparatus title page; 2px radius.",
+      "html": "<div class=\"ds-be\"><a class=\"ds-pa\" href=\"#\">Contacto</a></div>",
+      "css": ".ds-be{background:#14171c;color:#e7e5de;font-family:'Hanken Grotesk Variable','Helvetica Neue',Arial,sans-serif;padding:24px}.ds-be *{box-sizing:border-box}.ds-pa{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border:1px solid #e7e5de;border-radius:2px;background:#e7e5de;color:#14171c;font:600 16px 'Hanken Grotesk Variable',Arial,sans-serif;text-decoration:none;transition:background-color .15s,border-color .15s}.ds-pa:hover{background:#8fb0d4;border-color:#8fb0d4}.ds-pa:focus-visible{outline:3px solid #8fb0d4;outline-offset:3px}.ds-pa:active{background:#aec7e0}"
+    },
+    {
+      "name": "Apparatus Button",
+      "kind": "button",
+      "refersTo": "button-apparatus",
+      "description": "Slate outlined button in the Backend.",
+      "html": "<div class=\"ds-be\"><button class=\"ds-abtn\">Show email</button></div>",
+      "css": ".ds-be{background:#14171c;color:#e7e5de;font-family:'Hanken Grotesk Variable','Helvetica Neue',Arial,sans-serif;padding:24px}.ds-be *{box-sizing:border-box}.ds-abtn{min-height:44px;padding:0 16px;border:1px solid #8fb0d4;border-radius:2px;background:transparent;color:#8fb0d4;font:700 16px 'Hanken Grotesk Variable',Arial,sans-serif;cursor:pointer}.ds-abtn:hover{background:#8fb0d4;color:#14171c}.ds-abtn:focus-visible{outline:3px solid #8fb0d4;outline-offset:3px}.ds-abtn:active{background:#aec7e0;color:#14171c}"
+    },
+    {
+      "name": "Section Header (Frontend)",
+      "kind": "custom",
+      "refersTo": "section-label",
+      "description": "Rubric oldstyle numeral with a tracked uppercase label over a hairline rule.",
+      "html": "<div class=\"ds-fe\"><div class=\"ds-fsec\"><span class=\"ds-fnum\">1</span><h2 class=\"ds-flab\">Project</h2></div></div>",
+      "css": ".ds-fe{background:#fbfbf9;color:#1a1a1a;font-family:'Hanken Grotesk Variable','Helvetica Neue',Arial,sans-serif;padding:24px}.ds-fe *{box-sizing:border-box}.ds-fsec{display:flex;align-items:baseline;gap:12px;border-top:1px solid #d6d6cf;padding-top:24px}.ds-fnum{font-family:'EB Garamond Variable',Georgia,serif;font-size:30px;line-height:1;color:#b0261e;font-variant-numeric:oldstyle-nums}.ds-flab{margin:0;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#4d5560}"
+    },
+    {
+      "name": "Section Header (Backend)",
+      "kind": "custom",
+      "refersTo": "section-label",
+      "description": "Bold rubric tabular numeral with a small uppercase label over a hairline.",
+      "html": "<div class=\"ds-be\"><div class=\"ds-bsec\"><span class=\"ds-bnum\">2</span><h2 class=\"ds-blab\">Experience</h2></div></div>",
+      "css": ".ds-be{background:#14171c;color:#e7e5de;font-family:'Hanken Grotesk Variable','Helvetica Neue',Arial,sans-serif;padding:24px}.ds-be *{box-sizing:border-box}.ds-bsec{display:flex;align-items:baseline;gap:12px;border-top:1px solid #2a3039;padding-top:16px}.ds-bnum{font-size:20px;line-height:1;font-weight:700;color:#e0594f;font-variant-numeric:tabular-nums}.ds-blab{margin:0;font-size:13px;font-weight:400;letter-spacing:.025em;text-transform:uppercase;color:#a3a8b0}"
+    },
+    {
+      "name": "Title Page Intro",
+      "kind": "custom",
+      "refersTo": "title",
+      "description": "Frontend name, role, first paragraph with a rubric drop initial, and the primary Contacto button.",
+      "html": "<div class=\"ds-fe\"><h1 class=\"ds-title\">Ana María Bayona</h1><p class=\"ds-role\">Developer</p><p class=\"ds-para\">A reliable developer who builds systems end to end and explains the work as plainly as she writes it.</p><a class=\"ds-cta\" href=\"#\">Contacto</a></div>",
+      "css": ".ds-fe{background:#fbfbf9;color:#1a1a1a;font-family:'Hanken Grotesk Variable','Helvetica Neue',Arial,sans-serif;padding:24px}.ds-fe *{box-sizing:border-box}.ds-title{margin:0;font-family:'EB Garamond Variable',Georgia,serif;font-size:64px;line-height:.95;font-weight:500;letter-spacing:-.02em;max-width:14ch}.ds-role{margin:20px 0 0;font-size:15px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#4d5560}.ds-para{margin:32px 0 0;max-width:62ch;font-family:'EB Garamond Variable',Georgia,serif;font-size:22px;line-height:1.55}.ds-para::first-letter{float:left;margin:4px 12px 0 0;font-size:4.6em;line-height:.78;color:#b0261e}.ds-cta{display:inline-flex;align-items:center;min-height:48px;margin-top:32px;padding:0 24px;border:1px solid #1a1a1a;background:#1a1a1a;color:#fbfbf9;font:600 16px 'Hanken Grotesk Variable',Arial,sans-serif;text-decoration:none;transition:background-color .15s,border-color .15s}.ds-cta:hover{background:#3b5573;border-color:#3b5573}.ds-cta:focus-visible{outline:3px solid #3b5573;outline-offset:3px}.ds-cta:active{background:#1a1a1a}"
+    },
+    {
+      "name": "Credentials (Frontend)",
+      "kind": "custom",
+      "refersTo": "credential-lead",
+      "description": "Lead formation title at 2rem, then a smaller \"otros títulos\" group at 1.5rem.",
+      "html": "<div class=\"ds-fe\"><h3 class=\"ds-cl\">Desarrollo de Aplicaciones Multiplataforma</h3><p class=\"ds-cn\">Institución · 2022–2024</p><h3 class=\"ds-co\">Otros títulos</h3><h4 class=\"ds-cs\">Anatomía</h4></div>",
+      "css": ".ds-fe{background:#fbfbf9;color:#1a1a1a;font-family:'Hanken Grotesk Variable','Helvetica Neue',Arial,sans-serif;padding:24px}.ds-fe *{box-sizing:border-box}.ds-cl{margin:0;max-width:30ch;font-family:'EB Garamond Variable',Georgia,serif;font-size:32px;line-height:1.1;font-weight:500;text-wrap:balance}.ds-cn{margin:8px 0 0;font-size:15px;color:#3b5573;font-variant-numeric:tabular-nums}.ds-co{margin:40px 0 12px;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#4d5560}.ds-cs{margin:0;max-width:30ch;font-family:'EB Garamond Variable',Georgia,serif;font-size:24px;line-height:1.15;font-weight:500}"
+    },
+    {
+      "name": "Margin Link",
+      "kind": "custom",
+      "refersTo": "link-slate",
+      "description": "Slate underlined link with a 44px hit area.",
+      "html": "<div class=\"ds-fe\"><a class=\"ds-link\" href=\"#\">GitHub</a></div>",
+      "css": ".ds-fe{background:#fbfbf9;color:#1a1a1a;font-family:'Hanken Grotesk Variable','Helvetica Neue',Arial,sans-serif;padding:24px}.ds-fe *{box-sizing:border-box}.ds-link{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:#3b5573;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em;transition:color .15s}.ds-link:hover{color:#1a1a1a}.ds-link:focus-visible{outline:3px solid #3b5573;outline-offset:3px}.ds-link:active{color:#b0261e}"
+    },
+    {
+      "name": "Apparatus Entry",
+      "kind": "card",
+      "refersTo": "section-backend",
+      "description": "Backend entry: Garamond title, slate role, muted period, hairline-divided notes.",
+      "html": "<div class=\"ds-be\"><article><h3 class=\"ds-et\">Bitbox</h3><p class=\"ds-er\">Developer</p><p class=\"ds-ep\">2024 · Madrid</p><ul class=\"ds-el\"><li>ETL plan for a data migration.</li><li>Rules covered by tests.</li></ul></article></div>",
+      "css": ".ds-be{background:#14171c;color:#e7e5de;font-family:'Hanken Grotesk Variable','Helvetica Neue',Arial,sans-serif;padding:24px}.ds-be *{box-sizing:border-box}.ds-et{margin:0;font-family:'EB Garamond Variable',Georgia,serif;font-size:24px;line-height:1.15;font-weight:600}.ds-er{margin:4px 0 0;font-weight:700;color:#8fb0d4}.ds-ep{margin:0;color:#a3a8b0;font-variant-numeric:tabular-nums}.ds-el{margin:12px 0 0;padding:0;list-style:none;max-width:68ch;border-top:1px solid #2a3039;border-bottom:1px solid #2a3039}.ds-el li{padding:8px 0}.ds-el li+li{border-top:1px solid #2a3039}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Critical Edition",
+    "overview": "One text, two layers. The Frontend is the clean reading edition of Ana María: a white page, ink type, quiet and authoritative. The Backend is the *apparatus criticus* beneath it: the same edition set on an ink ground, carrying the notes that prove each claim (Bitbox, BandleBox, stack by area, formation). Both views are modes of one system, switched by `data-mode` on `<html>`; they differ in ground, density, layout and type roles, and share the scaffolding of an edition.\n\nWhat is shared: numbered sections, consecutive within each view (Frontend 1 to 5: intro, projects, stack, education, contact; Backend 1 to 6: intro, experience, projects, stack, education, contact; the number is a rubric numeral in each section header), rubric red used only for numerals, the drop initial and selection, uppercase tracked labels, hairline rules between sections and entries, slate for marginalia and links, a 44px minimum target (`min-h-11`), and one focus ring (3px slate, 3px offset). Toggling keeps the reader's place through each section's `data-section` key (the nearest later, then earlier, section when the other view lacks it), not through the numbers, which differ between views. The crossfade is 250ms and skipped under reduced motion.\n\nWhat differs: the Frontend sits on `#fbfbf9`, is sparse, and is read in EB Garamond at 20 to 24px with a 16rem margin column for notes. The Backend sits on `#14171c`, is dense, runs two columns of entries from 64rem, and is set in Hanken Grotesk with tabular numerals; Garamond appears there only for names and entry titles. No monospace, no terminal costume.\n\nRejected and absent from the build: the earlier aqua poster and terminal look, ReactBits-style extras, cards, shadows, gradients, rounded surfaces.",
+    "keyCharacteristics": [
+      "Rubric red appears only as a number, a drop initial, a selection and an underline on the current language.",
+      "Structure comes from hairline rules and whitespace, never from boxes.",
+      "Two grounds, one scheme: numerals, labels and rules behave the same in both, each view numbered from 1 on its own.",
+      "Each title page carries one solid-ink \"Contacto\" button that jumps to the contact section.",
+      "Motion is a single 250ms root crossfade and 150ms colour transitions."
+    ],
+    "rules": [
+      {
+        "name": "The Rubric Rule",
+        "body": "Red is for numerals, the drop initial and the selection, and nothing else.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Annotator Rule",
+        "body": "Everything that is a note, link or term is slate; nothing else takes that colour.",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "**Do** number sections consecutively within each view (Frontend 1 to 5, Backend 1 to 6) and give each the same `data-section` key in both views; the toggle keeps the reader's place by key, not by number.",
+      "**Do** give each title page one solid-ink primary button (`bg-fg text-bg`, `min-h-12`).",
+      "**Do** keep labels at 13px (0.8125rem) or larger.",
+      "**Do** use only the semantic utilities (`bg-bg`, `text-fg`, `text-muted`, `text-accent`, `text-accent-2`, `border-rule`); colours switch via `data-mode`.",
+      "**Do** separate with hairline rules (`border-rule`) and whitespace.",
+      "**Do** keep targets at least 44px (`min-h-11`) and the focus ring 3px slate with 3px offset.",
+      "**Do** set text in EB Garamond and labels, controls and apparatus in Hanken Grotesk, with tabular numerals in the Backend.",
+      "**Do** gate motion with `prefers-reduced-motion`; the view crossfade is 250ms."
+    ],
+    "donts": [
+      "**Don't** use red for anything other than numerals, the drop initial and selection.",
+      "**Don't** add cards, shadows, gradients, rounded containers, monospace or a terminal costume.",
+      "**Don't** reintroduce the aqua poster look or ReactBits-style extras.",
+      "**Don't** publish the email address in HTML."
+    ]
+  }
+}
