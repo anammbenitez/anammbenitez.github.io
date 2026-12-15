@@ -1,0 +1,34 @@
+---
+import type { Copy } from '@/content';
+import { bandleboxStack, links } from '@/content/facts';
+import Plate from '@/components/plate/Plate.astro';
+import H3 from '@/components/plate/H3.astro';
+import Meta from '@/components/plate/Meta.astro';
+import Lead from '@/components/plate/Lead.astro';
+import Bullets from '@/components/plate/Bullets.astro';
+import Inline from '@/components/plate/Inline.astro';
+import Body from '@/components/plate/Body.astro';
+
+interface Props {
+  copy: Copy;
+}
+
+const { copy } = Astro.props;
+const project = copy.projects.find((p) => p.id === 'bandlebox')!;
+---
+
+<Plate section="projects" label={copy.sections.projects} slip="rose" flip>
+  <Fragment slot="story">
+    <H3 size="lg">{project.name}</H3>
+    <Meta>{project.kind} · {project.status}</Meta>
+    <Lead>{project.summary.frontend}</Lead>
+    <Bullets items={project.highlights.frontend} />
+    <Inline items={bandleboxStack.frontend} />
+  </Fragment>
+  <Fragment slot="evidence">
+    <Body>{project.summary.backend}</Body>
+    <Bullets items={project.highlights.backend} />
+    <Inline items={bandleboxStack.backend} />
+    <a class="btn-line w-fit" href={links.bandlebox} target="_blank" rel="noopener noreferrer">{project.name} · GitHub</a>
+  </Fragment>
+</Plate>

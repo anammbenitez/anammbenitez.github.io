@@ -1,0 +1,13 @@
+---
+interface Props {
+  size?: 'lg' | 'md';
+}
+
+const { size = 'md' } = Astro.props;
+const sizes = {
+  lg: 'text-[clamp(2rem,4vw,3rem)] leading-[1.05]',
+  md: 'text-2xl leading-[1.15]',
+};
+---
+
+<h3 class={`font-display font-semibold ${sizes[size]}`}><slot /></h3>

@@ -1,6 +1,7 @@
 ---
 import '@/styles/global.css';
 import type { Locale } from '@/content';
+import HeroBackdrop from '@/components/shared/HeroBackdrop';
 
 interface Props {
   locale: Locale;
@@ -22,7 +23,7 @@ const { locale, title, description } = Astro.props;
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content={locale === 'es' ? 'es_ES' : 'en_GB'} />
-    <meta name="theme-color" content="#fbfbf9" />
+    <meta name="theme-color" content="#fdfcff" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     {
       import.meta.env.DEV && (
@@ -31,6 +32,9 @@ const { locale, title, description } = Astro.props;
     }
   </head>
   <body>
+    <div class="fixed inset-0 -z-10 bg-paper" aria-hidden="true">
+      <HeroBackdrop client:load />
+    </div>
     <slot />
   </body>
 </html>

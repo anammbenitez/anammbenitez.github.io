@@ -8,7 +8,14 @@
       "args": [
         "-y",
         "chrome-devtools-mcp@latest",
-        "--categoryExperimentalThirdParty"
+        "--categoryExperimentalThirdParty",
+        "--headless",
+        "--isolated",
+        "--no-usage-statistics",
+        "--executablePath",
+        "/home/xnath/.cache/ms-playwright/chromium-1254/chrome-linux64/chrome",
+        "--viewport",
+        "1440x900"
       ]
     },
     "shadcn": {

@@ -1,0 +1,26 @@
+---
+import type { Copy } from '@/content';
+import Plate from '@/components/plate/Plate.astro';
+import Rows from '@/components/plate/Rows.astro';
+import Row from '@/components/plate/Row.astro';
+
+interface Props {
+  copy: Copy;
+}
+
+const { copy } = Astro.props;
+const { frontend, backend } = copy.lens;
+---
+
+<Plate section="stack" label={copy.sections.skills} slip="rose">
+  <Fragment slot="story">
+    <Rows>
+      {frontend.skills.map((group) => <Row label={group.label}>{group.items.join(', ')}</Row>)}
+    </Rows>
+  </Fragment>
+  <Fragment slot="evidence">
+    <Rows>
+      {backend.skills.map((group) => <Row label={group.label}>{group.items.join(', ')}</Row>)}
+    </Rows>
+  </Fragment>
+</Plate>

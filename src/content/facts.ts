@@ -18,3 +18,9 @@ export const bandleboxStack: Record<Mode, string[]> = {
  * Encoded from the address published on the CV and LinkedIn.
  */
 export const encodedEmail = 'bW9jLmxpYW1nQHpldGluZWJtbWFuYQ==';
+
+/** Tech names shown in the decorative strip under the hero (names only, all present in the stack data). */
+export const techStrip = {
+  frontend: ['React', 'Astro', 'TypeScript', 'Tailwind CSS', 'CSS', 'JavaScript'],
+  backend: ['Java', 'Spring Boot', 'Python', 'SQL', 'PostgreSQL', 'Docker', 'Dagster'],
+};

@@ -1,0 +1,12 @@
+---
+interface Props {
+  /** Display-face emphasis, used for a role line. */
+  strong?: boolean;
+}
+
+const { strong = false } = Astro.props;
+---
+
+<p class:list={[strong ? 'font-display text-lg font-semibold' : 'text-[0.9375rem] text-muted']}>
+  <slot />
+</p>

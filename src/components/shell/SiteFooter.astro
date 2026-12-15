@@ -1,5 +1,6 @@
 ---
 import type { Copy } from '@/content';
+import Wrap from '@/components/plate/Wrap.astro';
 
 interface Props {
   copy: Copy;
@@ -8,8 +9,9 @@ interface Props {
 const { copy } = Astro.props;
 ---
 
-<footer class="border-t border-fg px-(--page-pad) py-8 lg:px-[max(var(--page-pad),calc((100%-80rem)/2))] lg:py-10">
-  <p class="font-ui text-[0.9375rem] leading-[1.5] text-muted">
-    {copy.name} · {copy.location}
-  </p>
+<footer class="pt-20 pb-8 lg:pt-32 lg:pb-10">
+  <Wrap>
+    <p class="font-display text-[clamp(7rem,26vw,20rem)] leading-none font-semibold text-ink" aria-hidden="true">AMB</p>
+    <p class="mt-4 w-fit rounded-full bg-paper px-5 py-2 font-medium">{copy.name} · {copy.location}</p>
+  </Wrap>
 </footer>

@@ -1,0 +1,42 @@
+---
+import type { Copy } from '@/content';
+import Plate from '@/components/plate/Plate.astro';
+import Wrap from '@/components/plate/Wrap.astro';
+import Lead from '@/components/plate/Lead.astro';
+import Body from '@/components/plate/Body.astro';
+import HeroName from '@/components/shared/HeroName';
+import TechStrip from '@/components/shared/TechStrip';
+
+interface Props {
+  copy: Copy;
+}
+
+const { copy } = Astro.props;
+const { frontend, backend } = copy.lens;
+---
+
+<Plate section="intro" ariaLabel={copy.name} slip="rose">
+  <Fragment slot="head">
+    <div class="flex min-h-[calc(100dvh-var(--header-h))] flex-col justify-end pt-8 pb-10 lg:pb-14">
+      <Wrap>
+        <div class="flex flex-col items-start gap-5">
+          <h1><HeroName client:load name={copy.name} /></h1>
+          <p class="font-display text-[clamp(1.5rem,3vw,2.5rem)] font-normal italic">{copy.role}</p>
+          <p class="rounded-full border border-ink/20 bg-paper px-4 py-1 font-medium">{copy.location}</p>
+          <a class="btn" href="#contact">{copy.sections.contact}</a>
+        </div>
+      </Wrap>
+    </div>
+    <div class="overflow-hidden border-y border-ink/20 bg-butter py-5" aria-hidden="true">
+      <TechStrip client:load />
+    </div>
+  </Fragment>
+  <Fragment slot="story">
+    <Lead variant="display">{frontend.tagline}</Lead>
+    <Body>{frontend.intro}</Body>
+  </Fragment>
+  <Fragment slot="evidence">
+    <Lead variant="slip">{backend.tagline}</Lead>
+    <Body>{backend.intro}</Body>
+  </Fragment>
+</Plate>

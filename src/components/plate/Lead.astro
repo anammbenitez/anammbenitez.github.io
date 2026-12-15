@@ -1,0 +1,16 @@
+---
+interface Props {
+  /** `text`: sheet lead; `display`: larger tagline; `loud`: the contact call; `slip`: lead on a slip. */
+  variant?: 'text' | 'display' | 'loud' | 'slip';
+}
+
+const { variant = 'text' } = Astro.props;
+const styles = {
+  text: 'text-[clamp(1.5rem,2.6vw,2.125rem)] leading-[1.25] font-[450]',
+  display: 'text-[clamp(1.75rem,3.4vw,2.75rem)] leading-[1.12] font-semibold',
+  loud: 'text-[clamp(2rem,5vw,3.75rem)] leading-[1.05] font-semibold',
+  slip: 'text-2xl leading-[1.2] font-semibold',
+};
+---
+
+<p class={`font-display ${styles[variant]}`}><slot /></p>

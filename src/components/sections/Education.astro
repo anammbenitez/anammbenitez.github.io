@@ -1,0 +1,31 @@
+---
+import type { Copy } from '@/content';
+import Plate from '@/components/plate/Plate.astro';
+import Credential from '@/components/plate/Credential.astro';
+import H3 from '@/components/plate/H3.astro';
+import Rows from '@/components/plate/Rows.astro';
+import Row from '@/components/plate/Row.astro';
+
+interface Props {
+  copy: Copy;
+}
+
+const { copy } = Astro.props;
+const credential = (id: string) => copy.education.find((c) => c.id === id)!;
+---
+
+<Plate section="education" label={copy.sections.education} slip="rose" flip>
+  <Fragment slot="story">
+    <Credential credential={credential('dam')} />
+    <H3>{copy.sections.other}</H3>
+    <Credential credential={credential('anatomia')} />
+    <Credential credential={credential('filosofia')} />
+  </Fragment>
+  <Fragment slot="evidence">
+    <Credential credential={credential('bachillerato')} />
+    <H3>{copy.sections.languages}</H3>
+    <Rows>
+      {copy.languages.map((language) => <Row label={language.label}>{language.level}</Row>)}
+    </Rows>
+  </Fragment>
+</Plate>

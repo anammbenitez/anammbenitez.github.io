@@ -1,0 +1,51 @@
+---
+import type { Copy } from '@/content';
+import { encodedEmail, links } from '@/content/facts';
+import Plate from '@/components/plate/Plate.astro';
+import Lead from '@/components/plate/Lead.astro';
+import Body from '@/components/plate/Body.astro';
+import Rows from '@/components/plate/Rows.astro';
+import Row from '@/components/plate/Row.astro';
+import EmailReveal from '@/components/shared/EmailReveal';
+
+interface Props {
+  copy: Copy;
+}
+
+const { copy } = Astro.props;
+const { ui, contact } = copy;
+const displayUrl = (url: string) => url.replace(/^https?:\/\//, '');
+const labels = { reveal: ui.revealEmail, copy: ui.copyEmail, copied: ui.emailCopied, email: ui.emailLabel };
+const profiles = [
+  { label: 'LinkedIn', url: links.linkedin },
+  { label: 'GitHub', url: links.github },
+];
+const link = 'inline-flex min-h-11 items-center underline [overflow-wrap:anywhere]';
+const button =
+  'min-h-12 cursor-pointer rounded-full border-2 border-ink bg-transparent px-6 font-display text-base font-semibold text-ink hover:bg-ink hover:text-paper';
+const emailControls = { reveal: button, revealed: 'inline-flex flex-wrap items-center gap-3', address: link, copy: button };
+---
+
+<Plate section="contact" label={copy.sections.contact} slip="butter">
+  <Fragment slot="story">
+    <Lead variant="loud">{contact.lead.frontend}</Lead>
+    <Body>{contact.note}</Body>
+  </Fragment>
+  <Fragment slot="evidence">
+    <Lead variant="slip">{contact.lead.backend}</Lead>
+    <Rows>
+      {
+        profiles.map(({ label, url }) => (
+          <Row label={label}>
+            <a class={link} href={url} target="_blank" rel="noopener noreferrer">{displayUrl(url)}</a>
+          </Row>
+        ))
+      }
+      <Row label={ui.emailLabel}>
+        <div class="contents" data-email-labels={JSON.stringify(labels)}>
+          <EmailReveal client:visible encoded={encodedEmail} labels={labels} classes={emailControls} />
+        </div>
+      </Row>
+    </Rows>
+  </Fragment>
+</Plate>

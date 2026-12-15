@@ -3,7 +3,12 @@ import Base from '@/layouts/Base.astro';
 import { getCopy, type Locale } from '@/content';
 import SiteHeader from '@/components/shell/SiteHeader.astro';
 import SiteFooter from '@/components/shell/SiteFooter.astro';
-import Edition from '@/components/edition/Edition.astro';
+import Hero from '@/components/sections/Hero.astro';
+import Experience from '@/components/sections/Experience.astro';
+import Projects from '@/components/sections/Projects.astro';
+import Stack from '@/components/sections/Stack.astro';
+import Education from '@/components/sections/Education.astro';
+import Contact from '@/components/sections/Contact.astro';
 
 interface Props {
   locale: Locale;
@@ -15,13 +20,20 @@ const copy = getCopy(locale);
 
 <Base locale={locale} title={copy.meta.title} description={copy.meta.description}>
   <a
-    class="fixed left-3 top-3 z-[100] -translate-y-[200%] bg-fg px-4 py-3 text-bg focus:translate-y-0"
+    class="fixed left-3 top-3 z-[100] -translate-y-[200%] bg-ink px-4 py-3 text-paper focus:translate-y-0"
     href="#main"
   >{copy.ui.skipToContent}</a>
   <SiteHeader copy={copy} locale={locale} />
   <div id="top">
     <div id="main" tabindex="-1">
-      <Edition copy={copy} />
+      <main class="pt-(--header-h)">
+        <Hero copy={copy} />
+        <Experience copy={copy} />
+        <Projects copy={copy} />
+        <Stack copy={copy} />
+        <Education copy={copy} />
+        <Contact copy={copy} />
+      </main>
     </div>
   </div>
   <SiteFooter copy={copy} />

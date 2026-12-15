@@ -6,7 +6,11 @@ import tailwindcss from '@tailwindcss/vite';
 // https://docs.astro.build/en/guides/internationalization/
 export default defineConfig({
   integrations: [react()],
-  vite: { plugins: [tailwindcss()] },
+  vite: {
+    plugins: [tailwindcss()],
+    // The project lives on a Windows drive (/mnt/*) seen from WSL, where file-change events never arrive: poll instead.
+    server: { watch: { usePolling: true, interval: 300 } },
+  },
   i18n: {
     defaultLocale: 'es',
     locales: ['es', 'en'],
