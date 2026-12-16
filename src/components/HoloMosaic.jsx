@@ -8,6 +8,9 @@ const TILE_PX = 52;
 const EYE = 1.15;
 const INTRO_SECONDS = 2.4;
 const WAVE_SECONDS = 4;
+// `burstOnly`: the drift runs this long after mount or a `pulse`, easing to a stop over the last BURST_EASE.
+const BURST_SECONDS = 3.2;
+const BURST_EASE = 1.6;
 const FILTERS = { none: 0, dither: 1, ascii: 2 };
 
 const SPECTRUMS = {
@@ -410,6 +413,9 @@ const HoloMosaic = ({
   flipOnClick = true,
   lightMode = false,
   paused = false,
+  burstOnly = false,
+  pulse = 0,
+  maxFps = 0,
   dpr,
   className = '',
   ...rest
@@ -418,6 +424,7 @@ const HoloMosaic = ({
   const canvasRef = useRef(null);
   const wakeRef = useRef(null);
   const releaseRef = useRef(0);
+  const pulseRef = useRef(null);
   const [generation, setGeneration] = useState(0);
   const settings = {
     color: String(color),
@@ -452,6 +459,8 @@ const HoloMosaic = ({
     flipOnClick,
     lightMode,
     paused,
+    burstOnly,
+    maxFps: Math.max(0, num(maxFps, 0)),
     dpr
   };
   const settingsRef = useRef(settings);
@@ -496,6 +505,7 @@ const HoloMosaic = ({
       time: 17 + (settingsRef.current.variation % 97) * 3.1,
       clock: 0,
       frame: 0,
+      burst: BURST_SECONDS,
       intro: settingsRef.current.intro && !reduce && !settingsRef.current.paused ? 0 : INTRO_SECONDS,
       started: false,
       width: 1,
@@ -653,6 +663,10 @@ const HoloMosaic = ({
         return;
       }
       const s = settingsRef.current;
+      if (s.maxFps && last && now - last < 1000 / s.maxFps - 2) {
+        raf = requestAnimationFrame(frame);
+        return;
+      }
       const dt = last && state.started ? Math.min(0.05, (now - last) / 1000) : 0;
       last = now;
       state.started = true;
@@ -661,7 +675,13 @@ const HoloMosaic = ({
         state.frame += 1;
         state.clock += dt;
         state.intro += dt;
-        state.time += dt * s.speed;
+        if (s.burstOnly) {
+          const k = Math.min(1, state.burst / BURST_EASE);
+          state.burst = Math.max(0, state.burst - dt);
+          state.time += dt * s.speed * k * k * (3 - 2 * k);
+        } else {
+          state.time += dt * s.speed;
+        }
         state.waves = state.waves.filter(wave => state.clock - wave.start < WAVE_SECONDS);
       } else if (state.intro < INTRO_SECONDS) {
         state.intro = INTRO_SECONDS;
@@ -694,7 +714,7 @@ const HoloMosaic = ({
         Math.hypot(light.vx, light.vy) > 0.0005 ||
         Math.hypot(goal.x - light.x, goal.y - light.y) > 0.0005 ||
         Math.hypot(hover.vx, hover.vy) > 0.0005;
-      const animating = moving && (s.speed > 0 || state.intro < INTRO_SECONDS || state.waves.length > 0);
+      const animating = moving && ((s.speed > 0 && (!s.burstOnly || state.burst > 0)) || state.intro < INTRO_SECONDS || state.waves.length > 0);
       if (animating || settling) raf = requestAnimationFrame(frame);
       else last = 0;
     };
@@ -775,11 +795,16 @@ const HoloMosaic = ({
       if (!raf) render();
       wake();
     };
+    pulseRef.current = () => {
+      state.burst = BURST_SECONDS;
+      wake();
+    };
 
     return () => {
       alive = false;
       cancelAnimationFrame(raf);
       wakeRef.current = null;
+      pulseRef.current = null;
       resizeObserver.disconnect();
       intersection.disconnect();
       window.removeEventListener('pointermove', onPointerMove);
@@ -812,6 +837,10 @@ const HoloMosaic = ({
       else free();
     };
   }, [generation]);
+
+  useEffect(() => {
+    pulseRef.current?.();
+  }, [pulse]);
 
   return (
     <div

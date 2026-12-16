@@ -61,6 +61,13 @@
   color-scheme: dark;
 }
 
+/* Theme switch: a slow, soft cross-fade of the whole page (see `switchTheme` in `src/lib/theme.ts`). */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 600ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 @layer base {
   html {
     @apply bg-paper font-text text-ink;

@@ -19,6 +19,21 @@ function apply(theme: Theme): void {
   });
 }
 
+/**
+ * Cross-fades the whole page between the two looks (CSS in `global.css`). The new side of the fade
+ * is live, so the WebGL backdrop repaints in its new look as the fade starts. Do not await
+ * animation frames in the callback: rendering is paused until it returns. Browsers without View
+ * Transitions, and visitors who reduce motion, get the instant swap.
+ */
+function switchTheme(theme: Theme): void {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || typeof document.startViewTransition !== 'function') {
+    apply(theme);
+    return;
+  }
+  document.startViewTransition(() => apply(theme));
+}
+
 let initialized = false;
 
 export function initTheme(): void {
@@ -39,7 +54,7 @@ export function initTheme(): void {
   document.addEventListener('click', (e) => {
     if (!(e.target instanceof Element) || !e.target.closest('[data-theme-toggle]')) return;
     const next: Theme = currentTheme() === 'dark' ? 'light' : 'dark';
-    apply(next);
+    switchTheme(next);
     try {
       localStorage.setItem(STORAGE_KEY, next);
     } catch {
