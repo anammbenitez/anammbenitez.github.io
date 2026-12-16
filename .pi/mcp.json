@@ -7,7 +7,7 @@
       "command": "npx",
       "args": [
         "-y",
-        "chrome-devtools-mcp@latest",
+        "chrome-devtools-mcp@1.16.0",
         "--categoryExperimentalThirdParty",
         "--headless",
         "--isolated",
@@ -22,7 +22,7 @@
       "command": "npx",
       "args": [
         "-y",
-        "shadcn@latest",
+        "shadcn@4.24.1",
         "mcp"
       ]
     }
