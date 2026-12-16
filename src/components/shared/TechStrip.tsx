@@ -26,7 +26,7 @@ const tech: { title: string; Icon: IconType; color: string; size: number }[] = [
   { title: 'Java', Icon: FaJava, color: '#d9480f', size: 0.52 },
   { title: 'Spring Boot', Icon: SiSpringboot, color: '#4a8f1d', size: 0.5 },
   { title: 'Python', Icon: SiPython, color: '#3776ab', size: 0.5 },
-  { title: 'SQL', Icon: TbSql, color: '#2b2540', size: 0.62 },
+  { title: 'SQL', Icon: TbSql, color: 'var(--ink)', size: 0.62 },
   { title: 'PostgreSQL', Icon: SiPostgresql, color: '#336791', size: 0.54 },
   { title: 'Docker', Icon: SiDocker, color: '#1d63ed', size: 0.6 },
 ];
@@ -56,7 +56,7 @@ export default function TechStrip() {
       scaleOnHover
       draggable={false}
       ariaLabel="Stack"
-      style={{ color: '#2b2540' }}
+      style={{ color: 'var(--ink)' }}
     />
   );
 }

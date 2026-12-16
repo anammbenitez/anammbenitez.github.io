@@ -1,6 +1,8 @@
 ---
-import type { Copy, Locale } from '@/content';
+import { getCopy, type Copy, type Locale } from '@/content';
 import LangSwitch from './LangSwitch.astro';
+import ThemeToggle from './ThemeToggle.astro';
+import SlotLabel from './SlotLabel.astro';
 
 interface Props {
   copy: Copy;
@@ -9,32 +11,34 @@ interface Props {
 
 const { copy, locale } = Astro.props;
 const { ui, sections } = copy;
+const otherSections = getCopy(locale === 'es' ? 'en' : 'es').sections;
 const links = [
-  { href: '#experience', label: sections.experience },
-  { href: '#projects', label: sections.projects },
-  { href: '#stack', label: sections.skills },
-  { href: '#education', label: sections.education },
-  { href: '#contact', label: sections.contact },
+  { href: '#experience', label: sections.experience, other: otherSections.experience },
+  { href: '#projects', label: sections.projects, other: otherSections.projects },
+  { href: '#stack', label: sections.skills, other: otherSections.skills },
+  { href: '#education', label: sections.education, other: otherSections.education },
+  { href: '#contact', label: sections.contact, other: otherSections.contact },
 ];
 const navLink =
-  'inline-flex min-h-11 items-center rounded-full px-3 font-text text-[0.9375rem] font-medium no-underline hover:underline decoration-violet decoration-2 aria-[current=location]:bg-lilac aria-[current=location]:font-semibold';
+  'inline-flex min-h-11 items-center whitespace-nowrap rounded-full px-3 font-text text-[0.9375rem] font-medium no-underline hover:underline decoration-violet decoration-2 aria-[current=location]:bg-lilac aria-[current=location]:font-semibold';
 ---
 
 <header
   data-liquid-glass="header"
-  class="glass fixed top-3 left-1/2 z-50 flex h-14 w-[calc(100%-1.5rem)] -translate-x-1/2 items-center justify-between gap-2 rounded-full px-4 sm:gap-4 lg:w-[46rem] lg:gap-6 lg:px-5"
+  class="glass fixed top-3 left-1/2 z-50 grid h-14 w-[calc(100%-1.5rem)] -translate-x-1/2 grid-cols-[auto_1fr_auto] items-center gap-2 rounded-full px-4 sm:gap-4 lg:w-[48rem] lg:gap-6 lg:px-5"
 >
   <a
     class="inline-flex min-h-11 items-center font-display text-2xl font-semibold no-underline"
     href="#top"
     aria-label={`AMB · ${copy.name}`}>AMB</a
   >
-  <nav class="flex gap-1 max-lg:hidden" aria-label={copy.name}>
-    {links.map((link) => <a class={navLink} href={link.href} data-section-link>{link.label}</a>)}
+  <nav class="col-start-2 flex justify-self-center gap-1 whitespace-nowrap max-lg:hidden" aria-label={copy.name}>
+    {links.map((link) => <a class={navLink} href={link.href} data-section-link><SlotLabel text={link.label} other={link.other} /></a>)}
   </nav>
-  <div class="flex items-center gap-1 sm:gap-2">
-    <a class:list={[navLink, 'lg:hidden']} href="#contact" data-section-link>{sections.contact}</a>
+  <div class="col-start-3 flex shrink-0 items-center justify-self-end gap-1 sm:gap-2">
+    <a class:list={[navLink, 'lg:hidden']} href="#contact" data-section-link><SlotLabel text={sections.contact} other={otherSections.contact} /></a>
     <LangSwitch current={locale} label={ui.langGroup} />
+    <ThemeToggle label={ui.themeDark} />
   </div>
 </header>
 

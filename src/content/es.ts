@@ -12,6 +12,7 @@ export const es: Copy = {
     frontend: 'Frontend',
     backend: 'Backend',
     langGroup: 'Idioma',
+    themeDark: 'Modo oscuro',
     revealEmail: 'Mostrar email',
     copyEmail: 'Copiar',
     emailCopied: 'Copiado',

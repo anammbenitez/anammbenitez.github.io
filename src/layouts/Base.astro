@@ -24,6 +24,17 @@ const { locale, title, description } = Astro.props;
     <meta property="og:type" content="website" />
     <meta property="og:locale" content={locale === 'es' ? 'es_ES' : 'en_GB'} />
     <meta name="theme-color" content="#fdfcff" />
+    <script is:inline>
+      // Before first paint: saved choice, else the system preference (see src/lib/theme.ts).
+      (function () {
+        try {
+          var saved = localStorage.getItem('theme');
+          var dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+          document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+          if (dark) document.querySelector('meta[name="theme-color"]').setAttribute('content', '#17141f');
+        } catch (e) {}
+      })();
+    </script>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     {
       import.meta.env.DEV && (
@@ -33,7 +44,7 @@ const { locale, title, description } = Astro.props;
   </head>
   <body>
     <div class="fixed inset-0 -z-10 bg-paper" aria-hidden="true">
-      <HeroBackdrop client:load />
+      <HeroBackdrop client:idle />
     </div>
     <slot />
   </body>

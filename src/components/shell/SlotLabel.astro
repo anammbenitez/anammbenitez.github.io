@@ -1,0 +1,20 @@
+---
+/**
+ * A label that keeps the same width in both languages: the slot is as wide as the longer
+ * translation, the visible text is pinned to the start, so a longer word grows to the right.
+ * `other` is the translation in the other language, drawn invisible only to size the slot.
+ */
+interface Props {
+  text: string;
+  other: string;
+}
+
+const { text, other } = Astro.props;
+---
+
+<span class="grid"
+  ><span class="col-start-1 row-start-1">{text}</span><span
+    class="invisible col-start-1 row-start-1 select-none"
+    aria-hidden="true">{other}</span
+  ></span
+>

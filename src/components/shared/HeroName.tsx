@@ -10,8 +10,8 @@ export default function HeroName({ name }: { name: string }) {
       toFontVariationSettings="'wght' 850"
       radius={200}
       falloff="gaussian"
-      fromColor="#2b2540"
-      toColor="#5b3fd0"
+      fromColor="var(--ink)"
+      toColor="var(--violet)"
       idleWave
     />
   );

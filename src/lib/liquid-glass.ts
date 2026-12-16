@@ -142,7 +142,7 @@ function writeRules(): void {
     const filter = `url(#${idOf(el)}) blur(var(--glass-blur, 7px)) saturate(1.8) brightness(1.04)`;
     rules.push(
       `[data-liquid-glass="${name}"]{${vars}-webkit-backdrop-filter:${filter};backdrop-filter:${filter};` +
-        'background:linear-gradient(135deg,var(--glass-a,rgb(255 255 255/.58)),var(--glass-b,rgb(253 252 255/.44)));}',
+        'background:linear-gradient(135deg,var(--glass-a,rgb(var(--glass-rgb)/.58)),var(--glass-b,rgb(var(--glass-rgb-b)/.44)));}',
     );
   }
   sheet.textContent = rules.join('\n');

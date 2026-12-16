@@ -34,9 +34,31 @@
   --butter: #fff0b8;
   --sky: #d2e8ff;
   --violet: #5b3fd0;
+  --shadow-rgb: 43 37 64;
+  --glass-rgb: 255 255 255;
+  --glass-rgb-b: 253 252 255;
+  --rim-rgb: 255 255 255;
   --header-h: 4rem;
   --page-pad: clamp(1.25rem, 5vw, 4rem);
   color-scheme: light;
+}
+
+/* Dark herbarium: the same sheets and slips under lamplight. Set by `src/lib/theme.ts` (system by default). */
+:root[data-theme='dark'] {
+  --paper: #17141f;
+  --ink: #ece9f8;
+  --ink-muted: #b6b0d2;
+  --sage: #2a4333;
+  --rose: #4d2b3f;
+  --lilac: #3a3163;
+  --butter: #494020;
+  --sky: #263c5c;
+  --violet: #b7a6ff;
+  --shadow-rgb: 0 0 0;
+  --glass-rgb: 34 30 50;
+  --glass-rgb-b: 28 24 42;
+  --rim-rgb: 188 178 236;
+  color-scheme: dark;
 }
 
 @layer base {
@@ -89,8 +111,8 @@
     background: var(--paper);
     color: var(--ink);
     box-shadow:
-      0 1px 0 rgb(43 37 64 / 0.08),
-      0 18px 36px -18px rgb(43 37 64 / 0.35);
+      0 1px 0 rgb(var(--shadow-rgb) / 0.08),
+      0 18px 36px -18px rgb(var(--shadow-rgb) / 0.35);
   }
 
   /* A label slip pinned beside a sheet; --slip is its pastel wash. */
@@ -113,8 +135,8 @@
     background: var(--slip);
     color: var(--ink);
     box-shadow:
-      0 1px 0 rgb(43 37 64 / 0.1),
-      0 14px 28px -16px rgb(43 37 64 / 0.4);
+      0 1px 0 rgb(var(--shadow-rgb) / 0.1),
+      0 14px 28px -16px rgb(var(--shadow-rgb) / 0.4);
   }
 
   /* Washi tape holding a sheet down: a translucent pastel strip across a corner. */
@@ -123,7 +145,7 @@
     width: 6.5rem;
     height: 1.75rem;
     background: color-mix(in srgb, var(--tape, var(--butter)) 85%, transparent);
-    border-inline: 2px dashed rgb(43 37 64 / 0.12);
+    border-inline: 2px dashed rgb(var(--shadow-rgb) / 0.12);
   }
 
   /*
@@ -139,15 +161,15 @@
   .glass {
     position: relative;
     isolation: isolate;
-    background: linear-gradient(135deg, var(--glass-a, rgb(255 255 255 / 0.62)), var(--glass-b, rgb(253 252 255 / 0.46)));
+    background: linear-gradient(135deg, var(--glass-a, rgb(var(--glass-rgb) / 0.62)), var(--glass-b, rgb(var(--glass-rgb-b) / 0.46)));
     -webkit-backdrop-filter: blur(14px) saturate(1.8);
     backdrop-filter: blur(14px) saturate(1.8);
     box-shadow:
-      inset 1.5px 1.5px 1px -0.5px rgb(255 255 255 / 0.95),
-      inset -1.5px -1.5px 1px -0.5px rgb(255 255 255 / 0.7),
-      inset 0 0 16px 2px rgb(255 255 255 / 0.35),
-      0 14px 32px -14px rgb(43 37 64 / 0.38),
-      0 2px 8px -2px rgb(43 37 64 / 0.14);
+      inset 1.5px 1.5px 1px -0.5px rgb(var(--rim-rgb) / 0.95),
+      inset -1.5px -1.5px 1px -0.5px rgb(var(--rim-rgb) / 0.7),
+      inset 0 0 16px 2px rgb(var(--rim-rgb) / 0.35),
+      0 14px 32px -14px rgb(var(--shadow-rgb) / 0.38),
+      0 2px 8px -2px rgb(var(--shadow-rgb) / 0.14);
   }
   .glass::before {
     content: '';
@@ -159,10 +181,10 @@
     pointer-events: none;
     background: linear-gradient(
       135deg,
-      rgb(255 255 255 / 1),
-      rgb(255 255 255 / 0.15) 28%,
-      rgb(255 255 255 / 0.05) 62%,
-      rgb(255 255 255 / 0.85)
+      rgb(var(--rim-rgb) / 1),
+      rgb(var(--rim-rgb) / 0.15) 28%,
+      rgb(var(--rim-rgb) / 0.05) 62%,
+      rgb(var(--rim-rgb) / 0.85)
     );
     -webkit-mask:
       linear-gradient(#000 0 0) content-box,
@@ -182,11 +204,11 @@
     background:
       radial-gradient(
         circle 7rem at var(--lx, 14%) var(--ly, -30%),
-        rgb(255 255 255 / 0.7),
-        rgb(255 255 255 / 0.18) 55%,
+        rgb(var(--rim-rgb) / 0.7),
+        rgb(var(--rim-rgb) / 0.18) 55%,
         transparent 100%
       ),
-      linear-gradient(180deg, rgb(255 255 255 / 0.22), transparent 45%, rgb(220 211 255 / 0.18));
+      linear-gradient(180deg, rgb(var(--rim-rgb) / 0.22), transparent 45%, rgb(220 211 255 / 0.18));
   }
   @media (prefers-reduced-transparency: reduce) {
     .glass {
