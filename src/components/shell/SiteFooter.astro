@@ -9,9 +9,13 @@ interface Props {
 const { copy } = Astro.props;
 ---
 
-<footer class="pt-20 pb-8 lg:pt-32 lg:pb-10">
+<footer class="pb-10 lg:pb-14">
   <Wrap>
-    <p class="font-display text-[clamp(7rem,26vw,20rem)] leading-none font-semibold text-ink" aria-hidden="true">AMB</p>
-    <p class="mt-4 w-fit rounded-full bg-paper px-5 py-2 font-medium">{copy.name} · {copy.location}</p>
+    <p
+      class="glass mx-auto w-fit max-w-full rounded-full px-6 py-3 text-center font-medium"
+      data-liquid-glass="footer"
+    >
+      {copy.name} · {copy.location}
+    </p>
   </Wrap>
 </footer>

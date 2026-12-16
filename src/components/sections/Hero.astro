@@ -27,9 +27,15 @@ const { frontend, backend } = copy.lens;
         </div>
       </Wrap>
     </div>
-    <div class="overflow-hidden border-y border-ink/20 bg-butter py-5" aria-hidden="true">
-      <TechStrip client:load />
-    </div>
+    <Wrap>
+      <div
+        class="glass overflow-hidden rounded-full py-5 [--glass-a:rgb(255_255_255/0.28)] [--glass-b:rgb(255_255_255/0.08)] [--glass-blur:1.5px]"
+        data-liquid-glass="strip"
+        aria-hidden="true"
+      >
+        <TechStrip client:load />
+      </div>
+    </Wrap>
   </Fragment>
   <Fragment slot="story">
     <Lead variant="display">{frontend.tagline}</Lead>
