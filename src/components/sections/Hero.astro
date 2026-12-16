@@ -22,7 +22,7 @@ const { frontend, backend } = copy.lens;
         <div class="flex flex-col items-start gap-5">
           <h1><HeroName client:load name={copy.name} /></h1>
           <p class="font-display text-[clamp(1.5rem,3vw,2.5rem)] font-normal italic">{copy.role}</p>
-          <p class="rounded-full border border-ink/20 bg-paper px-4 py-1 font-medium">{copy.location}</p>
+          <p class="glass-frost rounded-full px-4 py-1 font-medium">{copy.location}</p>
           <a class="btn" href="#contact">{copy.sections.contact}</a>
         </div>
       </Wrap>

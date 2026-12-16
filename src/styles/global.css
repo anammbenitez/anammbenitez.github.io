@@ -233,8 +233,43 @@
     }
   }
 
+  /*
+   * Frosted pills: the quieter sibling of `.glass` for pills that are not refracting glass.
+   * Same blur, saturation and rim light, but a denser tint (~75-80%) so they read as solid
+   * objects while the backdrop still shows through.
+   */
+  .glass-frost {
+    background: rgb(var(--glass-rgb) / 0.74);
+    -webkit-backdrop-filter: blur(14px) saturate(1.8);
+    backdrop-filter: blur(14px) saturate(1.8);
+    box-shadow:
+      inset 1.5px 1.5px 1px -0.5px rgb(var(--rim-rgb) / 0.8),
+      inset -1.5px -1.5px 1px -0.5px rgb(var(--rim-rgb) / 0.5),
+      0 10px 24px -12px rgb(var(--shadow-rgb) / 0.4);
+  }
   .btn {
-    @apply inline-flex min-h-12 cursor-pointer items-center rounded-full border-2 border-ink bg-ink px-7 font-display text-base font-semibold text-paper no-underline transition-colors duration-150 hover:bg-lilac hover:text-ink;
+    @apply inline-flex min-h-12 cursor-pointer items-center rounded-full border-0 px-7 font-display text-base font-semibold text-paper no-underline transition-colors duration-150 hover:text-ink;
+    background: color-mix(in srgb, var(--ink) 80%, transparent);
+    -webkit-backdrop-filter: blur(14px) saturate(1.8);
+    backdrop-filter: blur(14px) saturate(1.8);
+    box-shadow:
+      inset 1.5px 1.5px 1px -0.5px rgb(var(--rim-rgb) / 0.6),
+      inset -1.5px -1.5px 1px -0.5px rgb(var(--rim-rgb) / 0.35),
+      0 10px 24px -12px rgb(var(--shadow-rgb) / 0.5);
+  }
+  .btn:hover {
+    background: color-mix(in srgb, var(--lilac) 82%, transparent);
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    .glass-frost {
+      background: var(--paper);
+    }
+    .btn {
+      background: var(--ink);
+    }
+    .btn:hover {
+      background: var(--lilac);
+    }
   }
   .btn-line {
     @apply inline-flex min-h-12 cursor-pointer items-center rounded-full border-2 border-ink bg-transparent px-6 font-display text-base font-semibold text-ink no-underline transition-colors duration-150 hover:bg-ink hover:text-paper;
