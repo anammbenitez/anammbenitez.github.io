@@ -17,7 +17,7 @@ const { frontend, backend } = copy.lens;
 
 <Plate section="intro" ariaLabel={copy.name} slip="rose">
   <Fragment slot="head">
-    <div class="flex min-h-[calc(100dvh-var(--header-h))] flex-col justify-end pt-8 pb-10 lg:pb-14">
+    <div class="flex min-h-[calc(100dvh-var(--header-h))] select-none flex-col justify-end pt-8 pb-10 lg:pb-14">
       <Wrap>
         <div class="flex flex-col items-start gap-5">
           <h1><HeroName client:load name={copy.name} /></h1>
@@ -29,7 +29,7 @@ const { frontend, backend } = copy.lens;
     </div>
     <Wrap>
       <div
-        class="glass overflow-hidden rounded-full py-5 [--glass-a:rgb(var(--glass-rgb)/0.28)] [--glass-b:rgb(var(--glass-rgb)/0.08)] [--glass-blur:1.5px]"
+        class="glass select-none overflow-hidden rounded-full py-5 [--glass-a:rgb(var(--glass-rgb)/0.28)] [--glass-b:rgb(var(--glass-rgb)/0.08)] [--glass-blur:1.5px]"
         data-liquid-glass="strip"
         aria-hidden="true"
       >
