@@ -1,0 +1,306 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-15T13:22:41Z",
+  "title": "Design System: Ana María Marrero Benítez, herbarium",
+  "extensions": {
+    "colorMeta": {
+      "page": {
+        "role": "neutral",
+        "displayName": "Page",
+        "canonical": "#fbfbf9",
+        "tonalRamp": [
+          "#1a1a1a",
+          "#4d5560",
+          "#8a8f94",
+          "#b8bab4",
+          "#d6d6cf",
+          "#e8e8e2",
+          "#f1f1ec",
+          "#fbfbf9"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#1a1a1a",
+        "tonalRamp": [
+          "#1a1a1a",
+          "#3a3a3a",
+          "#5a5a5a",
+          "#7c7c7c",
+          "#9e9e9e",
+          "#c0c0bc",
+          "#dededa",
+          "#f1f1ec"
+        ]
+      },
+      "ink-muted": {
+        "role": "neutral",
+        "displayName": "Ink Muted",
+        "canonical": "#4d5560",
+        "tonalRamp": [
+          "#1f242a",
+          "#2e343b",
+          "#4d5560",
+          "#6b737d",
+          "#8a919a",
+          "#a9aeb5",
+          "#c8ccd0",
+          "#e6e8ea"
+        ]
+      },
+      "rubric": {
+        "role": "primary",
+        "displayName": "Rubric",
+        "canonical": "#b0261e",
+        "tonalRamp": [
+          "#3d0f0b",
+          "#5e1511",
+          "#850f19",
+          "#b0261e",
+          "#c8594f",
+          "#dc8a82",
+          "#ecbab5",
+          "#f8e1de"
+        ]
+      },
+      "slate": {
+        "role": "secondary",
+        "displayName": "Margin Slate",
+        "canonical": "#3b5573",
+        "tonalRamp": [
+          "#142030",
+          "#1e3045",
+          "#2a4260",
+          "#3b5573",
+          "#5e7a98",
+          "#869db6",
+          "#b0c0d2",
+          "#dbe3ec"
+        ]
+      },
+      "hairline-strong": {
+        "role": "neutral",
+        "displayName": "Line",
+        "canonical": "#1a1a1a",
+        "tonalRamp": [
+          "#1a1a1a",
+          "#1a1a1a",
+          "#1a1a1a",
+          "#1a1a1a",
+          "#1a1a1a",
+          "#1a1a1a",
+          "#1a1a1a",
+          "#1a1a1a"
+        ]
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#d6d6cf",
+        "tonalRamp": [
+          "#1a1a1a",
+          "#4d5560",
+          "#8a8f94",
+          "#b0b0aa",
+          "#d6d6cf",
+          "#e4e4de",
+          "#eeeee9",
+          "#f6f6f2"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "title": {
+        "displayName": "Title",
+        "purpose": "Name on the title page, one line on desktop."
+      },
+      "section-name": {
+        "displayName": "Section Name",
+        "purpose": "Header band of each row, 32px."
+      },
+      "entry-title": {
+        "displayName": "Entry Title",
+        "purpose": "Company, project and lead credential names."
+      },
+      "entry-title-minor": {
+        "displayName": "Minor Entry Title",
+        "purpose": "Secondary credentials (otros títulos)."
+      },
+      "contact-lead": {
+        "displayName": "Contact Lead",
+        "purpose": "Lead line of the contact story."
+      },
+      "standfirst": {
+        "displayName": "Standfirst",
+        "purpose": "Italic slate tagline in the story pane."
+      },
+      "reading": {
+        "displayName": "Reading",
+        "purpose": "Story paragraphs and lists."
+      },
+      "evidence-title": {
+        "displayName": "Evidence Title",
+        "purpose": "Credential and contact lead lines in the evidence pane."
+      },
+      "evidence-standfirst": {
+        "displayName": "Evidence Standfirst",
+        "purpose": "Italic slate tagline in the evidence pane."
+      },
+      "evidence-lead": {
+        "displayName": "Evidence Lead",
+        "purpose": "Intro paragraph in the evidence pane."
+      },
+      "evidence-body": {
+        "displayName": "Evidence Body",
+        "purpose": "Hanken apparatus rows, bullets and lists."
+      },
+      "meta": {
+        "displayName": "Meta",
+        "purpose": "Role, period, place and kind lines; the title-page role is sentence-case Hanken 1rem medium muted."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Sentence-case terms and group headings, 0.9375rem semibold, no tracking; 13px minimum."
+      },
+      "control": {
+        "displayName": "Control",
+        "purpose": "Buttons."
+      },
+      "nav": {
+        "displayName": "Nav",
+        "purpose": "Header links, language switch, disclosure label."
+      },
+      "monogram": {
+        "displayName": "Monogram",
+        "purpose": "AMB mark in the header."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Declared theme easing token (--ease-out); unused."
+      },
+      {
+        "name": "colour-transition",
+        "value": "150ms",
+        "purpose": "Hover colour changes on buttons and the disclosure chevron rotation."
+      },
+      {
+        "name": "smooth-scroll",
+        "value": "scroll-behavior: smooth",
+        "purpose": "Anchor jumps, only under prefers-reduced-motion: no-preference."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "narrow-hide-monogram",
+        "value": "416px (26rem)"
+      },
+      {
+        "name": "evidence-rows",
+        "value": "480px (30rem)"
+      },
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px (64rem): two-column spread, header links"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      }
+    ],
+    "focusRing": {
+      "value": "3px solid var(--accent-2), offset 3px",
+      "purpose": "Single focus ring."
+    },
+    "layout": {
+      "grid": "minmax(page-pad,1fr) 40rem 40rem minmax(page-pad,1fr) from 64rem",
+      "rowGap": "56px mobile / none desktop (spacing is 100px bottom padding inside the panes)",
+      "hero": "title band exempt from row rhythm"
+    },
+    "componentArchitecture": {
+      "location": "src/components/ui/",
+      "note": "21 content-agnostic primitives plus classes.ts own every class string; story, evidence and edition components only compose them (Edition.astro is data-driven from one rows array; Pair.astro composes SectionHeader, Pane and Disclosure); no class string is written twice."
+    },
+    "languageSwitch": {
+      "files": [
+        "src/lib/lang-swap.ts",
+        "src/components/shell/LangSwitch.astro"
+      ],
+      "behaviour": "Clicking ES / EN does not navigate: the prefetched other-language page patches text and differing attributes in place (header, sections, scroll and the EmailReveal island are never reloaded). Links stay real links (/ and /en/, hreflang); on structural mismatch, modifier-click or no JS it falls back to navigation. EmailReveal reads labels from [data-email-labels] and the portfolio:langchange event."
+    }
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Solid ink pill (Contacto); hover turns lilac. Class .btn in global.css.",
+      "html": "<div class=\"ds\"><a class=\"ds-btn\" href=\"#\">Contacto</a></div>",
+      "css": ".ds{background:#fdfcff;color:#2b2540;font-family:'Onest Variable',Arial,sans-serif;padding:24px}.ds-btn{display:inline-flex;align-items:center;min-height:48px;padding:0 28px;border:2px solid #2b2540;border-radius:9999px;background:#2b2540;color:#fdfcff;font:600 16px 'Literata Variable',Georgia,serif;text-decoration:none}.ds-btn:hover{background:#dcd3ff;color:#2b2540}.ds-slip{background:#ffd3e6;padding:20px;transform:rotate(-0.8deg);box-shadow:0 14px 28px -16px #2b254066;max-width:320px}"
+    },
+    {
+      "name": "Label Slip",
+      "kind": "card",
+      "refersTo": "slip-rose",
+      "description": "Pastel evidence slip pinned beside a sheet, rotated under 1 degree. plate/Plate.astro.",
+      "html": "<div class=\"ds\"><div class=\"ds-slip\">Analicé el flujo de datos y los procesos ETL existentes.</div></div>",
+      "css": ".ds{background:#fdfcff;color:#2b2540;font-family:'Onest Variable',Arial,sans-serif;padding:24px}.ds-btn{display:inline-flex;align-items:center;min-height:48px;padding:0 28px;border:2px solid #2b2540;border-radius:9999px;background:#2b2540;color:#fdfcff;font:600 16px 'Literata Variable',Georgia,serif;text-decoration:none}.ds-btn:hover{background:#dcd3ff;color:#2b2540}.ds-slip{background:#ffd3e6;padding:20px;transform:rotate(-0.8deg);box-shadow:0 14px 28px -16px #2b254066;max-width:320px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Critical Edition",
+    "overview": "One page set as a critical edition of Ana María. Six unnumbered rows (intro, experience, projects, stack, education, contact) each pair a short story with the evidence that backs it. The story is the reading text; the evidence is the apparatus, the notes that prove the claim. Both live on the same light page and share one token set: the evidence is set apart by type role (Hanken Grotesk instead of Garamond), density, and a hairline gutter, never by a different ground. There is no toggle, no dark mode and no per-view theming.\n\nEvery row opens with a header band: the section name alone in Garamond at 32px, ruled underneath; no numeral or index marks the rows. Below it, from 64rem, the left column carries the story and the right column the evidence with no background of its own. On mobile the columns stack and the evidence folds behind a CSS-only disclosure. The title page spans both columns for the name, role, location and a solid-ink \"Contacto\" button; its first paragraph carries a rubric drop initial.\n\nRejected and absent from the build: the earlier aqua poster and terminal look, ReactBits-style extras, cards, shadows, gradients, rounded surfaces, any second colour scheme.",
+    "keyCharacteristics": [
+      "One light ground, one token set; two roles (story, evidence) told apart by type, density and a hairline.",
+      "Structure comes from hairline rules, the header band and whitespace between rows, never from boxes.",
+      "Rubric red marks the drop initial, the selection and the current language underline.",
+      "One left inset: header mark, title-page name, section names and body all start at the same x.",
+      "Slate is the annotator: roles, periods, tagline, links, terms and the focus ring.",
+      "Motion is limited to 150ms colour and chevron transitions and smooth scroll gated by `prefers-reduced-motion`."
+    ],
+    "rules": [
+      {
+        "name": "The Rubric Rule",
+        "body": "Red is for the drop initial, the selection and the current-language underline, and nothing else.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Annotator Rule",
+        "body": "Everything that is a note, role, link or term is slate; nothing else takes that colour.",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "**Do** keep the six rows in order (intro, experience, projects, stack, education, contact), unnumbered, with the same `id` and `data-section` key.",
+      "**Do** keep one light token set and use only the semantic utilities (`bg-bg`, `text-fg`, `text-muted`, `text-accent`, `text-accent-2`, `border-rule`).",
+      "**Do** tell story from evidence by type (Garamond versus Hanken), density and the hairline gutter.",
+      "**Do** give each row a header band with the section name at 32px.",
+      "**Do** put the space between rows on mobile only (3.5rem); on desktop the spacing is padding inside the panes (6.25rem at the bottom) so the gutter line is continuous, and keep contents inside rows compact.",
+      "**Do** keep labels at 13px or larger, targets at least 44px (`min-h-11`), the focus ring 3px slate with 3px offset.",
+      "**Do** keep the evidence readable without JS (the disclosure is a CSS checkbox).",
+      "**Do** give the title page one solid-ink \"Contacto\" button (`min-h-12`).",
+      "**Do** keep new text inside the existing DOM structure so the in-place language swap works; both languages must render the same tree.",
+      "**Do** build new UI from the `ui/` primitives and put any shared class string in a primitive or `classes.ts`."
+    ],
+    "donts": [
+      "**Don't** add tinted or grey column backgrounds, or leave a blank strip under a column (row spacing is padding inside the panes).",
+      "**Don't** add section numbers or index numerals.",
+      "**Don't** use red for anything other than the drop initial, the selection and the language underline.",
+      "**Don't** add a dark ground, a view toggle, `data-mode`/`data-focus`/`data-pane` theming or per-pane tokens.",
+      "**Don't** add cards, shadows, gradients, rounded containers, monospace or a terminal costume.",
+      "**Don't** reintroduce the aqua poster look or ReactBits-style extras.",
+      "**Don't** add tracked uppercase eyebrow or kicker labels; labels are sentence case with no letter-spacing.",
+      "**Don't** publish the email address in HTML.",
+      "**Don't** render language-specific structure or extra elements in only one language; a differing tree makes the swap fall back to a full navigation.",
+      "**Don't** write a class string a second time or put content into a `ui/` primitive."
+    ]
+  }
+}

@@ -1,0 +1,74 @@
+---
+import Wrap from './Wrap.astro';
+
+interface Props {
+  /** Element id and `data-section` key. */
+  section: string;
+  /** Visible h2 of the name band. Omit for the intro, which uses the `head` slot and `ariaLabel`. */
+  label?: string;
+  /** Accessible name of the section when there is no visible label. */
+  ariaLabel?: string;
+  /** Pastel wash of the label slip. */
+  slip: 'sage' | 'rose' | 'lilac' | 'butter' | 'sky';
+  /** Mirrors the collage: sheet on the right columns, slip on the left. */
+  flip?: boolean;
+}
+
+const { section, label, ariaLabel, slip, flip = false } = Astro.props;
+const headingId = `${section}-h`;
+---
+
+<section
+  id={section}
+  data-section={section}
+  aria-labelledby={label ? headingId : undefined}
+  aria-label={label ? undefined : ariaLabel}
+  class="pb-20 lg:pb-32"
+>
+  {
+    label ? (
+      <div class="pt-20 pb-10 lg:pt-32">
+        <Wrap>
+          <h2
+            id={headingId}
+            data-drift="0.1"
+            data-flip={flip || undefined}
+            class:list={[
+              'plate-head font-display text-[clamp(2.4rem,9vw,6.5rem)] leading-[0.95] font-semibold text-ink',
+              flip && 'lg:text-right',
+            ]}
+          >
+            {label}
+          </h2>
+        </Wrap>
+      </div>
+    ) : (
+      <slot name="head" />
+    )
+  }
+  <div class:list={[!label && 'pt-14 lg:pt-20']}>
+    <Wrap>
+      <div class="mx-3 lg:mx-0 lg:grid lg:grid-cols-12">
+        <div
+          class:list={[
+            'sheet relative flex flex-col gap-6 p-8 text-[1.125rem] lg:row-start-1 lg:col-span-8 lg:self-start lg:p-12',
+            flip ? 'lg:col-start-5 lg:pl-[5.5rem]' : 'lg:col-start-1 lg:pr-[5.5rem]',
+          ]}
+          data-flip={flip || undefined}
+        >
+          <span class:list={['tape -top-3', flip ? 'right-10 rotate-2' : 'left-10 -rotate-2']}></span>
+          <slot name="story" />
+        </div>
+        <div
+          class:list={[
+            `slip slip-${slip} relative z-10 -mt-6 mx-4 flex flex-col gap-6 p-6 text-[1.0625rem] lg:row-start-1 lg:col-span-4 lg:mx-0 lg:mt-16 lg:self-start lg:p-8`,
+            flip ? 'lg:col-start-1 lg:-mr-10' : 'lg:col-start-9 lg:-ml-10',
+          ]}
+          data-flip={flip || undefined}
+        >
+          <slot name="evidence" />
+        </div>
+      </div>
+    </Wrap>
+  </div>
+</section>

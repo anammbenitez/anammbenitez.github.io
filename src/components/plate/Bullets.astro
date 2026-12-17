@@ -1,0 +1,11 @@
+---
+interface Props {
+  items: string[];
+}
+
+const { items } = Astro.props;
+---
+
+<ul class="border-b border-ink/25">
+  {items.map((item) => <li class="max-w-[62ch] border-t border-ink/25 py-3">{item}</li>)}
+</ul>

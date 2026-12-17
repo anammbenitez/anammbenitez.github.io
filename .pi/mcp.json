@@ -1,0 +1,30 @@
+{
+  "mcpServers": {
+    "astro-docs": {
+      "url": "https://mcp.docs.astro.build/mcp"
+    },
+    "chrome-devtools": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "chrome-devtools-mcp@1.16.0",
+        "--categoryExperimentalThirdParty",
+        "--headless",
+        "--isolated",
+        "--no-usage-statistics",
+        "--executablePath",
+        "/home/xnath/.cache/ms-playwright/chromium-1254/chrome-linux64/chrome",
+        "--viewport",
+        "1440x900"
+      ]
+    },
+    "shadcn": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "shadcn@4.24.1",
+        "mcp"
+      ]
+    }
+  }
+}

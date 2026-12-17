@@ -1,0 +1,51 @@
+---
+import type { Copy } from '@/content';
+import Plate from '@/components/plate/Plate.astro';
+import Wrap from '@/components/plate/Wrap.astro';
+import Lead from '@/components/plate/Lead.astro';
+import Body from '@/components/plate/Body.astro';
+import HeroName from '@/components/shared/HeroName';
+import TechStrip from '@/components/shared/TechStrip';
+
+interface Props {
+  copy: Copy;
+}
+
+const { copy } = Astro.props;
+const { frontend, backend } = copy.lens;
+---
+
+<Plate section="intro" ariaLabel={copy.name} slip="rose">
+  <Fragment slot="head">
+    <div
+      class="drift flex min-h-[calc(100dvh-var(--header-h))] select-none flex-col justify-end pt-8 pb-10 lg:pb-14"
+      data-drift="-0.2"
+    >
+      <Wrap>
+        <div class="flex flex-col items-start gap-5">
+          <h1><HeroName client:load name={copy.name} /></h1>
+          <p class="font-display text-[clamp(1.5rem,3vw,2.5rem)] font-normal italic">{copy.role}</p>
+          <p class="glass-frost rounded-full px-4 py-1 font-medium">{copy.location}</p>
+          <a class="btn" href="#contact">{copy.sections.contact}</a>
+        </div>
+      </Wrap>
+    </div>
+    <Wrap>
+      <div
+        class="glass select-none overflow-hidden rounded-full py-5 [--glass-a:rgb(var(--glass-rgb)/0.28)] [--glass-b:rgb(var(--glass-rgb)/0.08)] [--glass-blur:1.5px]"
+        data-liquid-glass="strip"
+        aria-hidden="true"
+      >
+        <TechStrip client:load />
+      </div>
+    </Wrap>
+  </Fragment>
+  <Fragment slot="story">
+    <Lead variant="display">{frontend.tagline}</Lead>
+    <Body>{frontend.intro}</Body>
+  </Fragment>
+  <Fragment slot="evidence">
+    <Lead variant="slip">{backend.tagline}</Lead>
+    <Body>{backend.intro}</Body>
+  </Fragment>
+</Plate>

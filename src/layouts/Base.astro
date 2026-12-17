@@ -1,0 +1,55 @@
+---
+import '@/styles/global.css';
+import type { Locale } from '@/content';
+import HeroBackdrop from '@/components/shared/HeroBackdrop';
+
+interface Props {
+  locale: Locale;
+  title: string;
+  description: string;
+}
+
+const { locale, title, description } = Astro.props;
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content={locale === 'es' ? 'es_ES' : 'en_GB'} />
+    <meta name="theme-color" content="#fdfcff" />
+    <script is:inline>
+      // Before first paint: saved choice, else the system preference (see src/lib/theme.ts).
+      (function () {
+        try {
+          var saved = localStorage.getItem('theme');
+          var dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+          document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+          if (dark) document.querySelector('meta[name="theme-color"]').setAttribute('content', '#17141f');
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="icon" href={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/favicon.svg`} type="image/svg+xml" />
+    {
+      import.meta.env.DEV && (
+        <script>import 'react-devtools-cdt-mcp/register';</script>
+      )
+    }
+  </head>
+  <body>
+    <div class="parallax-bg fixed inset-x-0 -top-[18vh] -bottom-[18vh] -z-10 bg-paper" data-parallax-bg aria-hidden="true">
+      <HeroBackdrop client:idle />
+    </div>
+    <slot />
+    <script>
+      import { initParallax } from '@/lib/parallax';
+      initParallax();
+    </script>
+  </body>
+</html>

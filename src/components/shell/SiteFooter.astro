@@ -1,0 +1,21 @@
+---
+import type { Copy } from '@/content';
+import Wrap from '@/components/plate/Wrap.astro';
+
+interface Props {
+  copy: Copy;
+}
+
+const { copy } = Astro.props;
+---
+
+<footer class="pb-10 lg:pb-14">
+  <Wrap>
+    <p
+      class="glass mx-auto w-fit max-w-full rounded-full px-6 py-3 text-center font-medium"
+      data-liquid-glass="footer"
+    >
+      {copy.name} · {copy.location}
+    </p>
+  </Wrap>
+</footer>

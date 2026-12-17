@@ -1,0 +1,471 @@
+@import '@fontsource-variable/literata/opsz.css';
+@import '@fontsource-variable/literata/opsz-italic.css';
+@import '@fontsource-variable/onest';
+@import 'tailwindcss';
+
+/*
+ * Herbarium: pressed-specimen sheets taped onto a pale pearl light table (the fixed HoloMosaic).
+ * Paper carries all reading; pastel washes colour the label slips. Components use only the
+ * semantic utilities below plus the `.slip-*`, `.sheet`, `.tape` and `.btn` classes.
+ */
+@theme inline {
+  --color-*: initial;
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-muted: var(--ink-muted);
+  --color-sage: var(--sage);
+  --color-rose: var(--rose);
+  --color-lilac: var(--lilac);
+  --color-butter: var(--butter);
+  --color-sky: var(--sky);
+  --color-violet: var(--violet);
+  --font-text: 'Onest Variable', 'Helvetica Neue', Arial, sans-serif;
+  --font-display: 'Literata Variable', Georgia, serif;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:root {
+  --paper: #fdfcff;
+  --ink: #2b2540;
+  --ink-muted: #565070;
+  --sage: #cfe8d5;
+  --rose: #ffd3e6;
+  --lilac: #dcd3ff;
+  --butter: #fff0b8;
+  --sky: #d2e8ff;
+  --violet: #5b3fd0;
+  --shadow-rgb: 43 37 64;
+  --glass-rgb: 255 255 255;
+  --glass-rgb-b: 253 252 255;
+  --rim-rgb: 255 255 255;
+  --header-h: 4rem;
+  --page-pad: clamp(1.25rem, 5vw, 4rem);
+  color-scheme: light;
+}
+
+/* Dark herbarium: the same sheets and slips under lamplight. Set by `src/lib/theme.ts` (system by default). */
+:root[data-theme='dark'] {
+  --paper: #17141f;
+  --ink: #ece9f8;
+  --ink-muted: #b6b0d2;
+  --sage: #2a4333;
+  --rose: #4d2b3f;
+  --lilac: #3a3163;
+  --butter: #494020;
+  --sky: #263c5c;
+  --violet: #b7a6ff;
+  --shadow-rgb: 0 0 0;
+  --glass-rgb: 34 30 50;
+  --glass-rgb-b: 28 24 42;
+  --rim-rgb: 188 178 236;
+  color-scheme: dark;
+}
+
+/* Theme switch: a slow, soft cross-fade of the whole page (see `switchTheme` in `src/lib/theme.ts`). */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 600ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    @apply bg-paper font-text text-ink;
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: calc(var(--header-h) + 1rem);
+  }
+
+  /*
+    Breakpoints follow Tailwind's defaults, the common device classes: sm 640 (large phones), md 768 (tablets), lg 1024 (small
+    laptops: the mobile menu gives way to the inline nav and the sheets go two-column), xl 1280 (desktop).
+    Phones and tablets keep the full 16px root, so touch targets stay at 44px. Everything is sized in rem, so between lg and xl
+    the root size is stepped down once and every component shrinks with it. Media queries ignore the root size, so the
+    breakpoints themselves never move.
+  */
+  @media (min-width: 1024px) and (max-width: 1279.98px) {
+    html {
+      font-size: 93.75%;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    @apply min-h-dvh text-[1.0625rem] leading-[1.6] antialiased;
+  }
+
+  a {
+    text-underline-offset: 0.2em;
+  }
+
+  /* Slips enter from the side while a plate sticks; clip (not scroll) so that never adds a horizontal scrollbar. */
+  main {
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p,
+  li,
+  dt,
+  dd {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    @apply bg-lilac text-ink;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--violet);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  /* A specimen sheet: opaque paper lifted off the light table. */
+  .sheet {
+    background: var(--paper);
+    color: var(--ink);
+    box-shadow:
+      0 1px 0 rgb(var(--shadow-rgb) / 0.08),
+      0 18px 36px -18px rgb(var(--shadow-rgb) / 0.35);
+    /*
+     * Sticking down (`src/lib/parallax.ts` sets --stick-sheet 0 → 1 per plate): the sheet is lowered onto
+     * the table in perspective: it starts tipped back, large, twisted and high, and levels out.
+     */
+    --dir: 1;
+    --lift: calc(1 - var(--stick-sheet, 1));
+    translate: calc(var(--lift) * -2.5rem * var(--dir)) calc(var(--lift) * 9rem);
+    rotate: calc(var(--lift) * -5deg * var(--dir));
+    scale: calc(1 + var(--lift) * 0.1);
+    transform: perspective(1400px) rotateX(calc(var(--lift) * 20deg));
+  }
+  .sheet[data-flip] {
+    --dir: -1;
+  }
+
+  /*
+   * What sits on a sheet or slip rises on its own, a little later and from farther the further down it
+   * is (--i), so the contents float in at different speeds over the paper (--stick-body 0 → 1).
+   */
+  .sheet > :not(.tape),
+  .slip > * {
+    --rise: calc(1 - var(--stick-body, 1));
+    translate: 0 calc(var(--rise) * (2rem + var(--i, 0) * 1.5rem));
+    opacity: calc(1 - var(--rise) * 1.15);
+  }
+  .sheet > :nth-child(3),
+  .slip > :nth-child(2) {
+    --i: 1;
+  }
+  .sheet > :nth-child(4),
+  .slip > :nth-child(3) {
+    --i: 2;
+  }
+  .sheet > :nth-child(5),
+  .slip > :nth-child(4) {
+    --i: 3;
+  }
+  .sheet > :nth-child(n + 6),
+  .slip > :nth-child(n + 5) {
+    --i: 4;
+  }
+
+  /* The plate name sweeps in from the side, out of focus, while it trails the scroll (`data-drift`). */
+  .plate-head {
+    --dir: 1;
+    --far: calc(1 - var(--stick-head, 1));
+    translate: calc(var(--far) * -24vw * var(--dir)) var(--dy, 0px);
+    opacity: calc(1 - var(--far));
+    filter: blur(calc(var(--far) * 12px));
+  }
+  .plate-head[data-flip] {
+    --dir: -1;
+  }
+
+  /* A layer that only drifts against the scroll. */
+  .drift {
+    translate: 0 var(--dy, 0px);
+  }
+
+  /* While a sheet or slip is lifted its shadow is deeper and farther; it fades as the piece lands. */
+  .sheet::after,
+  .slip::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    box-shadow: 0 60px 70px -24px rgb(var(--shadow-rgb) / 0.5);
+  }
+  .sheet::after {
+    opacity: calc(1 - var(--stick-sheet, 1));
+  }
+  .slip::after {
+    opacity: calc(1 - var(--stick-slip, 1));
+  }
+
+  /* A label slip pinned beside a sheet; --slip is its pastel wash. */
+  .slip-sage {
+    --slip: var(--sage);
+  }
+  .slip-rose {
+    --slip: var(--rose);
+  }
+  .slip-lilac {
+    --slip: var(--lilac);
+  }
+  .slip-butter {
+    --slip: var(--butter);
+  }
+  .slip-sky {
+    --slip: var(--sky);
+  }
+  .slip {
+    --dir: 1;
+    --stick-x: 3.5rem;
+    --stick-y: 9rem;
+    --stick-tilt: 9deg;
+    /* The slip arrives later, from farther out and swinging on its hinge (the collage mirrors with `data-flip`). */
+    --lift: calc(1 - var(--stick-slip, 1));
+    translate:
+      calc(var(--stick-x) * var(--lift) * var(--dir))
+      calc(var(--py, 0px) + var(--stick-y) * var(--lift));
+    rotate: calc(var(--pr, 0deg) + var(--stick-tilt) * var(--lift) * var(--dir));
+    scale: calc(1 + var(--lift) * 0.14);
+    transform: perspective(1200px) rotateY(calc(var(--lift) * -34deg * var(--dir)));
+    background: var(--slip);
+    color: var(--ink);
+    box-shadow:
+      0 1px 0 rgb(var(--shadow-rgb) / 0.1),
+      0 14px 28px -16px rgb(var(--shadow-rgb) / 0.4);
+  }
+
+  .slip[data-flip] {
+    --dir: -1;
+  }
+  @media (min-width: 1024px) {
+    .slip {
+      --stick-x: 15rem;
+      --stick-y: 12rem;
+      --stick-tilt: 14deg;
+    }
+  }
+
+  /* The fixed backdrop is 36vh taller than the viewport; `src/lib/parallax.ts` drifts it with the scroll. */
+  .parallax-bg {
+    translate: 0 var(--bgy, 0px);
+  }
+
+  /* Washi tape holding a sheet down: a translucent pastel strip across a corner. */
+  .tape {
+    position: absolute;
+    width: 6.5rem;
+    height: 1.75rem;
+    background: color-mix(in srgb, var(--tape, #fff0b8) 85%, transparent);
+    border-inline: 2px dashed rgb(var(--shadow-rgb) / 0.12);
+    /* Tape presses down last: it comes in slightly large and clear, then settles. */
+    opacity: var(--stick-tape, 1);
+    translate: 0 calc((1 - var(--stick-tape, 1)) * -1.5rem);
+    scale: calc(1 + (1 - var(--stick-tape, 1)) * 0.5);
+  }
+
+  /*
+   * Liquid glass (floating header, footer pill). Layers, bottom to top:
+   * 1. a clear frosted body (light blur + saturation, thin white wash);
+   * 2. edge refraction: `src/lib/liquid-glass.ts` bends the backdrop along the rim with an SVG
+   *    displacement map (Chromium only; it injects its own rule per `data-liquid-glass` element);
+   * 3. ::before, a 1.5px specular rim lit from top-left and bottom-right;
+   * 4. ::after, a soft sheen that rests top-left and follows the pointer (--lx / --ly).
+   * Without refraction support the body stays a plain, more opaque frost. Ink text keeps its
+   * contrast because the wash never drops below ~45% white.
+   */
+  .glass {
+    position: relative;
+    isolation: isolate;
+    background: linear-gradient(135deg, var(--glass-a, rgb(var(--glass-rgb) / 0.62)), var(--glass-b, rgb(var(--glass-rgb-b) / 0.46)));
+    -webkit-backdrop-filter: blur(14px) saturate(1.8);
+    backdrop-filter: blur(14px) saturate(1.8);
+    box-shadow:
+      inset 1.5px 1.5px 1px -0.5px rgb(var(--rim-rgb) / 0.95),
+      inset -1.5px -1.5px 1px -0.5px rgb(var(--rim-rgb) / 0.7),
+      inset 0 0 16px 2px rgb(var(--rim-rgb) / 0.35),
+      0 14px 32px -14px rgb(var(--shadow-rgb) / 0.38),
+      0 2px 8px -2px rgb(var(--shadow-rgb) / 0.14);
+  }
+  .glass::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    padding: 1.5px;
+    pointer-events: none;
+    background: linear-gradient(
+      135deg,
+      rgb(var(--rim-rgb) / 1),
+      rgb(var(--rim-rgb) / 0.15) 28%,
+      rgb(var(--rim-rgb) / 0.05) 62%,
+      rgb(var(--rim-rgb) / 0.85)
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
+  }
+  .glass::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    pointer-events: none;
+    background:
+      radial-gradient(
+        circle 7rem at var(--lx, 14%) var(--ly, -30%),
+        rgb(var(--rim-rgb) / 0.7),
+        rgb(var(--rim-rgb) / 0.18) 55%,
+        transparent 100%
+      ),
+      linear-gradient(180deg, rgb(var(--rim-rgb) / 0.22), transparent 45%, rgb(220 211 255 / 0.18));
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    .glass {
+      background: var(--paper);
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+    .glass::after {
+      display: none;
+    }
+  }
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .glass {
+      background: var(--paper);
+    }
+  }
+
+  /*
+   * Frosted pills: the quieter sibling of `.glass` for pills that are not refracting glass.
+   * Same blur, saturation and rim light, but a denser tint (~75-80%) so they read as solid
+   * objects while the backdrop still shows through.
+   */
+  .glass-frost {
+    background: rgb(var(--glass-rgb) / 0.74);
+    -webkit-backdrop-filter: blur(14px) saturate(1.8);
+    backdrop-filter: blur(14px) saturate(1.8);
+    box-shadow:
+      inset 1.5px 1.5px 1px -0.5px rgb(var(--rim-rgb) / 0.8),
+      inset -1.5px -1.5px 1px -0.5px rgb(var(--rim-rgb) / 0.5),
+      0 10px 24px -12px rgb(var(--shadow-rgb) / 0.4);
+  }
+  /*
+   * Mobile menu (`src/lib/menu.ts` toggles `data-open`): a full-screen frosted sheet that opens as a
+   * circle growing from the menu button (top-right corner), then its rows settle one after another.
+   * Closed, it is `visibility: hidden` so its links leave the tab order.
+   */
+  .menu-panel {
+    --menu-from: circle(0px at calc(100% - 2.5rem) 2.625rem);
+    background: rgb(var(--glass-rgb) / 0.72);
+    -webkit-backdrop-filter: blur(24px) saturate(1.6);
+    backdrop-filter: blur(24px) saturate(1.6);
+    visibility: hidden;
+    opacity: 0;
+    clip-path: var(--menu-from);
+    /* Closing: the circle folds back into the button while the sheet dissolves, so there is no dead moment. */
+    transition:
+      clip-path 700ms cubic-bezier(0.5, 0, 0.2, 1),
+      opacity 450ms ease-in-out 150ms,
+      visibility 0s linear 700ms;
+  }
+  .menu-panel[data-open] {
+    visibility: visible;
+    opacity: 1;
+    clip-path: circle(125vmax at calc(100% - 2.5rem) 2.625rem);
+    transition:
+      clip-path 900ms var(--ease-out),
+      opacity 200ms ease-out,
+      visibility 0s;
+  }
+  .menu-panel nav li,
+  .menu-panel > div {
+    opacity: 0;
+    translate: 0 0.75rem;
+    transition:
+      opacity 300ms ease-in-out,
+      translate 500ms ease-in-out;
+  }
+  .menu-panel[data-open] nav li,
+  .menu-panel[data-open] > div {
+    opacity: 1;
+    translate: 0 0;
+    transition:
+      opacity 400ms var(--ease-out) calc(220ms + var(--n) * 70ms),
+      translate 700ms var(--ease-out) calc(220ms + var(--n) * 70ms);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .menu-panel,
+    .menu-panel[data-open] {
+      clip-path: none;
+      opacity: 0;
+      transition: opacity 150ms linear;
+    }
+    .menu-panel[data-open] {
+      opacity: 1;
+    }
+    .menu-panel nav li,
+    .menu-panel > div,
+    .menu-panel[data-open] nav li,
+    .menu-panel[data-open] > div {
+      translate: none;
+      transition: none;
+      opacity: 1;
+    }
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    .menu-panel {
+      background: var(--paper);
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+  }
+
+  .btn {
+    @apply inline-flex min-h-12 cursor-pointer items-center rounded-full border-0 px-7 font-display text-base font-semibold text-paper no-underline transition-colors duration-150 hover:text-ink;
+    background: color-mix(in srgb, var(--ink) 80%, transparent);
+    -webkit-backdrop-filter: blur(14px) saturate(1.8);
+    backdrop-filter: blur(14px) saturate(1.8);
+    box-shadow:
+      inset 1.5px 1.5px 1px -0.5px rgb(var(--rim-rgb) / 0.6),
+      inset -1.5px -1.5px 1px -0.5px rgb(var(--rim-rgb) / 0.35),
+      0 10px 24px -12px rgb(var(--shadow-rgb) / 0.5);
+  }
+  .btn:hover {
+    background: color-mix(in srgb, var(--lilac) 82%, transparent);
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    .glass-frost {
+      background: var(--paper);
+    }
+    .btn {
+      background: var(--ink);
+    }
+    .btn:hover {
+      background: var(--lilac);
+    }
+  }
+  .btn-line {
+    @apply inline-flex min-h-12 cursor-pointer items-center rounded-full border-2 border-ink bg-transparent px-6 font-display text-base font-semibold text-ink no-underline transition-colors duration-150 hover:bg-ink hover:text-paper;
+  }
+}

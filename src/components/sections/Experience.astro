@@ -1,0 +1,27 @@
+---
+import type { Copy } from '@/content';
+import Plate from '@/components/plate/Plate.astro';
+import H3 from '@/components/plate/H3.astro';
+import Meta from '@/components/plate/Meta.astro';
+import Lead from '@/components/plate/Lead.astro';
+import Bullets from '@/components/plate/Bullets.astro';
+
+interface Props {
+  copy: Copy;
+}
+
+const { copy } = Astro.props;
+const job = copy.jobs[0];
+---
+
+<Plate section="experience" label={copy.sections.experience} slip="rose">
+  <Fragment slot="story">
+    <H3 size="lg">{job.company}</H3>
+    <Meta strong>{job.role}</Meta>
+    <Meta>{job.period} · {job.place}</Meta>
+    <Lead>{job.summary}</Lead>
+  </Fragment>
+  <Fragment slot="evidence">
+    <Bullets items={job.bullets} />
+  </Fragment>
+</Plate>
