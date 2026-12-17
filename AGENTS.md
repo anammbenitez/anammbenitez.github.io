@@ -1,12 +1,17 @@
 ## Development
 
-When starting the dev server, use background mode:
+The human runs their own dev server (`npm run dev`, port 4321). Astro keeps one lock file per project, so `astro dev stop` and `astro dev status` act on that server. **Agents must never use them, and must never use `astro dev --background`**: stopping it would kill the human's server.
+
+Agents run their own server on port 4322, ignoring the lock, as a long-lived job of the agent harness (for example `bash_background`). `--background` does not start with `--ignore-lock`, so run it in the foreground:
 
 ```
-astro dev --background
+npx astro dev --ignore-lock --port 4322
 ```
 
-Manage the background server with `astro dev stop`, `astro dev status`, and `astro dev logs`.
+- Open `http://localhost:4322` for checks, never port 4321.
+- Stop it only by stopping the job that runs it (for example `job_stop`), never with `astro dev stop`.
+- Before finishing, confirm that 4322 no longer answers and that 4321 is untouched.
+- Do not start a second agent server if 4322 already answers.
 
 ## Documentation
 
