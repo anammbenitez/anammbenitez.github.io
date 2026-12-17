@@ -44,6 +44,7 @@ export interface Copy {
     backend: string;
     langGroup: string;
     themeDark: string;
+    menu: string;
     revealEmail: string;
     copyEmail: string;
     emailCopied: string;

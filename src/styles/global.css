@@ -89,6 +89,11 @@
     text-underline-offset: 0.2em;
   }
 
+  /* Slips enter from the side while a plate sticks; clip (not scroll) so that never adds a horizontal scrollbar. */
+  main {
+    overflow-x: clip;
+  }
+
   h1,
   h2,
   h3 {
@@ -120,6 +125,79 @@
     box-shadow:
       0 1px 0 rgb(var(--shadow-rgb) / 0.08),
       0 18px 36px -18px rgb(var(--shadow-rgb) / 0.35);
+    /*
+     * Sticking down (`src/lib/parallax.ts` sets --stick-sheet 0 → 1 per plate): the sheet is lowered onto
+     * the table in perspective: it starts tipped back, large, twisted and high, and levels out.
+     */
+    --dir: 1;
+    --lift: calc(1 - var(--stick-sheet, 1));
+    translate: calc(var(--lift) * -2.5rem * var(--dir)) calc(var(--lift) * 9rem);
+    rotate: calc(var(--lift) * -5deg * var(--dir));
+    scale: calc(1 + var(--lift) * 0.1);
+    transform: perspective(1400px) rotateX(calc(var(--lift) * 20deg));
+  }
+  .sheet[data-flip] {
+    --dir: -1;
+  }
+
+  /*
+   * What sits on a sheet or slip rises on its own, a little later and from farther the further down it
+   * is (--i), so the contents float in at different speeds over the paper (--stick-body 0 → 1).
+   */
+  .sheet > :not(.tape),
+  .slip > * {
+    --rise: calc(1 - var(--stick-body, 1));
+    translate: 0 calc(var(--rise) * (2rem + var(--i, 0) * 1.5rem));
+    opacity: calc(1 - var(--rise) * 1.15);
+  }
+  .sheet > :nth-child(3),
+  .slip > :nth-child(2) {
+    --i: 1;
+  }
+  .sheet > :nth-child(4),
+  .slip > :nth-child(3) {
+    --i: 2;
+  }
+  .sheet > :nth-child(5),
+  .slip > :nth-child(4) {
+    --i: 3;
+  }
+  .sheet > :nth-child(n + 6),
+  .slip > :nth-child(n + 5) {
+    --i: 4;
+  }
+
+  /* The plate name sweeps in from the side, out of focus, while it trails the scroll (`data-drift`). */
+  .plate-head {
+    --dir: 1;
+    --far: calc(1 - var(--stick-head, 1));
+    translate: calc(var(--far) * -24vw * var(--dir)) var(--dy, 0px);
+    opacity: calc(1 - var(--far));
+    filter: blur(calc(var(--far) * 12px));
+  }
+  .plate-head[data-flip] {
+    --dir: -1;
+  }
+
+  /* A layer that only drifts against the scroll. */
+  .drift {
+    translate: 0 var(--dy, 0px);
+  }
+
+  /* While a sheet or slip is lifted its shadow is deeper and farther; it fades as the piece lands. */
+  .sheet::after,
+  .slip::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    box-shadow: 0 60px 70px -24px rgb(var(--shadow-rgb) / 0.5);
+  }
+  .sheet::after {
+    opacity: calc(1 - var(--stick-sheet, 1));
+  }
+  .slip::after {
+    opacity: calc(1 - var(--stick-slip, 1));
   }
 
   /* A label slip pinned beside a sheet; --slip is its pastel wash. */
@@ -139,8 +217,18 @@
     --slip: var(--sky);
   }
   .slip {
-    translate: 0 var(--py, 0px);
-    rotate: var(--pr, 0deg);
+    --dir: 1;
+    --stick-x: 3.5rem;
+    --stick-y: 9rem;
+    --stick-tilt: 9deg;
+    /* The slip arrives later, from farther out and swinging on its hinge (the collage mirrors with `data-flip`). */
+    --lift: calc(1 - var(--stick-slip, 1));
+    translate:
+      calc(var(--stick-x) * var(--lift) * var(--dir))
+      calc(var(--py, 0px) + var(--stick-y) * var(--lift));
+    rotate: calc(var(--pr, 0deg) + var(--stick-tilt) * var(--lift) * var(--dir));
+    scale: calc(1 + var(--lift) * 0.14);
+    transform: perspective(1200px) rotateY(calc(var(--lift) * -34deg * var(--dir)));
     background: var(--slip);
     color: var(--ink);
     box-shadow:
@@ -148,7 +236,18 @@
       0 14px 28px -16px rgb(var(--shadow-rgb) / 0.4);
   }
 
-  /* The fixed backdrop is 24vh taller than the viewport; `src/lib/parallax.ts` drifts it with the scroll. */
+  .slip[data-flip] {
+    --dir: -1;
+  }
+  @media (min-width: 1024px) {
+    .slip {
+      --stick-x: 15rem;
+      --stick-y: 12rem;
+      --stick-tilt: 14deg;
+    }
+  }
+
+  /* The fixed backdrop is 36vh taller than the viewport; `src/lib/parallax.ts` drifts it with the scroll. */
   .parallax-bg {
     translate: 0 var(--bgy, 0px);
   }
@@ -160,6 +259,10 @@
     height: 1.75rem;
     background: color-mix(in srgb, var(--tape, #fff0b8) 85%, transparent);
     border-inline: 2px dashed rgb(var(--shadow-rgb) / 0.12);
+    /* Tape presses down last: it comes in slightly large and clear, then settles. */
+    opacity: var(--stick-tape, 1);
+    translate: 0 calc((1 - var(--stick-tape, 1)) * -1.5rem);
+    scale: calc(1 + (1 - var(--stick-tape, 1)) * 0.5);
   }
 
   /*
@@ -254,6 +357,77 @@
       inset -1.5px -1.5px 1px -0.5px rgb(var(--rim-rgb) / 0.5),
       0 10px 24px -12px rgb(var(--shadow-rgb) / 0.4);
   }
+  /*
+   * Mobile menu (`src/lib/menu.ts` toggles `data-open`): a full-screen frosted sheet that opens as a
+   * circle growing from the menu button (top-right corner), then its rows settle one after another.
+   * Closed, it is `visibility: hidden` so its links leave the tab order.
+   */
+  .menu-panel {
+    --menu-from: circle(0px at calc(100% - 2.5rem) 2.625rem);
+    background: rgb(var(--glass-rgb) / 0.72);
+    -webkit-backdrop-filter: blur(24px) saturate(1.6);
+    backdrop-filter: blur(24px) saturate(1.6);
+    visibility: hidden;
+    opacity: 0;
+    clip-path: var(--menu-from);
+    /* Closing: the circle folds back into the button while the sheet dissolves, so there is no dead moment. */
+    transition:
+      clip-path 700ms cubic-bezier(0.5, 0, 0.2, 1),
+      opacity 450ms ease-in-out 150ms,
+      visibility 0s linear 700ms;
+  }
+  .menu-panel[data-open] {
+    visibility: visible;
+    opacity: 1;
+    clip-path: circle(125vmax at calc(100% - 2.5rem) 2.625rem);
+    transition:
+      clip-path 900ms var(--ease-out),
+      opacity 200ms ease-out,
+      visibility 0s;
+  }
+  .menu-panel nav li,
+  .menu-panel > div {
+    opacity: 0;
+    translate: 0 0.75rem;
+    transition:
+      opacity 300ms ease-in-out,
+      translate 500ms ease-in-out;
+  }
+  .menu-panel[data-open] nav li,
+  .menu-panel[data-open] > div {
+    opacity: 1;
+    translate: 0 0;
+    transition:
+      opacity 400ms var(--ease-out) calc(220ms + var(--n) * 70ms),
+      translate 700ms var(--ease-out) calc(220ms + var(--n) * 70ms);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .menu-panel,
+    .menu-panel[data-open] {
+      clip-path: none;
+      opacity: 0;
+      transition: opacity 150ms linear;
+    }
+    .menu-panel[data-open] {
+      opacity: 1;
+    }
+    .menu-panel nav li,
+    .menu-panel > div,
+    .menu-panel[data-open] nav li,
+    .menu-panel[data-open] > div {
+      translate: none;
+      transition: none;
+      opacity: 1;
+    }
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    .menu-panel {
+      background: var(--paper);
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+  }
+
   .btn {
     @apply inline-flex min-h-12 cursor-pointer items-center rounded-full border-0 px-7 font-display text-base font-semibold text-paper no-underline transition-colors duration-150 hover:text-ink;
     background: color-mix(in srgb, var(--ink) 80%, transparent);

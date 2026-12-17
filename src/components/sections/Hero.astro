@@ -17,7 +17,10 @@ const { frontend, backend } = copy.lens;
 
 <Plate section="intro" ariaLabel={copy.name} slip="rose">
   <Fragment slot="head">
-    <div class="flex min-h-[calc(100dvh-var(--header-h))] select-none flex-col justify-end pt-8 pb-10 lg:pb-14">
+    <div
+      class="drift flex min-h-[calc(100dvh-var(--header-h))] select-none flex-col justify-end pt-8 pb-10 lg:pb-14"
+      data-drift="-0.2"
+    >
       <Wrap>
         <div class="flex flex-col items-start gap-5">
           <h1><HeroName client:load name={copy.name} /></h1>

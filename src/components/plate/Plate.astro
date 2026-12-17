@@ -27,12 +27,14 @@ const headingId = `${section}-h`;
 >
   {
     label ? (
-      <div class="pt-20 pb-6 lg:pt-32">
+      <div class="pt-20 pb-10 lg:pt-32">
         <Wrap>
           <h2
             id={headingId}
+            data-drift="0.1"
+            data-flip={flip || undefined}
             class:list={[
-              'font-display text-[clamp(2.4rem,9vw,6.5rem)] leading-[0.95] font-semibold text-ink',
+              'plate-head font-display text-[clamp(2.4rem,9vw,6.5rem)] leading-[0.95] font-semibold text-ink',
               flip && 'lg:text-right',
             ]}
           >
@@ -52,6 +54,7 @@ const headingId = `${section}-h`;
             'sheet relative flex flex-col gap-6 p-8 text-[1.125rem] lg:row-start-1 lg:col-span-8 lg:self-start lg:p-12',
             flip ? 'lg:col-start-5 lg:pl-[5.5rem]' : 'lg:col-start-1 lg:pr-[5.5rem]',
           ]}
+          data-flip={flip || undefined}
         >
           <span class:list={['tape -top-3', flip ? 'right-10 rotate-2' : 'left-10 -rotate-2']}></span>
           <slot name="story" />
@@ -61,6 +64,7 @@ const headingId = `${section}-h`;
             `slip slip-${slip} relative z-10 -mt-6 mx-4 flex flex-col gap-6 p-6 text-[1.0625rem] lg:row-start-1 lg:col-span-4 lg:mx-0 lg:mt-16 lg:self-start lg:p-8`,
             flip ? 'lg:col-start-1 lg:-mr-10' : 'lg:col-start-9 lg:-ml-10',
           ]}
+          data-flip={flip || undefined}
         >
           <slot name="evidence" />
         </div>

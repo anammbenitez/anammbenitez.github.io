@@ -14,7 +14,7 @@ const { current, label } = Astro.props;
   {
     locales.map((locale) => (
       <a
-        class="grid min-h-11 min-w-10 place-items-center rounded-full px-2 no-underline hover:underline decoration-violet decoration-2 aria-[current=page]:bg-lilac aria-[current=page]:font-semibold"
+        class="grid min-h-11 min-w-10 place-items-center rounded-full px-2 no-underline transition-colors duration-150 hover:bg-lilac/50 aria-[current=page]:bg-lilac aria-[current=page]:font-semibold aria-[current=page]:hover:bg-lilac"
         href={homeUrl(locale)}
         data-lang-link
         hreflang={locale}

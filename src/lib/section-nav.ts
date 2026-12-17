@@ -17,7 +17,7 @@ const idOf = (link: HTMLAnchorElement): string => decodeURIComponent(link.hash.s
 const reduceMotion = (): boolean => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function headerBottom(): number {
-  return document.querySelector('header')?.getBoundingClientRect().bottom ?? 0;
+  return document.querySelector('[data-site-header]')?.getBoundingClientRect().bottom ?? 0;
 }
 
 /** Document-space top and bottom of what the visitor should see for a section. */
