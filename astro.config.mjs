@@ -5,6 +5,9 @@ import tailwindcss from '@tailwindcss/vite';
 
 // https://docs.astro.build/en/guides/internationalization/
 export default defineConfig({
+  // GitHub Pages project site: https://anammbenitez.github.io/myportfolio/
+  site: 'https://anammbenitez.github.io',
+  base: '/myportfolio',
   integrations: [react()],
   vite: {
     plugins: [tailwindcss()],

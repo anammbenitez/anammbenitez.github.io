@@ -20,6 +20,10 @@ Bilingual: `/` Spanish and `/en/` English. Switching language patches only the t
 | `npm run build` | Static build to `./dist/` |
 | `npm run preview` | Preview the build |
 
+## Deployment
+
+Published to GitHub Pages at <https://anammbenitez.github.io/myportfolio/> by `.github/workflows/deploy.yml` on every push to `main` (or run it by hand from the Actions tab). `site` and `base` in `astro.config.mjs` match that URL; change both if the repo is renamed or a custom domain is added.
+
 ## Structure
 
 ```
