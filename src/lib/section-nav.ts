@@ -38,11 +38,42 @@ function targetScroll(section: HTMLElement): number {
   return Math.max(0, Math.round(top - headerBottom() - slack));
 }
 
+let currentId: string | null = null;
+let indicatorShown = false;
+
+/**
+ * Slides the header's pill under the current section's link. It hides when no section is current
+ * (top of the page) and, when it reappears, jumps to its spot first so it fades in instead of
+ * sweeping in from the left edge. Inline styles are rewritten on every call because the language
+ * swap strips attributes it does not find on the fresh page.
+ */
+function placeIndicator(): void {
+  const pill = document.querySelector<HTMLElement>('[data-nav-indicator]');
+  if (!pill) return;
+  const link = currentId ? pill.parentElement?.querySelector<HTMLElement>(`a[href="#${CSS.escape(currentId)}"]`) : null;
+  if (!link || !link.offsetWidth) {
+    pill.style.opacity = '0';
+    indicatorShown = false;
+    return;
+  }
+  if (!indicatorShown) pill.style.transition = 'none';
+  pill.style.width = `${link.offsetWidth}px`;
+  pill.style.transform = `translateX(${link.offsetLeft}px)`;
+  pill.style.opacity = '1';
+  if (!indicatorShown) {
+    void pill.offsetWidth;
+    pill.style.transition = '';
+  }
+  indicatorShown = true;
+}
+
 function setCurrent(id: string | null): void {
+  currentId = id;
   for (const link of links()) {
     if (id && idOf(link) === id) link.setAttribute('aria-current', 'location');
     else link.removeAttribute('aria-current');
   }
+  placeIndicator();
 }
 
 /** The section being read: the last one whose name band has passed 40% of the viewport. */
@@ -95,6 +126,9 @@ export function initSectionNav(): void {
   addEventListener('resize', schedule);
   // The language swap resyncs attributes from the other page, which drops aria-current.
   addEventListener('portfolio:langchange', schedule);
+  // ...and drops the pill's inline style, so put it back in the same task, before anything paints.
+  addEventListener('portfolio:langchange', placeIndicator);
+  void document.fonts?.ready.then(placeIndicator);
   // The lock ends as soon as the smooth scroll stops (or after its 1.5 s ceiling).
   addEventListener('scrollend', () => {
     lockedUntil = 0;
