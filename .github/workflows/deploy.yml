@@ -1,5 +1,5 @@
 # Builds the Astro site and publishes it to GitHub Pages
-# (https://anammbenitez.github.io/myportfolio/). Runs on every push to `main`, or by hand.
+# (https://anammbenitez.github.io/). Runs on every push to `main`, or by hand.
 name: Deploy to GitHub Pages
 
 on:

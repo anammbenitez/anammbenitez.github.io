@@ -22,7 +22,7 @@ Bilingual: `/` Spanish and `/en/` English. Switching language patches only the t
 
 ## Deployment
 
-Published to GitHub Pages at <https://anammbenitez.github.io/myportfolio/> by `.github/workflows/deploy.yml` on every push to `main` (or run it by hand from the Actions tab). `site` and `base` in `astro.config.mjs` match that URL; change both if the repo is renamed or a custom domain is added.
+Published to GitHub Pages at <https://anammbenitez.github.io/> by `.github/workflows/deploy.yml` on every push to `main` (or run it by hand from the Actions tab). `site` in `astro.config.mjs` matches that URL; the repo must stay named `anammbenitez.github.io` to be served at the root. If the site ever moves under a subpath again, set `base` as well (the favicon link already follows `BASE_URL`).
 
 ## Structure
 
