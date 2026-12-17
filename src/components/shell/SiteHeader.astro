@@ -28,6 +28,12 @@ const desktopLink = `${navLink} transition-colors duration-150 hover:bg-lilac/50
 
 {/* The fixed wrapper positions pill + bubble together. The bubble is a sibling of the pill, not a child: a backdrop-filter nested in another one only sees the parent's (empty) layer and would lose its blur/refraction. */}
 <div class="fixed top-3.5 left-[calc(50%+0.375rem)] z-50 h-14 w-[calc(100%-9.25rem)] -translate-x-1/2 lg:top-6 lg:left-1/2 lg:w-max">
+{/* Legibility veil for the monogram: it softly blurs whatever scrolls behind it, feathered by a mask so it never reads as a shape. A sibling of the pill (a backdrop-filter nested in another one loses its blur). */}
+<div
+  class="pointer-events-none absolute top-1/2 left-0 h-24 w-36 -translate-x-[calc(50%+2.25rem)] -translate-y-1/2 bg-[radial-gradient(closest-side,rgb(var(--glass-rgb)/0.55),rgb(var(--glass-rgb)/0.3)_60%,transparent)] backdrop-blur-md [mask-image:radial-gradient(closest-side,#000_55%,transparent)] lg:-translate-x-[calc(50%+3.08rem)]"
+  aria-hidden="true"
+>
+</div>
 <header
   data-liquid-glass="header"
   class="glass select-none grid h-14 w-full grid-cols-[1fr_auto] lg:grid-cols-[auto_auto] items-center gap-2 rounded-full px-4 sm:gap-4 lg:gap-6 lg:px-5"
