@@ -139,11 +139,18 @@
     --slip: var(--sky);
   }
   .slip {
+    translate: 0 var(--py, 0px);
+    rotate: var(--pr, 0deg);
     background: var(--slip);
     color: var(--ink);
     box-shadow:
       0 1px 0 rgb(var(--shadow-rgb) / 0.1),
       0 14px 28px -16px rgb(var(--shadow-rgb) / 0.4);
+  }
+
+  /* The fixed backdrop is 24vh taller than the viewport; `src/lib/parallax.ts` drifts it with the scroll. */
+  .parallax-bg {
+    translate: 0 var(--bgy, 0px);
   }
 
   /* Washi tape holding a sheet down: a translucent pastel strip across a corner. */
