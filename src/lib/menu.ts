@@ -4,7 +4,7 @@
  *
  * While it is open the page behind is inert and does not scroll. It closes on Escape (focus returns
  * to the button), on a tap on a section link (the section nav does the scrolling) and when the
- * viewport grows to the desktop nav. The open state is kept here, not read back from the DOM: the
+ * viewport grows to the inline nav (md+). The open state is kept here, not read back from the DOM: the
  * language swap resets attributes, so it is re-applied on `portfolio:langchange`.
  */
 
@@ -44,7 +44,7 @@ export function initMenu(): void {
   document.addEventListener('keydown', (event) => {
     if (event.code === 'Escape' && open) setOpen(false, { focus: 'toggle' });
   });
-  matchMedia('(min-width: 1024px)').addEventListener('change', (event) => {
+  matchMedia('(min-width: 768px)').addEventListener('change', (event) => {
     if (event.matches) setOpen(false);
   });
   addEventListener('portfolio:langchange', render);

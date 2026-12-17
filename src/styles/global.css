@@ -75,6 +75,24 @@
     scroll-padding-top: calc(var(--header-h) + 1rem);
   }
 
+  /*
+    Breakpoints follow Tailwind's defaults, the common device classes: sm 640 (large phones), md 768 (tablets, the point where the
+    mobile menu gives way to the inline nav), lg 1024 (small laptops, two-column sheets), xl 1280 (desktop).
+    Everything is sized in rem, so between md and xl the root size is stepped down once and every component shrinks with it.
+    Media queries ignore the root size, so the breakpoints themselves never move.
+  */
+  @media (min-width: 768px) and (max-width: 1023.98px) {
+    html {
+      font-size: 87.5%;
+    }
+  }
+
+  @media (min-width: 1024px) and (max-width: 1279.98px) {
+    html {
+      font-size: 93.75%;
+    }
+  }
+
   @media (prefers-reduced-motion: no-preference) {
     html {
       scroll-behavior: smooth;
