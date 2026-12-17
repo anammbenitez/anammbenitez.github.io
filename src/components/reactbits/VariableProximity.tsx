@@ -28,7 +28,8 @@ interface VariableProximityProps extends HTMLAttributes<HTMLSpanElement> {
   toColor?: string;
   scale?: number;
   lift?: number;
-  idleWave?: boolean;
+  /** Plays one wave across the letters on mount and whenever `<html>` changes `data-theme` or `lang`. */
+  introWave?: boolean;
   fontSize?: number | string;
   className?: string;
   onClick?: () => void;
@@ -44,8 +45,10 @@ interface ProximityState {
 const useIsoLayoutEffect = typeof window !== 'undefined' ? useLayoutEffect : useEffect;
 
 const GAUSSIAN_EDGE = Math.exp(-2);
-const WAVE_PERIOD = 3.2;
 const WAVE_PEAK = 0.7;
+/** One pass of a single crest, in ms; the crest's half width is in units of the text span. */
+const WAVE_DURATION = 2600;
+const WAVE_HALF_WIDTH = 0.45;
 
 const parseSettings = (settings: string) =>
   new Map(
@@ -86,7 +89,7 @@ const VariableProximity = forwardRef<HTMLSpanElement, VariableProximityProps>((p
     toColor,
     scale = 1,
     lift = 0,
-    idleWave = false,
+    introWave = false,
     fontSize,
     className = '',
     onClick,
@@ -185,16 +188,15 @@ const VariableProximity = forwardRef<HTMLSpanElement, VariableProximityProps>((p
     const rise = Number(lift) || 0;
     const transformed = growth !== 0 || rise !== 0;
     const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    const waving = idleWave && !reduced;
+    const waving = introWave && !reduced;
     let frame = 0;
     let lastTime = 0;
     let dirty = true;
     let layoutDirty = true;
     let nearAny = false;
-    let lastNear = -Infinity;
-    let waveMix = 0;
+    let waveStart = -Infinity;
+    let waveArmed = false;
     let span = 1;
-    let visible = true;
 
     letterRefs.current.forEach(letter => {
       if (!letter) return;
@@ -248,11 +250,14 @@ const VariableProximity = forwardRef<HTMLSpanElement, VariableProximityProps>((p
       });
     };
 
-    const waveAt = (index: number, time: number) => {
+    /** The crest enters left of the text and leaves right of it; outside its width a letter is untouched. */
+    const waveAt = (index: number, progress: number) => {
       const anchor = anchors[index];
       if (!anchor) return 0;
-      const phase = ((anchor.x + anchor.y * 0.6) / span - time / WAVE_PERIOD) * Math.PI * 2;
-      return WAVE_PEAK * ((1 + Math.cos(phase)) / 2) ** 2.2;
+      const crest = -WAVE_HALF_WIDTH + (1.2 + 2 * WAVE_HALF_WIDTH) * progress;
+      const offset = ((anchor.x + anchor.y * 0.6) / span - crest) / WAVE_HALF_WIDTH;
+      if (Math.abs(offset) >= 1) return 0;
+      return WAVE_PEAK * ((1 + Math.cos(offset * Math.PI)) / 2) ** 2.2;
     };
 
     const tick = (now: number) => {
@@ -269,20 +274,20 @@ const VariableProximity = forwardRef<HTMLSpanElement, VariableProximityProps>((p
         layoutDirty = false;
       }
 
-      if (nearAny) lastNear = now;
-      const idle = waving && visible && !nearAny && now - lastNear > 500;
-      const goal = idle ? 1 : 0;
-      waveMix += (goal - waveMix) * (1 - Math.exp(-delta / 600));
-      if (Math.abs(goal - waveMix) < 0.002) waveMix = goal;
+      if (waveArmed) {
+        waveStart = now;
+        waveArmed = false;
+      }
+      const progress = (now - waveStart) / WAVE_DURATION;
+      const waveActive = waving && progress >= 0 && progress < 1;
 
       const ease = smoothing > 0 ? 1 - Math.exp(-delta / (smoothing * 400)) : 1;
-      const time = now / 1000;
       let settling = false;
 
       letterRefs.current.forEach((letter, index) => {
         if (!letter) return;
         let target = targets[index] ?? 0;
-        if (waveMix > 0) target = Math.max(target, waveMix * waveAt(index, time));
+        if (waveActive) target = Math.max(target, waveAt(index, progress));
         const current = levels[index] ?? 0;
         let next = current + (target - current) * ease;
         if (Math.abs(target - next) < 0.002) {
@@ -319,7 +324,7 @@ const VariableProximity = forwardRef<HTMLSpanElement, VariableProximityProps>((p
         }
       });
 
-      if (settling || waveMix > 0 || (waving && visible && !nearAny)) {
+      if (settling || waveActive) {
         frame = requestAnimationFrame(tick);
       } else {
         lastTime = 0;
@@ -362,17 +367,20 @@ const VariableProximity = forwardRef<HTMLSpanElement, VariableProximityProps>((p
     window.addEventListener('resize', relayout);
     root.addEventListener('mouseleave', handleLeave);
 
-    let observer: IntersectionObserver | null = null;
-    if (waving && rootRef.current && 'IntersectionObserver' in window) {
-      observer = new IntersectionObserver(entries => {
-        visible = entries.some(entry => entry.isIntersecting);
-        schedule();
-      });
-      observer.observe(rootRef.current);
-    }
-    if (waving) document.fonts?.ready.then(relayout);
+    const playWave = () => {
+      waveArmed = true;
+      schedule();
+    };
 
-    schedule();
+    let observer: MutationObserver | null = null;
+    if (waving) {
+      observer = new MutationObserver(playWave);
+      observer.observe(root, { attributes: true, attributeFilter: ['data-theme', 'lang'] });
+      document.fonts?.ready.then(relayout);
+      playWave();
+    } else {
+      schedule();
+    }
 
     return () => {
       cancelAnimationFrame(frame);
@@ -396,7 +404,7 @@ const VariableProximity = forwardRef<HTMLSpanElement, VariableProximityProps>((p
     toColor,
     scale,
     lift,
-    idleWave,
+    introWave,
     fontSize,
     label,
     lineStarts

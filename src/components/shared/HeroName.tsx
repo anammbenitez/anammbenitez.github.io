@@ -12,7 +12,7 @@ export default function HeroName({ name }: { name: string }) {
       falloff="gaussian"
       fromColor="var(--ink)"
       toColor="var(--violet)"
-      idleWave
+      introWave
     />
   );
 }
