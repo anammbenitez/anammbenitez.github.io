@@ -9,8 +9,8 @@
  *
  * Everything is applied through an injected stylesheet and an SVG appended to <html>, never through
  * attributes or children of <body>, because the ES/EN swap (lang-swap.ts) rewrites attributes of the
- * body tree and requires its structure to match the other page. Browsers without SVG backdrop
- * filters keep the CSS-only frost from `.glass`.
+ * body tree and requires its structure to match the other page. Other browsers (Firefox, Safari,
+ * or where `navigator.userAgentData` is missing) keep the CSS-only frost from `.glass`.
  */
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
@@ -163,7 +163,10 @@ function sync(): void {
 export function initLiquidGlass(): void {
   if (initialized) return;
   initialized = true;
-  if (!CSS.supports('backdrop-filter', 'url(#a) blur(1px)')) return;
+  // Firefox parses `url(#id)` in `backdrop-filter` (CSS.supports is true) but drops the whole filter, blur
+  // included, so the injected rule left the glass unblurred. Only Chromium renders it, and only Chromium exposes
+  // `navigator.userAgentData`; everyone else keeps the CSS-only frost from `.glass`.
+  if (!('userAgentData' in navigator) || !CSS.supports('backdrop-filter', 'url(#a) blur(1px)')) return;
 
   svg = document.createElementNS(SVG_NS, 'svg');
   svg.setAttribute('aria-hidden', 'true');
