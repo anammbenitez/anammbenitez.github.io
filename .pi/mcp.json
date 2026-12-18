@@ -18,6 +18,18 @@
         "1440x900"
       ]
     },
+    "firefox-devtools": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@mozilla/firefox-mcp@0.11.2",
+        "--headless",
+        "--firefox-path",
+        "/home/xnath/.local/firefox-mcp/firefox/firefox",
+        "--viewport",
+        "1440x900"
+      ]
+    },
     "shadcn": {
       "command": "npx",
       "args": [
