@@ -20,9 +20,12 @@ function headerBottom(): number {
   return document.querySelector('[data-site-header]')?.getBoundingClientRect().bottom ?? 0;
 }
 
-/** Document-space top and bottom of what the visitor should see for a section. */
+/**
+ * Document-space top and bottom of what the visitor should see for a section, at rest. The name is measured through
+ * its wrapper, which hugs it: `src/lib/parallax.ts` moves the heading itself while the page scrolls.
+ */
 function contentSpan(section: HTMLElement): { top: number; bottom: number } {
-  const first = section.querySelector<HTMLElement>('h2') ?? section;
+  const first = section.querySelector('h2')?.parentElement ?? section;
   const last = (section.lastElementChild as HTMLElement | null) ?? section;
   return {
     top: first.getBoundingClientRect().top + scrollY,
