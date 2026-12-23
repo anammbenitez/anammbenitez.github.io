@@ -31,7 +31,7 @@ const desktopLink = `${navLink} transition-colors duration-150 hover:bg-lilac/50
 */}
 <div
   data-site-header
-  class="fixed top-3.5 left-0 z-50 h-14 w-full lg:top-6 lg:left-1/2 lg:w-max lg:-translate-x-1/2"
+  class="fixed top-[calc(0.875rem+env(safe-area-inset-top))] left-0 z-50 h-14 w-full lg:top-6 lg:left-1/2 lg:w-max lg:-translate-x-1/2"
 >
 {/* Legibility veil for the monogram: it softly blurs whatever scrolls behind it, feathered by a mask so it never reads as a shape. A sibling of the pill (a backdrop-filter nested in another one loses its blur). */}
 <div
@@ -44,7 +44,7 @@ const desktopLink = `${navLink} transition-colors duration-150 hover:bg-lilac/50
   class="glass select-none grid h-14 w-full grid-cols-[1fr_auto] lg:grid-cols-[auto_auto] items-center gap-2 rounded-full px-4 max-lg:contents max-lg:before:hidden max-lg:after:hidden sm:gap-4 lg:gap-6 lg:px-5"
 >
   <a
-    class="group absolute top-1/2 left-4 z-20 block -translate-y-[59.34%] no-underline lg:right-full lg:left-auto lg:mr-3"
+    class="group absolute top-1/2 left-[max(1rem,env(safe-area-inset-left))] z-20 block -translate-y-[59.34%] no-underline lg:right-full lg:left-auto lg:mr-3"
     href="#top"
     aria-label={`AMB · ${copy.name}`}
     ><Logo
@@ -74,7 +74,7 @@ const desktopLink = `${navLink} transition-colors duration-150 hover:bg-lilac/50
   <div class="col-start-2 flex shrink-0 items-center justify-self-end gap-1 sm:gap-2">
     <button
       type="button"
-      class="group glass-frost absolute top-1/2 right-4 z-20 grid size-12 -translate-y-1/2 cursor-pointer place-items-center rounded-full lg:hidden"
+      class="group glass-frost absolute top-1/2 right-[max(1rem,env(safe-area-inset-right))] z-20 grid size-12 -translate-y-1/2 cursor-pointer place-items-center rounded-full lg:hidden"
       data-menu-toggle
       aria-expanded="false"
       aria-controls="site-menu"
@@ -91,18 +91,18 @@ const desktopLink = `${navLink} transition-colors duration-150 hover:bg-lilac/50
 {/* Mobile menu: a full-screen frosted sheet that unfolds from the button. It sits under the logo and the button (z-20) so both stay in their corners; its open state lives in `src/lib/menu.ts` (the language swap resets attributes). */}
 <div
   id="site-menu"
-  class="menu-panel fixed inset-0 flex flex-col overflow-y-auto px-(--page-pad) pt-24 pb-10 lg:hidden"
+  class="menu-panel fixed inset-0 flex overflow-y-auto overscroll-contain px-(--page-pad) lg:hidden"
   role="dialog"
   aria-modal="true"
   aria-label={ui.menu}
   data-menu-panel
 >
-  <nav class="flex flex-1 items-center justify-center" aria-label={copy.name}>
-    <ul class="m-0 flex list-none flex-col items-center gap-2 p-0">
+  <nav class="menu-links" aria-label={copy.name}>
+    <ul class="m-0 flex list-none flex-col items-center p-0">
       {links.map((link, i) => (
         <li style={`--n:${i}`}>
           <a
-            class="flex min-h-16 items-center justify-center rounded-full px-8 font-display text-[clamp(2rem,10vw,3rem)] leading-none font-semibold text-ink no-underline transition-colors duration-150 hover:bg-lilac/50 aria-[current=location]:bg-lilac"
+            class="flex items-center justify-center rounded-full px-8 font-display leading-none font-semibold text-ink no-underline transition-colors duration-150 hover:bg-lilac/50 aria-[current=location]:bg-lilac"
             href={link.href}
             data-section-link>{link.label}</a
           >
@@ -110,9 +110,9 @@ const desktopLink = `${navLink} transition-colors duration-150 hover:bg-lilac/50
       ))}
     </ul>
   </nav>
-  <div class="flex items-center justify-center gap-4 pt-6" style={`--n:${links.length}`}>
-    <div class="glass-frost rounded-full px-1"><LangSwitch current={locale} label={ui.langGroup} /></div>
-    <div class="glass-frost grid size-12 place-items-center rounded-full"><ThemeToggle label={ui.themeDark} /></div>
+  <div class="menu-controls flex items-center justify-center gap-4" style={`--n:${links.length}`}>
+    <div class="glass-frost rounded-full p-1.5"><LangSwitch current={locale} label={ui.langGroup} /></div>
+    <div class="glass-frost grid size-14 place-items-center rounded-full"><ThemeToggle label={ui.themeDark} /></div>
   </div>
 </div>
 <div

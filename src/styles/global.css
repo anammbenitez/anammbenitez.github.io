@@ -39,7 +39,7 @@
   --glass-rgb-b: 253 252 255;
   --rim-rgb: 255 255 255;
   --header-h: 4rem;
-  --page-pad: clamp(1.25rem, 5vw, 4rem);
+  --page-pad: max(clamp(1.25rem, 5vw, 4rem), env(safe-area-inset-left), env(safe-area-inset-right));
   color-scheme: light;
 }
 
@@ -72,7 +72,7 @@
   html {
     @apply bg-paper font-text text-ink;
     -webkit-text-size-adjust: 100%;
-    scroll-padding-top: calc(var(--header-h) + 1rem);
+    scroll-padding-top: calc(var(--header-h) + 1rem + env(safe-area-inset-top));
   }
 
   /*
@@ -376,7 +376,25 @@
    * Closed, it is `visibility: hidden` so its links leave the tab order.
    */
   .menu-panel {
-    --menu-from: circle(0px at calc(100% - 2.5rem) 2.625rem);
+    --menu-from: circle(0px at calc(100% - 2.5rem) calc(2.625rem + env(safe-area-inset-top)));
+    /*
+     * Sized from the visible height (dvh follows the browser bars on phones; `inset-0` is the fallback where it is
+     * unknown): the paddings shrink with it so the whole sheet fits any phone, and the
+     * sheet scrolls only if even the smallest sizes do not. The top clears the logo and the menu button.
+     */
+    flex-direction: column;
+    padding-top: calc(6rem + env(safe-area-inset-top));
+    padding-top: calc(clamp(4.75rem, 12dvh, 6rem) + env(safe-area-inset-top));
+    padding-bottom: 2.5rem;
+    padding-bottom: max(clamp(1rem, 4dvh, 2.5rem), env(safe-area-inset-bottom));
+    /*
+     * The wash must cover the whole screen whatever the browser bars are doing, so the sheet is as tall as the
+     * largest viewport (lvh) and its bottom padding adds the part the bars may hide: the rows always sit in the
+     * visible area, and no strip of the page is left uncovered.
+     */
+    height: 100vh;
+    height: 100lvh;
+    padding-bottom: calc(max(clamp(1rem, 4dvh, 2.5rem), env(safe-area-inset-bottom)) + 100lvh - 100dvh);
     background: rgb(var(--glass-rgb) / 0.72);
     -webkit-backdrop-filter: blur(24px) saturate(1.6);
     backdrop-filter: blur(24px) saturate(1.6);
@@ -392,11 +410,68 @@
   .menu-panel[data-open] {
     visibility: visible;
     opacity: 1;
-    clip-path: circle(125vmax at calc(100% - 2.5rem) 2.625rem);
+    clip-path: circle(125vmax at calc(100% - 2.5rem) calc(2.625rem + env(safe-area-inset-top)));
     transition:
       clip-path 900ms var(--ease-out),
       opacity 200ms ease-out,
       visibility 0s;
+  }
+  /*
+   * The links take every pixel the sheet leaves free: the nav is a size container, the rows share its height
+   * (up to a cap) and the type follows the row. So the list grows on tall screens, shrinks when a browser bar
+   * covers part of the viewport (the padding above already moved the rows out from under it) and only scrolls
+   * if even the minimum row size does not fit.
+   */
+  .menu-links {
+    flex: 1 1 0;
+    min-height: 13.75rem;
+    container-type: size;
+  }
+  .menu-links ul {
+    height: 100%;
+    gap: 0.25rem;
+    justify-content: center;
+  }
+  .menu-links li {
+    flex: 1 1 0;
+    min-height: 2.75rem;
+    max-height: 6.5rem;
+  }
+  .menu-links a {
+    height: 100%;
+    font-size: 1.5rem;
+    font-size: clamp(1.5rem, min(10vw, 7cqh), 3rem);
+  }
+  .menu-controls {
+    padding-top: 1.5rem;
+    padding-top: clamp(0.75rem, 3dvh, 1.5rem);
+  }
+  /* Short screens (a phone on its side): links on the left, language and theme in a column on the right. */
+  @media (max-height: 30rem) {
+    .menu-panel {
+      flex-direction: row;
+      gap: 1.5rem;
+      padding-top: calc(4.5rem + env(safe-area-inset-top));
+      padding-bottom: calc(1rem + 100lvh - 100dvh);
+    }
+    .menu-links {
+      min-height: 0;
+    }
+    .menu-controls {
+      flex-direction: column;
+      align-self: center;
+      padding-top: 0;
+    }
+  }
+  /*
+   * Inside the sheet the frost pills (language, theme) get a plain denser wash instead of their own
+   * backdrop-filter: a backdrop-filter nested in another one only sees the parent's layer, and on iOS Safari
+   * the nested one, under the rows that fade and slide in, painted a rectangle larger than the pill.
+   */
+  .menu-panel .glass-frost {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: rgb(var(--glass-rgb) / 0.9);
   }
   .menu-panel nav li,
   .menu-panel > div {
@@ -438,6 +513,9 @@
       background: var(--paper);
       -webkit-backdrop-filter: none;
       backdrop-filter: none;
+    }
+    .menu-panel .glass-frost {
+      background: var(--paper);
     }
   }
 
