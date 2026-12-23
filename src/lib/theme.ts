@@ -20,17 +20,57 @@ function apply(theme: Theme): void {
 }
 
 /**
+ * With the mobile menu open the whole screen is the frosted sheet (and its toggle is the only one on
+ * phones). The page cross-fade below made that sheet's background vanish for a moment on iOS Safari,
+ * so the swap goes through a plain veil of the new paper colour instead: it fades in over the sheet,
+ * the theme changes underneath it, then it fades out. Two soft opacity ramps, about the length of the
+ * page cross-fade.
+ */
+const VEIL_IN_MS = 260;
+const VEIL_OUT_MS = 420;
+let veiled = false;
+
+function swapUnderVeil(theme: Theme): void {
+  if (veiled) return;
+  veiled = true;
+  const veil = document.createElement('div');
+  veil.setAttribute('aria-hidden', 'true');
+  veil.style.cssText = `position:fixed;inset:0;z-index:100;opacity:0;background:${THEME_COLOR[theme]}`;
+  document.body.append(veil);
+  const done = (): void => {
+    veil.remove();
+    veiled = false;
+  };
+  veil.animate([{ opacity: 0 }, { opacity: 1 }], { duration: VEIL_IN_MS, easing: 'cubic-bezier(0.4, 0, 0.2, 1)', fill: 'forwards' }).finished.then(
+    () => {
+      apply(theme);
+      veil.animate([{ opacity: 1 }, { opacity: 0 }], { duration: VEIL_OUT_MS, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' }).finished.then(done, done);
+    },
+    () => {
+      apply(theme);
+      done();
+    },
+  );
+}
+
+/**
  * Cross-fades the whole page between the two looks (CSS in `global.css`). The new side of the fade
  * is live, so the WebGL backdrop repaints in its new look as the fade starts. Do not await
  * animation frames in the callback: rendering is paused until it returns. Browsers without View
- * Transitions, and visitors who reduce motion, get the instant swap. So does the open mobile menu
- * (its toggle is the only one on phones): on iOS Safari the fade made the frosted sheet's
- * background vanish for a moment.
+ * Transitions, and visitors who reduce motion, get the instant swap. The open mobile menu gets the
+ * veil above.
  */
 function switchTheme(theme: Theme): void {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const menuOpen = document.querySelector('[data-menu-panel][data-open]') !== null;
-  if (reduce || menuOpen || typeof document.startViewTransition !== 'function') {
+  if (reduce) {
+    apply(theme);
+    return;
+  }
+  if (document.querySelector('[data-menu-panel][data-open]') && typeof Element.prototype.animate === 'function') {
+    swapUnderVeil(theme);
+    return;
+  }
+  if (typeof document.startViewTransition !== 'function') {
     apply(theme);
     return;
   }
@@ -55,7 +95,7 @@ export function initTheme(): void {
   apply(currentTheme());
 
   document.addEventListener('click', (e) => {
-    if (!(e.target instanceof Element) || !e.target.closest('[data-theme-toggle]')) return;
+    if (!(e.target instanceof Element) || !e.target.closest('[data-theme-toggle]') || veiled) return;
     const next: Theme = currentTheme() === 'dark' ? 'light' : 'dark';
     switchTheme(next);
     try {
