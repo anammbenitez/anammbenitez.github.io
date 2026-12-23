@@ -16,7 +16,7 @@
 
 const SLIP_SELECTOR = '.slip';
 const BACKDROP_SELECTOR = '[data-parallax-bg]';
-const BACKDROP_RANGE_VH = 18; // must match the backdrop's extra height in Base.astro
+const BACKDROP_RANGE_VH = 18; // must match the backdrop's extra height in global.css (iOS 26+ drifts it in CSS instead)
 const SLIP_FACTOR = 0.12; // > 0: the slip travels faster than the page
 const SLIP_MAX = { wide: 110, narrow: 26 }; // px; narrow slips overlap their sheet, keep them close
 const SLIP_TILT_DEG = 1.6;
@@ -26,6 +26,22 @@ const STICK_SELECTOR = '.sheet';
 const STICK_PROPS = ['--stick-sheet', '--stick-slip', '--stick-tape', '--stick-head', '--stick-body'] as const;
 // The stick plays while the plate's top travels from the viewport bottom to this fraction of its height.
 const STICK_END_VH = 0.4;
+
+/**
+ * On iOS 26+ a scroll-driven animation in `global.css` moves the backdrop down a track as tall as the page. The
+ * browser's compositor keeps the distance it resolved when the animation started, so a new page height (rotation,
+ * language swap, late fonts) would leave the backdrop in the wrong place: start it again. Elsewhere there is no
+ * animation and this does nothing.
+ */
+function followPageHeight(): void {
+  const backdrop = document.querySelector<HTMLElement>(BACKDROP_SELECTOR);
+  if (!backdrop?.parentElement) return;
+  new ResizeObserver(() => {
+    backdrop.style.animationName = 'none';
+    void backdrop.offsetHeight; // flush, so the next line counts as a new animation
+    backdrop.style.animationName = '';
+  }).observe(backdrop.parentElement);
+}
 
 let initialized = false;
 let frame = 0;
@@ -129,6 +145,7 @@ function sync(): void {
 export function initParallax(): void {
   if (initialized) return;
   initialized = true;
+  followPageHeight();
   addEventListener('scroll', schedule, { passive: true });
   addEventListener('resize', schedule, { passive: true });
   addEventListener('portfolio:langchange', schedule);

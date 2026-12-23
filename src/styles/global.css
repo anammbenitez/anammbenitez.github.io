@@ -261,8 +261,77 @@
   }
 
   /* The fixed backdrop is 36vh taller than the viewport; `src/lib/parallax.ts` drifts it with the scroll. */
+  .backdrop-track {
+    display: contents;
+  }
   .parallax-bg {
+    position: fixed;
+    inset: -18vh 0;
+    z-index: -10;
     translate: 0 var(--bgy, 0px);
+  }
+
+  /*
+   * iOS 26+ Safari floats its bars over the page but never paints fixed elements under them: only content that
+   * scrolls with the document shows behind the clock and the address bar. So there (touch-callout = iOS only, scroll
+   * timelines = 26+) the backdrop belongs to the document: an absolute box that a scroll-driven animation carries
+   * along with the viewport, with the same 36vh drift and enough spare height to run under both bars. The track is
+   * as tall as the page and clips that spare height at its ends. The bottom spare is the larger one: sheets not yet
+   * stuck down hang below the page and lengthen the scroll by up to ~185px, which the track does not know about.
+   */
+  @supports (-webkit-touch-callout: none) and (animation-timeline: scroll()) {
+    body {
+      position: relative;
+    }
+    .backdrop-track {
+      --under-top: 100px;
+      --under-bottom: 320px;
+      --drift: 36lvh;
+      display: block;
+      position: absolute;
+      inset: 0;
+      z-index: -10;
+      overflow: clip;
+      container-type: size;
+      pointer-events: none;
+    }
+    .parallax-bg {
+      position: absolute;
+      inset: 0 0 auto;
+      height: calc(100lvh + var(--under-top) + var(--under-bottom) + var(--drift));
+      translate: 0 calc(-1 * var(--under-top)); /* until the animation starts */
+      /* Longhands on purpose: the build folds the shorthand and the timeline into one invalid declaration. */
+      animation-name: backdrop-follow;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: scroll(root);
+    }
+    /* Nothing can be drawn above the first pixel of the page or below the last, so both ends melt into the paper. */
+    .backdrop-track::before,
+    .backdrop-track::after {
+      content: '';
+      position: absolute;
+      inset: 0 0 auto;
+      height: 8rem;
+      background: linear-gradient(var(--paper), transparent);
+    }
+    .backdrop-track::after {
+      inset: auto 0 0;
+      background: linear-gradient(transparent, var(--paper));
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .backdrop-track {
+        --drift: 0px;
+      }
+    }
+  }
+  @keyframes backdrop-follow {
+    from {
+      translate: 0 calc(-1 * var(--under-top));
+    }
+    to {
+      translate: 0 calc(100cqh - 100% + var(--under-bottom));
+    }
   }
 
   /* Washi tape holding a sheet down: a translucent pastel strip across a corner. */

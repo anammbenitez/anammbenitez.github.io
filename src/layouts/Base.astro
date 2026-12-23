@@ -43,8 +43,10 @@ const { locale, title, description } = Astro.props;
     }
   </head>
   <body>
-    <div class="parallax-bg fixed inset-x-0 -top-[18vh] -bottom-[18vh] -z-10 bg-paper" data-parallax-bg aria-hidden="true">
-      <HeroBackdrop client:idle />
+    <div class="backdrop-track" aria-hidden="true">
+      <div class="parallax-bg bg-paper" data-parallax-bg>
+        <HeroBackdrop client:idle />
+      </div>
     </div>
     <slot />
     <script>
