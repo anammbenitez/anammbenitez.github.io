@@ -18,7 +18,13 @@ let open = false;
 const toggle = (): HTMLButtonElement | null => document.querySelector<HTMLButtonElement>(TOGGLE);
 const panel = (): HTMLElement | null => document.querySelector<HTMLElement>(PANEL);
 
+/** iOS 26+ lays the open menu out in the document (`global.css`), so it needs the current scroll position. */
+function placeInPage(): void {
+  if (open) document.documentElement.style.setProperty('--page-y', `${scrollY}px`);
+}
+
 function render(): void {
+  placeInPage();
   toggle()?.setAttribute('aria-expanded', String(open));
   panel()?.toggleAttribute('data-open', open);
   document.querySelectorAll(PAGE).forEach((el) => el.toggleAttribute('inert', open));
@@ -47,5 +53,6 @@ export function initMenu(): void {
   matchMedia('(min-width: 1024px)').addEventListener('change', (event) => {
     if (event.matches) setOpen(false);
   });
+  addEventListener('scroll', placeInPage, { passive: true });
   addEventListener('portfolio:langchange', render);
 }

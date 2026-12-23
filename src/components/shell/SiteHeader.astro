@@ -91,7 +91,7 @@ const desktopLink = `${navLink} transition-colors duration-150 hover:bg-lilac/50
 {/* Mobile menu: a full-screen frosted sheet that unfolds from the button. It sits under the logo and the button (z-20) so both stay in their corners; its open state lives in `src/lib/menu.ts` (the language swap resets attributes). */}
 <div
   id="site-menu"
-  class="menu-panel fixed inset-0 flex overflow-y-auto overscroll-contain px-(--page-pad) lg:hidden"
+  class="menu-panel flex overflow-y-auto overscroll-contain px-(--page-pad) lg:hidden"
   role="dialog"
   aria-modal="true"
   aria-label={ui.menu}

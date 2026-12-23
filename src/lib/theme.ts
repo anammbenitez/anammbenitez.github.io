@@ -35,8 +35,10 @@ function swapUnderVeil(theme: Theme): void {
   veiled = true;
   const veil = document.createElement('div');
   veil.setAttribute('aria-hidden', 'true');
-  veil.style.cssText = `position:fixed;inset:0;z-index:100;opacity:0;background:${THEME_COLOR[theme]}`;
-  document.body.append(veil);
+  veil.className = 'theme-veil';
+  veil.style.background = THEME_COLOR[theme];
+  // Next to the sheet, so both cover the same area (on iOS 26+ that includes the browser bars).
+  (document.querySelector('[data-site-header]') ?? document.body).append(veil);
   const done = (): void => {
     veil.remove();
     veiled = false;
